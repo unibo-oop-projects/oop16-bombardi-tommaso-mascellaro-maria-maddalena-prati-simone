@@ -5,12 +5,9 @@ import javax.swing.JPanel;
 
 public interface PanelBase {
 
-	JPanel getPanelBase();
-	JPanel getPanelUser();
-	JPanel getPanelAdmin();
-	JPanel getPanelWelcome();
-	
-	JButton getUserPanel();
-	JButton getAdminPanel();
+	public JPanel getPanelBase();
+	public JPanel getPanelWelcome();
+	public JButton getBtnUserPanel();
+	public JButton getBtnAdminPanel();
 	
 }
