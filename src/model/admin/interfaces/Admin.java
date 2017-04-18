@@ -8,12 +8,13 @@ import model.admin.Object1;
 import model.admin.Object2;
 import model.admin.Operation;
 import model.admin.Pair;
+import model.admin.Season;
 import model.admin.Skipass;
 
 public interface Admin {
 	
 	//AUTENTICAZIONE PROPRIETARI
-	public void loginAdmin (String username, String password);
+	public void loginAdmin (String username, String password) throws UnsupportedOperationException;
 	public List<Pair<String, String>> getAdmins();
 	
 	//CONTROLLO VALORI INPUT
@@ -24,6 +25,8 @@ public interface Admin {
 	public Set<Object2> getRentAndStorageObjects();
 	public Set<Instructor> getInstructors();
 	public Set<Skipass> getSkipass();
+	public Set<Season> getSeasons();
+	public Set<Operation> getOperationTypes();
 	
 	//GESTIONE OPERAZIONI
 	public Set<Pair<Integer, String>> getOperationsKeys();
@@ -32,6 +35,13 @@ public interface Admin {
 	public Set<Pair<Integer, String>> getUserAndTypeOperations(String user, Operation type);
 	public Pair<Operation, Pair<Double, Double>> getOperation(Pair<Integer, String> operation);
 	public String getOperationDetails(Pair<Operation, Pair<Double, Double>> operation);
+	
+	//CALCOLO PREZZO
+	public double getBuyPrice(Object1 obj, int numObj);
+	public double getRentPrice(Object2 obj, int numObj, int numDays, Season season);
+	public double getInstructorPrice(Instructor inst, int numSkiers, Season season);
+	public double getSkipassPrice(Skipass skip, int numObj, Season season);
+	public double getStoragePrice(Object2 obj, int numObj, int numDays);
 	
 	//CALCOLO INCASSI E GUADAGNI
 	public Pair<String, String> getTotalRoundedGain();
