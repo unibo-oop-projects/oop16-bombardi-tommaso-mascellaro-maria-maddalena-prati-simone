@@ -29,12 +29,7 @@ public enum Skipass {
 		return getSingleSkipassPrice(season);
 	}
 	private double getSingleSkipassPrice(Season season) {
-		double highSeasonRate=1.25, midSeasonRate=1.00, lowSeasonRate=0.75;
-		switch (season) {
-			case HIGH_SEASON:		return highSeasonRate*getSinglePrice();
-			case MID_SEASON:		return midSeasonRate*getSinglePrice();
-			default:				return lowSeasonRate*getSinglePrice();
-		}
+		return season.getSeasonRate()*getSinglePrice();
 	}
 	private double getSinglePrice() {
 		switch (this) {
