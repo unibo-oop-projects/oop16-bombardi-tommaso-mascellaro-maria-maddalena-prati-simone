@@ -29,9 +29,13 @@ public class AdminImpl implements Admin {
 		this.admins.add(new Pair<String, String>("MarioRossi78", "Mros7"));
 		this.admins.add(new Pair<String, String>("LauraBianchi90", "Lbia9"));
 		this.admins.add(new Pair<String, String>("LucaNeri84", "Lner8"));
+		this.admins.add(new Pair<String, String>("tommi", "bombi"));
 	}
 	public void loginAdmin (String username, String password) {
-		System.out.println("Login Effettuato Correttamente");
+		if(checkAdmin(username, password)) {
+			System.out.println("Login Effettuato Correttamente");
+		}
+		else throw new UnsupportedOperationException();
 	}
 	public List<Pair<String, String>> getAdmins() {
 		return this.admins;
@@ -82,6 +86,26 @@ public class AdminImpl implements Admin {
 			}			
 		});
 		set.addAll(Arrays.asList(Skipass.values()));
+		return set;
+	}
+	public Set<Season> getSeasons() {
+		Set<Season> set = new TreeSet<>(new Comparator<Season>() {
+			public int compare (Season s1, Season s2) {
+				if(s1.getSeasonRate()<s2.getSeasonRate()) return 1;
+				else if(s1.getSeasonRate()>s2.getSeasonRate()) return -1;
+				else return 0;
+			}
+		});
+		set.addAll(Arrays.asList(Season.values()));
+		return set;
+	}
+	public Set<Operation> getOperationTypes() {
+		Set<Operation> set = new TreeSet<>(new Comparator<Operation>() {
+			public int compare (Operation t1, Operation t2) {
+				return t1.getOperationDescription().compareTo(t2.getOperationDescription());
+			}
+		});
+		set.addAll(Arrays.asList(Operation.values()));
 		return set;
 	}
 	
@@ -148,7 +172,24 @@ public class AdminImpl implements Admin {
 	}
 	public String getOperationDetails(Pair<Operation, Pair<Double, Double>> operation) {
 		return operation.getX().getValueDescription()+"= "+operation.getY().getY();
-	}	
+	}
+	
+	//CALCOLO PREZZO
+	public double getBuyPrice(Object1 obj, int numObj) {
+		return obj.getObjectBuyPrice(numObj);
+	}
+	public double getRentPrice(Object2 obj, int numObj, int numDays, Season season) {
+		return obj.getObjectRentPrice(numObj, numDays, season);
+	}
+	public double getInstructorPrice(Instructor inst, int numSkiers, Season season) {
+		return inst.getInstructorPrice(numSkiers, season);
+	}
+	public double getSkipassPrice(Skipass skip, int numObj, Season season) {
+		return skip.getSkipassPrice(numObj, season);
+	}
+	public double getStoragePrice(Object2 obj, int numObj, int numDays) {
+		return obj.getObjectStoragePrice(numObj, numDays);
+	}
 	
 	//CALCOLO INCASSI E GUADAGNI
 	public Pair<String, String> getTotalRoundedGain() {
