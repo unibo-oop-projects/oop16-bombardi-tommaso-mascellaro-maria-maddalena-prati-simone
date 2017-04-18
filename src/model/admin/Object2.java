@@ -48,12 +48,7 @@ public enum Object2 {
 		return price;
 	}
 	private double getSingleDayRentPrice(Season season) {
-		double highSeasonRate=1.25, midSeasonRate=1.00, lowSeasonRate=0.75;
-		switch (season) {
-			case HIGH_SEASON:		return highSeasonRate*getSingleDayPrice();
-			case MID_SEASON:		return midSeasonRate*getSingleDayPrice();
-			default:				return lowSeasonRate*getSingleDayPrice();
-		}
+		return season.getSeasonRate()*getSingleDayPrice();
 	}
 	private double getSingleDayPrice() {
 		switch (this) {
