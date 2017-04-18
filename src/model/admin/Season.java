@@ -21,7 +21,15 @@ public enum Season {
 			case MID_SEASON:		return "Febbraio-Marzo";
 			default:				return "Altro Periodo";
 		}
-	}	
+	}
+	//PERCENTUALE STAGIONE
+	public double getSeasonRate() {
+		switch (this) {
+			case HIGH_SEASON:		return 1.25;
+			case MID_SEASON:		return 1.00;
+			default:				return 0.75;
+		}
+	}
 	
     public String toString() {
         return this.toString();
