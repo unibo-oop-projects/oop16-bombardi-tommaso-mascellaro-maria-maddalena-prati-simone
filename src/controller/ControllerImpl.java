@@ -1,5 +1,6 @@
 package controller;
 
+import java.util.Optional;
 import java.util.Set;
 
 import controller.interfaces.Controller;
@@ -18,34 +19,64 @@ public class ControllerImpl implements Controller {
 	
 	public ControllerImpl() {
 		this.ma=new AdminImpl();
-	}
+	}	
 	
 	//AUTENTICAZIONE UTENTI E PROPRIETARI
 	public void loginAdmin (String username, String password) {
-		if(checkAdmin(username, password)) ma.loginAdmin(username, password);
+		if(checkString(username)&&checkString(password)) ma.loginAdmin(username, password);
 		else throw new IllegalArgumentException();
 	}
 	public void loginUser (String username, String password) {
-		if(checkUser(username, password)) ;
+		if(checkString(username)&&checkString(password)) ;
 		else throw new IllegalArgumentException();
 	}
 	
 	//CONTROLLO VALORI INPUT
-	private boolean checkAdmin (String username, String password) {
-		return ma.checkAdmin(username, password);
+	public Optional<Integer> checkObjects (String num) {
+		Optional<Integer> op = Optional.empty();
+		if(this.checkInteger(num)) {
+			Integer val = new Integer(num);
+			if(val>=1&&val<=10) op = Optional.of(val);	
+		}
+		return op;
 	}
-	private boolean checkUser (String username, String password) {
-		return true;
+	public Optional<Integer> checkDays (String num) {
+		Optional<Integer> op = Optional.empty();
+		if(this.checkInteger(num)) {
+			Integer val = new Integer(num);
+			if(val>=1&&val<=20) op = Optional.of(val);	
+		}
+		return op;
 	}
-	private boolean checkQuantity (int numObj) {
-		return true;
+	public Optional<Integer> checkStudents (String num) {
+		Optional<Integer> op = Optional.empty();
+		if(this.checkInteger(num)) {
+			Integer val = new Integer(num);
+			if(val>=1&&val<=4) op = Optional.of(val);	
+		}
+		return op;
+	}
+	public Optional<String> checkUsers (String info) {
+		Optional<String> op = Optional.empty();
+		if(this.checkString(info)) {
+			if(info.length()>=5&&info.length()<=8) op = Optional.of(info);
+		}
+		return op;
 	}	
-	private boolean checkDays (int numDays) {
-		return true;
-	}
-	private boolean checkStudents (int numStudents) {
-		return true;
-	}
+    private boolean checkInteger(String num) {
+        int verifica=0;
+        try {
+            verifica=Integer.parseInt(num);
+            if (verifica>0) return true;
+            else return false;
+        } catch (NumberFormatException n) {
+            return false;
+        }
+    }
+    private boolean checkString(String str) {
+        if (!str.isEmpty()&&!checkInteger(str)) return true;
+        else return false;
+    }
 	
 	//VISUALIZZAZIONE ARTICOLI DISPONIBILI
 	public Set<Object1> getBuyObjects() {	
@@ -60,32 +91,55 @@ public class ControllerImpl implements Controller {
 	public Set<Skipass> getSkipass() {
 		return ma.getSkipass();
 	}
+	public Set<Season> getSeasons() {
+		return ma.getSeasons();
+	}
+	public Set<Operation> getOperationTypes() {
+		return ma.getOperationTypes();
+	}
 	
 	//AGGIUNTA ARTICOLI E SERVIZI AL CARRELLO
-	public void addBuyObject (Object1 obj, int numObj) {
-		if(this.checkQuantity(numObj)) {	
-		}
-		else throw new IllegalArgumentException();
+	public void addBuyObject (Object1 obj, String numObj) {
+		if(!this.checkObjects(numObj).isPresent()) throw new IllegalArgumentException();
+		else ;
 	}
-	public void addRentObject (Object2 obj, int numObj, int numDays, Season season) {
-		if(this.checkQuantity(numObj) && this.checkDays(numDays)) {
-		}
-		else throw new IllegalArgumentException();
+	public void addRentObject (Object2 obj, String numObj, String numDays, Season season) {
+		if(!this.checkObjects(numObj).isPresent()||!this.checkDays(numObj).isPresent()) throw new IllegalArgumentException();
+		else ;
 	}
-	public void addInstructor (Instructor type, int numStudents, Season season) {
-		if(this.checkStudents(numStudents)) {
-		}
-		else throw new IllegalArgumentException();
+	public void addInstructor (Instructor type, String numStudents, Season season) {
+		if(!this.checkStudents(numStudents).isPresent()) throw new IllegalArgumentException();
+		else ;
 	}
-	public void addSkipass (Skipass type, int numObj, Season season) {
-		if(this.checkQuantity(numObj)) {		
-		}
-		else throw new IllegalArgumentException();
+	public void addSkipass (Skipass type, String numObj, Season season) {
+		if(!this.checkObjects(numObj).isPresent()) throw new IllegalArgumentException();
+		else ;
 	}
-	public void addStorage (Object2 obj, int numObj, int numDays) {
-		if(this.checkQuantity(numObj) && this.checkDays(numDays)) {
-		}
-		else throw new IllegalArgumentException();
+	public void addStorage (Object2 obj, String numObj, String numDays) {
+		if(!this.checkObjects(numObj).isPresent()||!this.checkDays(numObj).isPresent()) throw new IllegalArgumentException();
+		else ;
+	}
+	
+	//CALCOLO PREZZO OPERAZIONE
+	public String getBuyPrice(Object1 obj, String numObj) {
+		if(!this.checkObjects(numObj).isPresent()) throw new IllegalArgumentException();
+		else return ma.round(ma.getBuyPrice(obj, this.checkObjects(numObj).get()))+" €";
+	}
+	public String getRentPrice(Object2 obj, String numObj, String numDays, Season season) {
+		if(!this.checkObjects(numObj).isPresent()||!this.checkDays(numDays).isPresent()) throw new IllegalArgumentException();	
+		else return ma.round(ma.getRentPrice(obj, this.checkObjects(numObj).get(), this.checkDays(numDays).get(), season))+" €";
+	}
+	public String getInstructorPrice(Instructor inst, String numSkiers, Season season) {
+		if(!this.checkStudents(numSkiers).isPresent()) throw new IllegalArgumentException();
+		else return ma.round(ma.getInstructorPrice(inst, this.checkStudents(numSkiers).get(), season))+" €";
+	}
+	public String getSkipassPrice(Skipass skip, String numObj, Season season) {
+		if(!this.checkObjects(numObj).isPresent()) throw new IllegalArgumentException();
+		else return ma.round(ma.getSkipassPrice(skip, this.checkObjects(numObj).get(), season))+" €";
+	}
+	public String getStoragePrice(Object2 obj, String numObj, String numDays) {
+		if(!this.checkObjects(numObj).isPresent()||!this.checkDays(numDays).isPresent()) throw new IllegalArgumentException();
+		return ma.round(ma.getStoragePrice(obj, this.checkObjects(numObj).get(), this.checkDays(numDays).get()))+" €";
 	}
 	
 	//SALDO NEGOZIO E GESTIONE OPERAZIONI
@@ -133,6 +187,7 @@ public class ControllerImpl implements Controller {
         System.out.println("ACQUISTO");
         for(Object1 obj : ci.getBuyObjects()) {
         	System.out.println(obj.getObjectDescription()+" --->> "+obj.getObjectBuyPrice(1));
+        	System.out.println(ci.getBuyPrice(obj, ""+3));
         }
         System.out.println("NOLEGGIO E DEPOSITO");
         for(Object2 obj : ci.getRentAndStorageObjects()) {
