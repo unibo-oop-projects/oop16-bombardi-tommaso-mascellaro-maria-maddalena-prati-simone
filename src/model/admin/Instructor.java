@@ -31,12 +31,7 @@ public enum Instructor {
 		return price;
 	}
 	private double getSinglePersonInstructorPrice(Season season) {
-		double highSeasonRate=1.25, midSeasonRate=1.00, lowSeasonRate=0.75;
-		switch (season) {
-			case HIGH_SEASON:		return highSeasonRate*getSinglePersonPrice();
-			case MID_SEASON:		return midSeasonRate*getSinglePersonPrice();
-			default:				return lowSeasonRate*getSinglePersonPrice();
-		}
+		return season.getSeasonRate()*getSinglePersonPrice();
 	}
 	private double getSinglePersonPrice() {
 		switch (this) {
