@@ -11,7 +11,6 @@ public enum Object1 {
 	SNOW_MASK,
 	GLOVES,
 	SCARF,
-	SNOW_CAP,
 	SNOW_COAT,
 	SNOW_PANTS,
 	SNOW_BOOTS;
@@ -20,18 +19,17 @@ public enum Object1 {
 	public String getObjectDescription() {
 		switch (this) {
 			case SKIS:				return "Sci";
-			case SKI_BOOTS:			return "Scarponi Per Sci";
-			case SKI_POLES:			return "Racchette Per Sci";
+			case SKI_BOOTS:			return "Scarponi Sci";
+			case SKI_POLES:			return "Racchette Sci";
 			case SNOWBOARD:			return "Snowboard";
-			case SNOWBOARD_BOOTS:	return "Scarponi Per Snowboard";
+			case SNOWBOARD_BOOTS:	return "Scarponi Snow";
 			case HELMET:			return "Casco";
 			case SNOW_MASK:			return "Maschera";
 			case GLOVES:			return "Guanti";
 			case SCARF:				return "Sciarpa";
-			case SNOW_CAP:			return "Berretto";
 			case SNOW_COAT:			return "Giacca A Vento";
-			case SNOW_PANTS:		return "Pantaloni Da Neve";
-			default:				return "Scaroni Da Neve";
+			case SNOW_PANTS:		return "Pantaloni Neve";
+			default:				return "Scaroni Neve";
 		}
 	}
 	//PERCORSO IMMAGINE ARTICOLO
@@ -46,7 +44,6 @@ public enum Object1 {
 			case SNOW_MASK:			return "pictures/maschera.jpg";
 			case GLOVES:			return "pictures/guanti.jpg";
 			case SCARF:				return "pictures/sciarpa.jpg";
-			case SNOW_CAP:			return "pictures/berretto.jpg";
 			case SNOW_COAT:			return "pictures/giacca_vento.jpg";
 			case SNOW_PANTS:		return "pictures/pantaloni_neve.jpg";
 			default:				return "pictures/scarponi_neve.jpg";
@@ -66,8 +63,7 @@ public enum Object1 {
 			case HELMET:			return 69.90;
 			case SNOW_MASK:			return 29.90;
 			case GLOVES:			return 19.90;
-			case SCARF:				return 9.90;
-			case SNOW_CAP:			return 14.90;
+			case SCARF:				return 14.90;
 			case SNOW_COAT:			return 99.90;
 			case SNOW_PANTS:		return 49.90;
 			default:				return 84.90;
