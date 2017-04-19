@@ -48,7 +48,7 @@ public class CheckImpl implements Check {
         }
     }
     private boolean checkString(String str) {
-        if (!str.isEmpty()&&!checkInteger(str)) return true;
+        if (!str.isEmpty()&&!this.checkInteger(str)) return true;
         else return false;
     }
 
