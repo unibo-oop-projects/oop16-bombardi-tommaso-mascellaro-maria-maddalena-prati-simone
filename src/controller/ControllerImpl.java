@@ -1,8 +1,8 @@
 package controller;
 
-import java.util.Optional;
 import java.util.Set;
 
+import controller.interfaces.Check;
 import controller.interfaces.Controller;
 import model.admin.Instructor;
 import model.admin.AdminImpl;
@@ -12,71 +12,49 @@ import model.admin.Operation;
 import model.admin.Pair;
 import model.admin.Season;
 import model.admin.Skipass;
+import model.admin.interfaces.Admin;
 
 public class ControllerImpl implements Controller {
 	
-	private final AdminImpl ma;
+	private final Admin ma;
+	private final Check ch;
 	
 	public ControllerImpl() {
 		this.ma=new AdminImpl();
-	}	
+		this.ch=new CheckImpl();
+		this.setDemo();
+	}
+	
+	private void setDemo() {
+		ma.getAdmins().add(new Pair<String, String>("mario78", "78mario"));
+		ma.getAdmins().add(new Pair<String, String>("laura90", "90laura"));
+		ma.getAdmins().add(new Pair<String, String>("andrea85", "85andrea"));
+		ma.getAdmins().add(new Pair<String, String>("tommi96", "96tommi"));
+		ma.getOperations().put(new Pair<Integer, String>(1, "ciccio"), new Pair<Operation, Pair<Double,Double>>
+			(Operation.INSTRUCTOR, new Pair<>(50.00, 2.00)));
+		ma.getOperations().put(new Pair<Integer, String>(2, "simo"), new Pair<Operation, Pair<Double,Double>>
+			(Operation.STORAGE, new Pair<>(32.50, 10.00)));
+		ma.getOperations().put(new Pair<Integer, String>(3, "mari"), new Pair<Operation, Pair<Double,Double>>
+			(Operation.BUY, new Pair<>(150.90, 7.00)));
+		ma.getOperations().put(new Pair<Integer, String>(4, "antonio"), new Pair<Operation, Pair<Double,Double>>
+			(Operation.RENT, new Pair<>(80.00, 15.50)));
+		ma.getOperations().put(new Pair<Integer, String>(5, "ciccio"), new Pair<Operation, Pair<Double,Double>>
+			(Operation.SKIPASS, new Pair<>(160.90, 4.00)));
+		ma.getOperations().put(new Pair<Integer, String>(6, "ciccio"), new Pair<Operation, Pair<Double,Double>>
+			(Operation.INSTRUCTOR, new Pair<>(70.00, 4.00)));
+		ma.getOperations().put(new Pair<Integer, String>(7, "babbo"), new Pair<Operation, Pair<Double,Double>>
+			(Operation.INSTRUCTOR, new Pair<>(65.00, 1.00)));
+	}
 	
 	//AUTENTICAZIONE UTENTI E PROPRIETARI
 	public void loginAdmin (String username, String password) {
-		if(checkString(username)&&checkString(password)) ma.loginAdmin(username, password);
+		if(ch.checkUsers(username).isPresent()&&ch.checkUsers(password).isPresent()) ma.loginAdmin(username, password);
 		else throw new IllegalArgumentException();
 	}
 	public void loginUser (String username, String password) {
-		if(checkString(username)&&checkString(password)) ;
+		if(ch.checkUsers(username).isPresent()&&ch.checkUsers(password).isPresent()) ;
 		else throw new IllegalArgumentException();
 	}
-	
-	//CONTROLLO VALORI INPUT
-	public Optional<Integer> checkObjects (String num) {
-		Optional<Integer> op = Optional.empty();
-		if(this.checkInteger(num)) {
-			Integer val = new Integer(num);
-			if(val>=1&&val<=10) op = Optional.of(val);	
-		}
-		return op;
-	}
-	public Optional<Integer> checkDays (String num) {
-		Optional<Integer> op = Optional.empty();
-		if(this.checkInteger(num)) {
-			Integer val = new Integer(num);
-			if(val>=1&&val<=20) op = Optional.of(val);	
-		}
-		return op;
-	}
-	public Optional<Integer> checkStudents (String num) {
-		Optional<Integer> op = Optional.empty();
-		if(this.checkInteger(num)) {
-			Integer val = new Integer(num);
-			if(val>=1&&val<=4) op = Optional.of(val);	
-		}
-		return op;
-	}
-	public Optional<String> checkUsers (String info) {
-		Optional<String> op = Optional.empty();
-		if(this.checkString(info)) {
-			if(info.length()>=5&&info.length()<=8) op = Optional.of(info);
-		}
-		return op;
-	}	
-    private boolean checkInteger(String num) {
-        int verifica=0;
-        try {
-            verifica=Integer.parseInt(num);
-            if (verifica>0) return true;
-            else return false;
-        } catch (NumberFormatException n) {
-            return false;
-        }
-    }
-    private boolean checkString(String str) {
-        if (!str.isEmpty()&&!checkInteger(str)) return true;
-        else return false;
-    }
 	
 	//VISUALIZZAZIONE ARTICOLI DISPONIBILI
 	public Set<Object1> getBuyObjects() {	
@@ -97,54 +75,72 @@ public class ControllerImpl implements Controller {
 	public Set<Operation> getOperationTypes() {
 		return ma.getOperationTypes();
 	}
+	public Object1 getBuyObject(String image) {
+		return ma.getBuyObject(image);
+	}
+	public Object2 getRentAndStorageObject(String image) {
+		return ma.getRentAndStorageObject(image);
+	}
+	public Instructor getInstructor(String description) {
+		return ma.getInstructor(description);
+	}
+	public Skipass getSkipass(String description) {
+		return ma.getSkipass(description);
+	}
+	public Season getSeason(String detail) {
+		return ma.getSeason(detail);
+	}
+	public Operation getOperationType(String description) {
+		return ma.getOperationType(description);
+	}
 	
 	//AGGIUNTA ARTICOLI E SERVIZI AL CARRELLO
 	public void addBuyObject (Object1 obj, String numObj) {
-		if(!this.checkObjects(numObj).isPresent()) throw new IllegalArgumentException();
+		if(!ch.checkObjects(numObj).isPresent()) throw new IllegalArgumentException();
 		else ;
 	}
 	public void addRentObject (Object2 obj, String numObj, String numDays, Season season) {
-		if(!this.checkObjects(numObj).isPresent()||!this.checkDays(numObj).isPresent()) throw new IllegalArgumentException();
+		if(!ch.checkObjects(numObj).isPresent()||!ch.checkDays(numObj).isPresent()) throw new IllegalArgumentException();
 		else ;
 	}
 	public void addInstructor (Instructor type, String numStudents, Season season) {
-		if(!this.checkStudents(numStudents).isPresent()) throw new IllegalArgumentException();
+		if(!ch.checkStudents(numStudents).isPresent()) throw new IllegalArgumentException();
 		else ;
 	}
 	public void addSkipass (Skipass type, String numObj, Season season) {
-		if(!this.checkObjects(numObj).isPresent()) throw new IllegalArgumentException();
+		if(!ch.checkObjects(numObj).isPresent()) throw new IllegalArgumentException();
 		else ;
 	}
 	public void addStorage (Object2 obj, String numObj, String numDays) {
-		if(!this.checkObjects(numObj).isPresent()||!this.checkDays(numObj).isPresent()) throw new IllegalArgumentException();
+		if(!ch.checkObjects(numObj).isPresent()||!ch.checkDays(numObj).isPresent()) throw new IllegalArgumentException();
 		else ;
 	}
 	
 	//CALCOLO PREZZO OPERAZIONE
 	public String getBuyPrice(Object1 obj, String numObj) {
-		if(!this.checkObjects(numObj).isPresent()) throw new IllegalArgumentException();
-		else return ma.round(ma.getBuyPrice(obj, this.checkObjects(numObj).get()))+" €";
+		if(!ch.checkObjects(numObj).isPresent()) throw new IllegalArgumentException();
+		else return ma.round(ma.getBuyPrice(obj, ch.checkObjects(numObj).get()))+" €";
 	}
 	public String getRentPrice(Object2 obj, String numObj, String numDays, Season season) {
-		if(!this.checkObjects(numObj).isPresent()||!this.checkDays(numDays).isPresent()) throw new IllegalArgumentException();	
-		else return ma.round(ma.getRentPrice(obj, this.checkObjects(numObj).get(), this.checkDays(numDays).get(), season))+" €";
+		if(!ch.checkObjects(numObj).isPresent()||!ch.checkDays(numDays).isPresent()) throw new IllegalArgumentException();	
+		else return ma.round(ma.getRentPrice(obj, ch.checkObjects(numObj).get(), ch.checkDays(numDays).get(), season))+" €";
 	}
 	public String getInstructorPrice(Instructor inst, String numSkiers, Season season) {
-		if(!this.checkStudents(numSkiers).isPresent()) throw new IllegalArgumentException();
-		else return ma.round(ma.getInstructorPrice(inst, this.checkStudents(numSkiers).get(), season))+" €";
+		if(!ch.checkStudents(numSkiers).isPresent()) throw new IllegalArgumentException();
+		else return ma.round(ma.getInstructorPrice(inst, ch.checkStudents(numSkiers).get(), season))+" €";
 	}
 	public String getSkipassPrice(Skipass skip, String numObj, Season season) {
-		if(!this.checkObjects(numObj).isPresent()) throw new IllegalArgumentException();
-		else return ma.round(ma.getSkipassPrice(skip, this.checkObjects(numObj).get(), season))+" €";
+		if(!ch.checkObjects(numObj).isPresent()) throw new IllegalArgumentException();
+		else return ma.round(ma.getSkipassPrice(skip, ch.checkObjects(numObj).get(), season))+" €";
 	}
 	public String getStoragePrice(Object2 obj, String numObj, String numDays) {
-		if(!this.checkObjects(numObj).isPresent()||!this.checkDays(numDays).isPresent()) throw new IllegalArgumentException();
-		return ma.round(ma.getStoragePrice(obj, this.checkObjects(numObj).get(), this.checkDays(numDays).get()))+" €";
+		if(!ch.checkObjects(numObj).isPresent()||!ch.checkDays(numDays).isPresent()) throw new IllegalArgumentException();
+		return ma.round(ma.getStoragePrice(obj, ch.checkObjects(numObj).get(), ch.checkDays(numDays).get()))+" €";
 	}
 	
 	//SALDO NEGOZIO E GESTIONE OPERAZIONI
 	public Set<Pair<Integer, String>> getAllOperations() {
-		return ma.getOperationsKeys();
+		return ma.getAllOperations();
 	}
 	public Set<Pair<Integer, String>> getUserOperations(String user) {
 		return ma.getUserOperations(user);
@@ -154,74 +150,18 @@ public class ControllerImpl implements Controller {
 	}
 	public Set<Pair<Integer, String>> getUserAndTypeOperations(String user, Operation type) {
 		return ma.getUserAndTypeOperations(user, type);
-	}	
-	public Pair<Operation, Pair<Double, Double>> getOperation(Pair<Integer, String> operation) {
-		return ma.getOperation(operation);
 	}
-	public String getOperationDetails(Pair<Operation, Pair<Double, Double>> operation) {
+	public String getOperationDescription(Pair<Integer, String> operation) {
+		return ma.getOperationDescription(operation);
+	}
+	public String getOperationDetails(Pair<Integer, String> operation) {
 		return ma.getOperationDetails(operation);
+	}
+	public Pair<String, String> getOperationGain(Pair<Integer, String> operation) {
+		return ma.getOperationRoundedGain(operation);
 	}
 	public Pair<String, String> getTotalGain() {
 		return ma.getTotalRoundedGain();
 	}
-	public Pair<String, String> getOperationGain(Pair<Operation, Pair<Double, Double>> operation) {
-		return ma.getOperationRoundedGain(operation);
-	}
-	
-    private void stampa(ControllerImpl ci, Pair<Integer, String> oper) {
-    	System.out.print(oper.getX()+" // ");
-    	System.out.print(oper.getY()+" // ");
-    	System.out.print(ci.getOperation(oper).getX().getOperationDescription()+" // ");
-    	System.out.print(ci.getOperationDetails(ci.getOperation(oper))+" // "); 
-    	System.out.print(ci.getOperationGain(ci.getOperation(oper)).getX()+" // ");
-    	System.out.print(ci.getOperationGain(ci.getOperation(oper)).getY());       	
-    	System.out.println();
-    }
-	
-    public static void main(final String[] args) {   	
-        
-    	ControllerImpl ci = new ControllerImpl();
-        
-        ci.loginAdmin("MarioRossi78", "Mros7");
-        
-        System.out.println("ACQUISTO");
-        for(Object1 obj : ci.getBuyObjects()) {
-        	System.out.println(obj.getObjectDescription()+" --->> "+obj.getObjectBuyPrice(1));
-        	System.out.println(ci.getBuyPrice(obj, ""+3));
-        }
-        System.out.println("NOLEGGIO E DEPOSITO");
-        for(Object2 obj : ci.getRentAndStorageObjects()) {
-        	System.out.println(obj.getObjectDescription()+" --->> "+obj.getObjectRentPrice(1, 1, Season.MID_SEASON)+" --->> "+obj.getObjectStoragePrice(1, 1));
-        }
-        System.out.println("MAESTRO");
-        for(Instructor inst : ci.getInstructors()) {
-        	System.out.println(inst.getInstructorDescription()+" --->> "+inst.getInstructorPrice(1, Season.MID_SEASON)+" --->> "+inst.getDuration());
-        }
-        System.out.println("SKIPASS");
-        for(Skipass skip : ci.getSkipass()) {
-        	System.out.println(skip.getSkipassDescription()+" --->> "+skip.getSkipassPrice(1, Season.MID_SEASON)+" ---> "+skip.getDuration());
-        }
-        
-        System.out.println("TUTTE LE OPERAZIONI");
-        for(Pair<Integer, String> oper : ci.getAllOperations()) {
-        	ci.stampa(ci, oper);
-        }
-        System.out.println("OPERAZIONI DELLO USER CICCIO");
-        for(Pair<Integer, String> oper : ci.getUserOperations("ciccio")) {
-        	ci.stampa(ci, oper);
-        }
-        System.out.println("OPERAZIONI DI TIPO ACQUISTO");
-        for(Pair<Integer, String> oper : ci.getTypeOperations(Operation.BUY)) {
-        	ci.stampa(ci, oper);
-        }
-        System.out.println("OPERAZIONI DELLO USER CICCIO DI TIPO SKIPASS");
-        for(Pair<Integer, String> oper : ci.getUserAndTypeOperations("ciccio", Operation.SKIPASS)) {
-        	ci.stampa(ci, oper);
-        }
-        
-        System.out.println("INCASSO TOTALE= "+ci.getTotalGain().getX());
-        System.out.println("GUADAGNO TOTALE= "+ci.getTotalGain().getY());
-       
-    }
 
 }
