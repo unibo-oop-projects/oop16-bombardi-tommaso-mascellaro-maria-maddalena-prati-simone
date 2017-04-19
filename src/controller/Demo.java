@@ -1,0 +1,37 @@
+package controller;
+
+import java.util.List;
+import java.util.Map;
+
+import model.admin.Pair;
+import model.admin.enums.Operation;
+
+public class Demo {
+	
+	public void setDemo(List<Pair<String, String>> admins,
+		Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> operations) {
+			if(admins.isEmpty()) {
+				admins.add(new Pair<String, String>("mario78", "78mario"));
+				admins.add(new Pair<String, String>("laura90", "90laura"));
+				admins.add(new Pair<String, String>("andrea85", "85andrea"));
+				admins.add(new Pair<String, String>("tommi96", "96tommi"));
+			}
+			if(operations.isEmpty()) {
+				operations.put(new Pair<Integer, String>(1, "anto63"), new Pair<Operation, Pair<Double,Double>>
+					(Operation.INSTRUCTOR, new Pair<>(50.00, 2.00)));
+				operations.put(new Pair<Integer, String>(2, "meri91"), new Pair<Operation, Pair<Double,Double>>
+					(Operation.STORAGE, new Pair<>(32.50, 10.00)));
+				operations.put(new Pair<Integer, String>(3, "meri91"), new Pair<Operation, Pair<Double,Double>>
+					(Operation.BUY, new Pair<>(150.90, 7.00)));
+				operations.put(new Pair<Integer, String>(4, "simo96"), new Pair<Operation, Pair<Double,Double>>
+					(Operation.RENT, new Pair<>(80.00, 15.50)));
+				operations.put(new Pair<Integer, String>(5, "simo96"), new Pair<Operation, Pair<Double,Double>>
+					(Operation.SKIPASS, new Pair<>(160.90, 4.00)));
+				operations.put(new Pair<Integer, String>(6, "anto63"), new Pair<Operation, Pair<Double,Double>>
+					(Operation.INSTRUCTOR, new Pair<>(70.00, 4.00)));
+				operations.put(new Pair<Integer, String>(7, "meri91"), new Pair<Operation, Pair<Double,Double>>
+					(Operation.INSTRUCTOR, new Pair<>(65.00, 1.00)));
+			}
+	}
+
+}
