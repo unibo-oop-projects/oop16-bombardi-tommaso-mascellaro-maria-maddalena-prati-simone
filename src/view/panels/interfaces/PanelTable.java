@@ -1,5 +1,7 @@
 package view.panels.interfaces;
 
-public interface PanelTable {
+import javax.swing.JPanel;
 
+public interface PanelTable {
+	public JPanel getPanelTable();
 }
