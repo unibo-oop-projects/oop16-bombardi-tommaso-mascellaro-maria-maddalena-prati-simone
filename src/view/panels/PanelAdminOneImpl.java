@@ -64,7 +64,7 @@ public class PanelAdminOneImpl extends JPanel implements PanelAdminOne{
 		
 		
     	this.btnRetMenu = new JButton("Torna al Menù");
-		this.btnRetMenu.setBounds(300, 400, 150, 50);
+		this.btnRetMenu.setBounds((int)(FrameSize.WIDTH.getValue()/1.5), (int)(FrameSize.HEIGHT.getValue()/1.3), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
 		this.add(btnRetMenu);
 		
 		this.setLayout(null);

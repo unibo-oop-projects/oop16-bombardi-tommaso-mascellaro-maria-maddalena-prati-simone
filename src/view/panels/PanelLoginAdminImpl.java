@@ -1,5 +1,10 @@
 package view.panels;
 
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.Image;
+
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -24,38 +29,55 @@ public class PanelLoginAdminImpl extends JPanel implements PanelLoginAdmin {
 	private final JButton login;
 	private final JButton btnReturnMenu;
 	
+	private final ImageIcon img;
+	private final JLabel labelImg;
+	
 	public PanelLoginAdminImpl(){
 		
+		img = new ImageIcon("pictures/sfondo.jpg");
+		Image scaledImage = img.getImage().getScaledInstance(FrameSize.WIDTH.getValue(), FrameSize.HEIGHT.getValue(), Image.SCALE_DEFAULT);
+		img.setImage(scaledImage);	
+		labelImg = new JLabel(img);
+		this.labelImg.setBounds(0, 0, FrameSize.WIDTH.getValue(), FrameSize.HEIGHT.getValue());
+		
 		this.labLoginAdmin = new JLabel("LOGIN ADMIN");
-	    this.labLoginAdmin.setBounds(90, 15, 100, 16);
-		this.add(labLoginAdmin);
+	    this.labLoginAdmin.setBounds((int)(FrameSize.WIDTH.getValue()/15), (int)(FrameSize.HEIGHT.getValue()/25), FrameSize.WIDTH.getValue(), FrameSize.HEIGHT.getValue()/15);
+	    this.labLoginAdmin.setFont(new Font("Tahoma", Font.PLAIN, FrameSize.WIDTH.getValue()/20));
+		this.labLoginAdmin.setForeground(Color.RED);
+	    this.labelImg.add(labLoginAdmin);
 		
 		this.labusername = new JLabel("Username");
-		this.labusername.setBounds(20, 53, 100, 16);
-		this.add(labusername);
+		this.labusername.setBounds((int)(FrameSize.WIDTH.getValue()/6), (int)(FrameSize.HEIGHT.getValue()/5), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/20);
+		this.labusername.setFont(new Font("Tahoma", Font.PLAIN, FrameSize.WIDTH.getValue()/25));
+		this.labusername.setForeground(Color.RED);
+		this.labelImg.add(labusername);
 		
 		this.labpassword = new JLabel("Password");
-		this.labpassword.setBounds(20, 93, 100, 16);
-		this.add(labpassword);
+		this.labpassword.setBounds((int)(FrameSize.WIDTH.getValue()/6), (int)(FrameSize.HEIGHT.getValue()/3), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/20);
+		this.labpassword.setFont(new Font("Tahoma", Font.PLAIN, FrameSize.WIDTH.getValue()/25));
+		this.labpassword.setForeground(Color.RED);
+		this.labelImg.add(labpassword);
 		
 		this.username = new JTextField();
-		this.username.setBounds(107, 47, 130, 26);
-		this.add(username);
-		this.username.setColumns(10);
+		this.username.setBounds((int)(FrameSize.WIDTH.getValue()/2), (int)(FrameSize.HEIGHT.getValue()/5), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/20);
+		this.labelImg.add(username);
+		//this.username.setColumns(10);
 		
 		this.password = new JPasswordField();
-		this.password.setBounds(107, 87, 130, 26);
-		this.add(password);
-		this.password.setColumns(10);
+		this.password.setBounds((int)(FrameSize.WIDTH.getValue()/2), (int)(FrameSize.HEIGHT.getValue()/3), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/20);
+		this.labelImg.add(password);
+		//this.password.setColumns(10);
 		
 		
-		this.login = new JButton("login");
-		this.login.setBounds(50, 200, 130, 26);
-		this.add(login);
+		this.login = new JButton("LogIn");
+		this.login.setBounds((int)(FrameSize.WIDTH.getValue()/5), (int)(FrameSize.HEIGHT.getValue()/1.3), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
+		this.labelImg.add(login);
 		
 		this.btnReturnMenu = new JButton("torna al menù");
-		this.btnReturnMenu.setBounds(200, 200, 130, 26);
-		this.add(btnReturnMenu);
+		this.btnReturnMenu.setBounds((int)(FrameSize.WIDTH.getValue()/1.5), (int)(FrameSize.HEIGHT.getValue()/1.3), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
+		this.labelImg.add(btnReturnMenu);
+		
+		this.add(labelImg);
 		this.setLayout(null);
 		this.setVisible(false);
 		

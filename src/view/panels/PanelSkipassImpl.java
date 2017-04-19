@@ -1,70 +1,130 @@
 package view.panels;
 
+import java.awt.Color;
 import java.awt.Font;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JTextField;
 
+import controller.ControllerImpl;
+import controller.interfaces.Controller;
+import model.admin.Season;
+import model.admin.Skipass;
 import view.panels.interfaces.PanelSkipass;
 
 public class PanelSkipassImpl extends JPanel implements PanelSkipass {
 
 	private static final long serialVersionUID = 1L;
+	private final Controller ci;
+
 	
 	private final JLabel title;
 	private final JLabel days;
 	private final JLabel season;
+	private final JLabel labPrice;
+	private final JLabel number;
 	
 	private final JComboBox<String> listDays;
 	private final JComboBox<String> listSeason;
+	private final JTextField quantity;
 	
+	private final Color bluette;
+	
+	private final JButton btnPrice;
 	private final JButton btnRetMenu;
-	//private final String numDays;
-	//private final String numSeason;
-
+	private final JButton btnAddCart;
+	
 	public PanelSkipassImpl(){
-		
+    	this.ci = new ControllerImpl();
+
 		this.title = new JLabel ("Acquista lo skipass per la tua vacanza");
-		this.title.setBounds(10, 10, 350, 30);
-		this.title.setFont(new Font("Tahoma",Font.PLAIN, 20));
+		this.title.setBounds((int)(FrameSize.WIDTH.getValue()/8), (int)(FrameSize.HEIGHT.getValue()/20), (int)(FrameSize.WIDTH.getValue()/1.5), FrameSize.HEIGHT.getValue()/10);
+		this.title.setFont(new Font("Tahoma",Font.PLAIN, FrameSize.WIDTH.getValue()/25));
 		this.add(title);
 		
-		List<String> numDays = new ArrayList<>(Arrays.asList("mezzagiornata", "1", "3", "7", "15"));
-		List<String> numSeason = new ArrayList<>(Arrays.asList("alta stagione", "media", "bassa"));
+		this.listDays = new JComboBox<String>();
+		for(Skipass elem : ci.getSkipass()) {
+			this.listDays.addItem(elem.getSkipassDescription());
+		}	
+				
+		this.listSeason = new JComboBox<String>();
+		for(Season elem : ci.getSeasons()) {
+			this.listSeason.addItem(elem.getSeasonDetail());
+		}	
 		
 		this.days = new JLabel ("Scegli il numero di giorni");
-		this.days.setBounds(20, 85, 150, 20);
+		this.days.setBounds((int)(FrameSize.WIDTH.getValue()/6), (int)(FrameSize.HEIGHT.getValue()/5), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/20);
 		this.add(days);
 		
 		this.season = new JLabel ("Scegli il periodo");
-		this.season.setBounds(20, 130, 150, 20);
+		this.season.setBounds((int)(FrameSize.WIDTH.getValue()/6), (int)(FrameSize.HEIGHT.getValue()/3), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/20);
 		this.add(season);
 		
-		this.listDays = new JComboBox<>();
-		for(String elem : numDays) {
-			this.listDays.addItem(elem);
-		}		
-		this.listDays.setBounds(280, 85, 100, 20);
+		this.listDays.setBounds((int)(FrameSize.WIDTH.getValue()/2), (int)(FrameSize.HEIGHT.getValue()/5), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/20);
 		this.add(listDays);
 		
-		this.listSeason = new JComboBox<String>();
-		/*for(OperationType elem : OperationType.values()) {
-			this.listSeason.addItem(elem.getOperationDescription());
-		}	*/
-		for(String elem : numSeason){
-			this.listSeason.addItem(elem);
-		}
-		this.listSeason.setBounds(280, 130, 100, 20);
+		this.listSeason.setBounds((int)(FrameSize.WIDTH.getValue()/2), (int)(FrameSize.HEIGHT.getValue()/3), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/20);
 		this.add(listSeason);
 		
-		this.btnRetMenu = new JButton("Torna al Menù");
-		this.btnRetMenu.setBounds(300, 400, 150, 50);
+		this.number = new JLabel("Quantità");
+		this.number.setBounds((int)(FrameSize.WIDTH.getValue()/6), (int)(FrameSize.HEIGHT.getValue()/2.15), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/20);
+		this.add(number);
+		
+		this.quantity = new JTextField("1");
+		this.quantity.setBounds((int)(FrameSize.WIDTH.getValue()/2), (int)(FrameSize.HEIGHT.getValue()/2.15), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/20);
+		this.add(quantity);
+		
+		
+		this.btnRetMenu = new JButton("Pagina precedente");
+		this.btnRetMenu.setBounds((int)(FrameSize.WIDTH.getValue()/1.5), (int)(FrameSize.HEIGHT.getValue()/1.3), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
 		this.add(btnRetMenu);
+		
+		this.labPrice = new JLabel();
+		this.labPrice.setBounds((int)(FrameSize.WIDTH.getValue()/2), (int)(FrameSize.HEIGHT.getValue()/1.8), FrameSize.WIDTH.getValue()/2, FrameSize.HEIGHT.getValue()/10);
+		this.labPrice.setFont(new Font("Tahoma",Font.PLAIN, FrameSize.WIDTH.getValue()/25));
+		this.add(labPrice);
+		
+		this.btnPrice = new JButton ("Calcola Prezzo");
+		this.btnPrice.setBounds((int)(FrameSize.WIDTH.getValue()/2.68), (int)(FrameSize.HEIGHT.getValue()/1.3), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
+		this.add(btnPrice);
+		
+		this.btnAddCart = new JButton ("Aggiungi al carrello");
+		this.btnAddCart.setBounds((int)(FrameSize.WIDTH.getValue()/12), (int)(FrameSize.HEIGHT.getValue()/1.3), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
+		this.add(btnAddCart);
+		this.btnAddCart.setEnabled(false);
+		
+		this.btnPrice.addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				boolean exc = false;
+				String price = null;
+				String num = quantity.getText();
+				Skipass sk = ci.getSkipass(listDays.getSelectedItem().toString());
+				Season s = ci.getSeason(listSeason.getSelectedItem().toString());
+				
+				try {
+					price=ci.getSkipassPrice(sk, num, s);
+				} catch(IllegalArgumentException exception) {
+					exc=true;
+					JOptionPane.showMessageDialog(null, "IL NUMERO DI SKIPASS DEVE ESSERE COMPRESO TRA 1 E 10");
+					labPrice.setText("");
+				}
+				if(!exc) {
+					labPrice.setText(" Prezzo = "+price);
+					btnAddCart.setEnabled(true);
+				}
+			}
+		});
+		
+		this.bluette = new Color (171, 205, 239);
+		this.setBackground(bluette);
 		
 		this.setLayout(null);
 		this.setVisible(false);
