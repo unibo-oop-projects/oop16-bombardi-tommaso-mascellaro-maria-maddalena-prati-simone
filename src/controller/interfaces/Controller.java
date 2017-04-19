@@ -2,13 +2,13 @@ package controller.interfaces;
 
 import java.util.Set;
 
-import model.admin.Instructor;
-import model.admin.Object1;
-import model.admin.Object2;
-import model.admin.Operation;
 import model.admin.Pair;
-import model.admin.Season;
-import model.admin.Skipass;
+import model.admin.enums.Instructor;
+import model.admin.enums.Object1;
+import model.admin.enums.Object2;
+import model.admin.enums.Operation;
+import model.admin.enums.Season;
+import model.admin.enums.Skipass;
 
 public interface Controller {
 	
@@ -50,7 +50,7 @@ public interface Controller {
 	public Set<Pair<Integer, String>> getTypeOperations(Operation type);
 	public Set<Pair<Integer, String>> getUserAndTypeOperations(String user, Operation type);
 	public String getOperationDescription(Pair<Integer, String> operation);
-	public String getOperationDetails(Pair<Integer, String> operation);
+	public String getOperationDetail(Pair<Integer, String> operation);
 	public Pair<String, String> getOperationGain(Pair<Integer, String> operation);
 	public Pair<String, String> getTotalGain();
 
