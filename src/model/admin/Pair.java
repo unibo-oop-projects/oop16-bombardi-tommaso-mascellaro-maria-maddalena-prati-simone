@@ -29,7 +29,6 @@ public class Pair<X,Y> implements Serializable {
 		return y;
 	}
 
-	@Override
 	public int hashCode() {
 		final int prime = 31;
 		int result = 1;
@@ -39,7 +38,6 @@ public class Pair<X,Y> implements Serializable {
 	}
 
 	@SuppressWarnings("rawtypes")
-	@Override
 	public boolean equals(Object obj) {
 		if (this == obj)
 			return true;
@@ -61,7 +59,6 @@ public class Pair<X,Y> implements Serializable {
 		return true;
 	}
 
-	@Override
 	public String toString() {
 		return "Pair [x=" + x + ", y=" + y + "]";
 	}
