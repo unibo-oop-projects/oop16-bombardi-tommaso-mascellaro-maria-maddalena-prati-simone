@@ -10,140 +10,208 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import controller.ControllerImpl;
 import controller.interfaces.Controller;
+import view.panels.FrameSize;
 import view.panels.PanelAdminOneImpl;
 import view.panels.PanelBaseImpl;
 import view.panels.PanelBuyImpl;
+import view.panels.PanelInstructorImpl;
 import view.panels.PanelLoginAdminImpl;
+import view.panels.PanelRentImpl;
 import view.panels.PanelSkipassImpl;
+import view.panels.PanelTableImpl;
 import view.panels.PanelUserOneImpl;
 import view.panels.interfaces.PanelAdminOne;
 import view.panels.interfaces.PanelBase;
 import view.panels.interfaces.PanelBuy;
+import view.panels.interfaces.PanelInstructor;
 import view.panels.interfaces.PanelLoginAdmin;
+import view.panels.interfaces.PanelRent;
 import view.panels.interfaces.PanelSkipass;
+import view.panels.interfaces.PanelTable;
 import view.panels.interfaces.PanelUserOne;
 
 
 public class SkiCenterGUI extends JFrame  {
 	
 	private static final long serialVersionUID = 1L;
-	private final Controller ci = new ControllerImpl();
-	private final PanelBase panelsBasicObj = new PanelBaseImpl();
-	private final PanelLoginAdmin panelsLoginAdminObj = new PanelLoginAdminImpl();
-	private final PanelUserOne panelsUserOneObj = new PanelUserOneImpl();
-	private final PanelSkipass panelsSkipassObj = new PanelSkipassImpl();
-	private final PanelAdminOne panelsAdminOneObj = new PanelAdminOneImpl();
-	private final PanelBuy panelsBuyObj = new PanelBuyImpl();
+	private final Controller ci;
+	private final PanelBase panelBasicObj;
+	private final PanelLoginAdmin panelLoginAdminObj;
+	private final PanelUserOne panelUserOneObj;
+	private final PanelSkipass panelSkipassObj;
+	private final PanelAdminOne panelAdminOneObj;
+	private final PanelBuy panelBuyObj;
+	private final PanelRent panelRentObj;
+	private final PanelInstructor panelInstructorObj;
+	private final PanelTable panelTableObj;
 	
 	//cambia i pannelli, rp è il pannello da rimuovere, ap quello da aggiungere
 	private void switchPanel(JPanel rp, JPanel ap) {	
-		panelsBasicObj.getPanelBase().remove(rp);
-		panelsBasicObj.getPanelBase().add(ap);
+		panelBasicObj.getPanelBase().remove(rp);
+		panelBasicObj.getPanelBase().add(ap);
 		ap.setVisible(true);
 		rp.setVisible(false);
 	}
 	 
 	public SkiCenterGUI() throws IOException {
-		panelsBasicObj.getPanelBase().add(panelsBasicObj.getPanelWelcome());
-		panelsBasicObj.getPanelWelcome().setVisible(true);
+		
+		this.ci  = new ControllerImpl();
+		this.panelBasicObj = new PanelBaseImpl();
+		this.panelLoginAdminObj = new PanelLoginAdminImpl();
+		this.panelUserOneObj = new PanelUserOneImpl();
+		this.panelSkipassObj = new PanelSkipassImpl();
+		this.panelAdminOneObj  = new PanelAdminOneImpl();
+		this.panelBuyObj = new PanelBuyImpl();
+		this.panelRentObj = new PanelRentImpl();
+		this.panelInstructorObj = new PanelInstructorImpl();
+		this.panelTableObj = new PanelTableImpl();
+		
+		panelBasicObj.getPanelBase().add(panelBasicObj.getPanelWelcome());
+		panelBasicObj.getPanelWelcome().setVisible(true);
 		
 		/////////////////////////////PANNELLI UTENTE ///////////////////////////////
 		//VAI AL MENU USER
-		panelsBasicObj.getBtnUserPanel().addActionListener(new ActionListener() {	
+		panelBasicObj.getBtnUserPanel().addActionListener(new ActionListener() {	
 			public void actionPerformed(ActionEvent arg0) {
-				switchPanel(panelsBasicObj.getPanelWelcome(), panelsUserOneObj.getPanelUserOne());
+				switchPanel(panelBasicObj.getPanelWelcome(), panelUserOneObj.getPanelUserOne());
 			}
 		});
 		//TORNA AL PANNELLO WELCOME
-		panelsUserOneObj.getBtnTornaMenu().addActionListener(new ActionListener() {
+		panelUserOneObj.getBtnTornaMenu().addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				switchPanel(panelsUserOneObj.getPanelUserOne(), panelsBasicObj.getPanelWelcome());
+				switchPanel(panelUserOneObj.getPanelUserOne(), panelBasicObj.getPanelWelcome());
 			}
 		});
 		//VAI ALLA PAGINA SKIPASS
-		panelsUserOneObj.getBtnSkipass().addActionListener(new ActionListener() {
+		panelUserOneObj.getBtnSkipass().addActionListener(new ActionListener() {
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				switchPanel(panelsUserOneObj.getPanelUserOne(), panelsSkipassObj.getPanelSkipass());
+				switchPanel(panelUserOneObj.getPanelUserOne(), panelSkipassObj.getPanelSkipass());
 			}
 		});
 		//TORNA AL MENU USER
-		panelsSkipassObj.getBtnReturnMenu().addActionListener(new ActionListener() {
+		panelSkipassObj.getBtnReturnMenu().addActionListener(new ActionListener() {
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				switchPanel(panelsSkipassObj.getPanelSkipass(), panelsUserOneObj.getPanelUserOne());
+				switchPanel(panelSkipassObj.getPanelSkipass(), panelUserOneObj.getPanelUserOne());
 				
 			}
 		});
-		panelsUserOneObj.getBtnBuy().addActionListener(new ActionListener() {
+		//VAI ALLA PAGINA DI ACQUISTI
+		panelUserOneObj.getBtnBuy().addActionListener(new ActionListener() {
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				switchPanel(panelsUserOneObj.getPanelUserOne(), panelsBuyObj.getPanelBuy());
+				switchPanel(panelUserOneObj.getPanelUserOne(), panelBuyObj.getPanelBuy());
 			}
 		});
-		panelsBuyObj.getBtnRetMenu().addActionListener(new ActionListener() {
+		panelBuyObj.getBtnRetMenu().addActionListener(new ActionListener() {
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				switchPanel(panelsBuyObj.getPanelBuy(), panelsUserOneObj.getPanelUserOne());
+				switchPanel(panelBuyObj.getPanelBuy(), panelUserOneObj.getPanelUserOne());
+			}
+		});
+		//VAI ALLA PAGINA DI NOLEGGIO
+		panelUserOneObj.getBtnRent().addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent arg0) {
+				switchPanel(panelUserOneObj.getPanelUserOne(), panelRentObj.getPanelRent());
+			}
+		});
+		panelRentObj.getBtnReturnMenu().addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent arg0) {
+				switchPanel(panelRentObj.getPanelRent(), panelUserOneObj.getPanelUserOne());
+			}
+		});
+		//VAI ALLA PAGINA DEL MAESTRO
+		panelUserOneObj.getBtnInstructor().addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent arg0) {
+				switchPanel(panelUserOneObj.getPanelUserOne(), panelInstructorObj.getPanelInstructor());
+			}
+		});
+		panelInstructorObj.getBtnRetMenu().addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent arg0) {
+				switchPanel(panelInstructorObj.getPanelInstructor(), panelUserOneObj.getPanelUserOne());
+			}
+		});
+		//VAI AL PANNELLO DI DEPOSITO
+		panelUserOneObj.getBtnStorage().addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent arg0) {
+				switchPanel(panelUserOneObj.getPanelUserOne(), panelRentObj.getPanelRent());
+			}
+		});
+		panelRentObj.getBtnReturnMenu().addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent arg0) {
+				switchPanel(panelRentObj.getPanelRent(), panelUserOneObj.getPanelUserOne());
 			}
 		});
 		//////////////////////////////////PANNELLI AMMINISTRATORE////////////////////////////////
 		//VAI AL PANNELLO DI LOGIN AMMINISTRATORE
-		panelsBasicObj.getBtnAdminPanel().addActionListener(new ActionListener() {
+		panelBasicObj.getBtnAdminPanel().addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				switchPanel(panelsBasicObj.getPanelWelcome(), panelsLoginAdminObj.getLoginAdminPanel());
+				switchPanel(panelBasicObj.getPanelWelcome(), panelLoginAdminObj.getLoginAdminPanel());
 				
 			}
 		});
 		//FA IL LOGIN DELL'AMMINISTRATORE
-		panelsLoginAdminObj.getBtnLogin().addActionListener(new ActionListener() {
+		panelLoginAdminObj.getBtnLogin().addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				boolean login=true;
 				try{
-					ci.loginAdmin(panelsLoginAdminObj.getUsername().getText(), panelsLoginAdminObj.getPassword().getText());
+					ci.loginAdmin(panelLoginAdminObj.getUsername().getText(), panelLoginAdminObj.getPassword().getText());
 	            } catch (final IllegalArgumentException exc) {
 	            	JOptionPane.showMessageDialog(null, "RIPROVA");
 	            	login=false;
 	            }
 				if(login) {
 					JOptionPane.showMessageDialog(null, "EFFETTUATO CON SUCCESSO");
-					switchPanel(panelsLoginAdminObj.getLoginAdminPanel(), panelsAdminOneObj.getPanelAdminOne());
+					switchPanel(panelLoginAdminObj.getLoginAdminPanel(), panelAdminOneObj.getPanelAdminOne());
 				}
-				panelsLoginAdminObj.getUsername().setText("");
-				panelsLoginAdminObj.getPassword().setText("");
+				panelLoginAdminObj.getUsername().setText("");
+				panelLoginAdminObj.getPassword().setText("");
 			}
 		});		
 		//TORNA AL PANNELLO DI BENVENUTO
-		panelsLoginAdminObj.getBtnReturnMenu().addActionListener(new ActionListener() {
+		panelLoginAdminObj.getBtnReturnMenu().addActionListener(new ActionListener() {
 			
 			@Override
 			public void actionPerformed(ActionEvent arg0) {
-				switchPanel(panelsLoginAdminObj.getLoginAdminPanel(), panelsBasicObj.getPanelWelcome());	
+				switchPanel(panelLoginAdminObj.getLoginAdminPanel(), panelBasicObj.getPanelWelcome());	
 			}
 		});
 		//POST LOGIN TORNA AL MENU
-		panelsAdminOneObj.getBtnRetMenu().addActionListener(new ActionListener() {
+		panelAdminOneObj.getBtnRetMenu().addActionListener(new ActionListener() {
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				switchPanel(panelsAdminOneObj.getPanelAdminOne(), panelsBasicObj.getPanelWelcome());
+				switchPanel(panelAdminOneObj.getPanelAdminOne(), panelBasicObj.getPanelWelcome());
 			}
 		});
 		//VAI ALLA TABELLA DELLE OPERAZIONI
-		panelsAdminOneObj.getBtnAllOperation().addActionListener(new ActionListener() {
+		panelAdminOneObj.getBtnAllOperation().addActionListener(new ActionListener() {
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				
+				switchPanel(panelAdminOneObj.getPanelAdminOne(), panelTableObj.getPanelTable());
 			}
 		});
 		//VAI ALLA TABELLA DI OPERAZIONI PER UTENTE
-		panelsAdminOneObj.getBtnOperationUser().addActionListener(new ActionListener() {
+		panelAdminOneObj.getBtnOperationUser().addActionListener(new ActionListener() {
 					
 			@Override
 			public void actionPerformed(ActionEvent e) {
@@ -154,18 +222,21 @@ public class SkiCenterGUI extends JFrame  {
 					JOptionPane.showMessageDialog(null, "RIPROVA");
 				}else {
 					JOptionPane.showMessageDialog(null, "EFFETTUATO CON SUCCESSO");
-					switchPanel(panelsAdminOneObj.getPanelAdminOne(), panelsBasicObj.getPanelWelcome());
+					switchPanel(panelAdminOneObj.getPanelAdminOne(), panelBasicObj.getPanelWelcome());
 				}
 			}
 		});
 		//VISUALIZZA OPERAZIONI PER TIPO
-		panelsAdminOneObj.getBtnOperationType().addActionListener(new ActionListener() {
+		panelAdminOneObj.getBtnOperationType().addActionListener(new ActionListener() {
 			
 			@Override
 			public void actionPerformed(ActionEvent arg0) {
 				//int scelta;
 				//JOptionPane.showInputDialog(null, "Scegli l'operazione da visualizzare", "Lettura", JOptionPane.INFORMATION_MESSAGE, null, ci.getOperation(operation), possibleValues[0]);
+				//Object[] possibleValues = { "prima", "seconda" };
 				
+				//Object sel_input = JOptionPane.showInputDialog(null, "Scegli", "Operazioni",JOptionPane.INFORMATION_MESSAGE, null, possibleValues, possibleValues[0]);
+				 
 			}
 		});
 
@@ -173,10 +244,10 @@ public class SkiCenterGUI extends JFrame  {
         this.setLocationRelativeTo(null);
         this.setTitle("SKICENTER");
         this.setResizable(false);
-        this.setSize(500, 500);
+        this.setSize(FrameSize.WIDTH.getValue(), FrameSize.HEIGHT.getValue());
         this.setLocationByPlatform(true);
         
-        this.getContentPane().add(panelsBasicObj.getPanelBase());
+        this.getContentPane().add(panelBasicObj.getPanelBase());
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		this.setVisible(true);	
 		
