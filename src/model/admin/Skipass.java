@@ -26,7 +26,7 @@ public enum Skipass {
 	}
 	//PREZZO SKIPASS
 	public double getSkipassPrice(int numObj, Season season) {
-		return getSingleSkipassPrice(season);
+		return getSingleSkipassPrice(season)*numObj;
 	}
 	private double getSingleSkipassPrice(Season season) {
 		return season.getSeasonRate()*getSinglePrice();

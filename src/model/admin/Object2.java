@@ -13,13 +13,13 @@ public enum Object2 {
 	//DESCRIZIONE ARTICOLO
 	public String getObjectDescription() {
 		switch (this) {
-		case SKIS:				return Object1.SKIS.getObjectDescription();
-		case SKI_BOOTS:			return Object1.SKI_BOOTS.getObjectDescription();
-		case SKI_POLES:			return Object1.SKI_POLES.getObjectDescription();
-		case SNOWBOARD:			return Object1.SNOWBOARD.getObjectDescription();
-		case SNOWBOARD_BOOTS:	return Object1.SNOWBOARD_BOOTS.getObjectDescription();
-		case HELMET:			return Object1.HELMET.getObjectDescription();
-		default:	 			return Object1.SNOW_MASK.getObjectDescription();
+			case SKIS:				return Object1.SKIS.getObjectDescription();
+			case SKI_BOOTS:			return Object1.SKI_BOOTS.getObjectDescription();
+			case SKI_POLES:			return Object1.SKI_POLES.getObjectDescription();
+			case SNOWBOARD:			return Object1.SNOWBOARD.getObjectDescription();
+			case SNOWBOARD_BOOTS:	return Object1.SNOWBOARD_BOOTS.getObjectDescription();
+			case HELMET:			return Object1.HELMET.getObjectDescription();
+			default:	 			return Object1.SNOW_MASK.getObjectDescription();
 		}
 	}
 	//PERCORSO IMMAGINE ARTICOLO
@@ -39,18 +39,17 @@ public enum Object2 {
 		return getSingleObjectRentPrice(numDays, season)*numObj;		
 	}
 	private double getSingleObjectRentPrice(int numDays, Season season) {
-		double price=0.00;
-		double rebateRate=1.00;
+		double price=0.00, rate=1.00;
 		for(int count=1; count<=numDays; count++) {
-			price=price+(getSingleDayRentPrice(season)*rebateRate);
-			rebateRate=rebateRate-0.05;
+			price=price+(getSingleDayRentPrice(season)*rate);
+			rate=rate-0.05;
 		}
 		return price;
 	}
 	private double getSingleDayRentPrice(Season season) {
-		return season.getSeasonRate()*getSingleDayPrice();
+		return season.getSeasonRate()*getSingleRentPrice();
 	}
-	private double getSingleDayPrice() {
+	private double getSingleRentPrice() {
 		switch (this) {
 			case SKIS:				return 25.00;
 			case SKI_BOOTS:			return 10.00;
@@ -66,11 +65,10 @@ public enum Object2 {
 		return getSingleObjectStoragePrice(numDays)*numObj;		
 	}
 	private double getSingleObjectStoragePrice(int numDays) {
-		double price=0.00;
-		double rebateRate=1.00;
+		double price=0.00, rate=1.00;
 		for(int count=1; count<=numDays; count++) {
-			price=price+(getSingleDayStoragePrice()*rebateRate);
-			rebateRate=rebateRate-0.05;
+			price=price+(getSingleDayStoragePrice()*rate);
+			rate=rate-0.05;
 		}
 		return price;
 	}
