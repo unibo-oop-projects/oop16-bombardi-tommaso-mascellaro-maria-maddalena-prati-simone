@@ -1,6 +1,5 @@
 package controller.interfaces;
 
-import java.util.Optional;
 import java.util.Set;
 
 import model.admin.Instructor;
@@ -17,12 +16,6 @@ public interface Controller {
 	public void loginAdmin (String username, String password) throws IllegalArgumentException;
 	public void loginUser (String username, String password) throws IllegalArgumentException;
 	
-	//CONTROLLO VALORI INPUT
-	public Optional<Integer> checkObjects (String num);
-	public Optional<Integer> checkDays (String num);
-	public Optional<Integer> checkStudents (String num);
-	public Optional<String> checkUsers (String info);
-	
 	//VISUALIZZAZIONE ARTICOLI DISPONIBILI
 	public Set<Object1> getBuyObjects();
 	public Set<Object2> getRentAndStorageObjects();
@@ -30,6 +23,12 @@ public interface Controller {
 	public Set<Skipass> getSkipass();
 	public Set<Season> getSeasons();
 	public Set<Operation> getOperationTypes();
+	public Object1 getBuyObject(String image);
+	public Object2 getRentAndStorageObject(String image);
+	public Instructor getInstructor(String description);
+	public Skipass getSkipass(String description);
+	public Season getSeason(String detail);
+	public Operation getOperationType(String description);
 	
 	//AGGIUNTA ARTICOLI E SERVIZI AL CARRELLO
 	public void addBuyObject (Object1 obj, String numObj) throws IllegalArgumentException;
@@ -50,9 +49,9 @@ public interface Controller {
 	public Set<Pair<Integer, String>> getUserOperations(String user);
 	public Set<Pair<Integer, String>> getTypeOperations(Operation type);
 	public Set<Pair<Integer, String>> getUserAndTypeOperations(String user, Operation type);
-	public Pair<Operation, Pair<Double, Double>> getOperation(Pair<Integer, String> operation);
-	public String getOperationDetails(Pair<Operation, Pair<Double, Double>> pair);
+	public String getOperationDescription(Pair<Integer, String> operation);
+	public String getOperationDetails(Pair<Integer, String> operation);
+	public Pair<String, String> getOperationGain(Pair<Integer, String> operation);
 	public Pair<String, String> getTotalGain();
-	public Pair<String, String> getOperationGain(Pair<Operation, Pair<Double, Double>> operation);
 
 }
