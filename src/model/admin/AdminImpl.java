@@ -10,6 +10,12 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
 
+import model.admin.enums.Instructor;
+import model.admin.enums.Object1;
+import model.admin.enums.Object2;
+import model.admin.enums.Operation;
+import model.admin.enums.Season;
+import model.admin.enums.Skipass;
 import model.admin.interfaces.Admin;
 
 public class AdminImpl implements Admin {
@@ -27,7 +33,7 @@ public class AdminImpl implements Admin {
 		return this.admins;
 	}
 	public void loginAdmin (String username, String password) {
-		if(checkAdmin(username, password)) {
+		if(this.checkAdmin(username, password)) {
 			System.out.println("Login Effettuato Correttamente");
 		}
 		else throw new UnsupportedOperationException();
@@ -191,7 +197,7 @@ public class AdminImpl implements Admin {
 	public String getOperationDescription(Pair<Integer, String> operation) {
 		return this.op.get(operation).getX().getOperationDescription();
 	}
-	public String getOperationDetails(Pair<Integer, String> operation) {
+	public String getOperationDetail(Pair<Integer, String> operation) {
 		return this.op.get(operation).getX().getValueDescription()+"= "+this.op.get(operation).getY().getY();
 	}
 	private TreeSet<Pair<Integer, String>> createOrderedSet() {
