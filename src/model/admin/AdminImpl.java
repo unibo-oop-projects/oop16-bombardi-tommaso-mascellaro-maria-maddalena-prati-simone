@@ -19,17 +19,12 @@ public class AdminImpl implements Admin {
 
 	public AdminImpl() {
 		this.admins=new ArrayList<>();
-		this.setAdmins();
 		this.op=new HashMap<>();
-		this.setOperations();
-	}
+	}	
 	
 	//AUTENTICAZIONE PROPRIETARI
-	private void setAdmins() {
-		this.admins.add(new Pair<String, String>("MarioRossi78", "Mros7"));
-		this.admins.add(new Pair<String, String>("LauraBianchi90", "Lbia9"));
-		this.admins.add(new Pair<String, String>("LucaNeri84", "Lner8"));
-		this.admins.add(new Pair<String, String>("tommi", "bombi"));
+	public List<Pair<String, String>> getAdmins() {
+		return this.admins;
 	}
 	public void loginAdmin (String username, String password) {
 		if(checkAdmin(username, password)) {
@@ -37,12 +32,7 @@ public class AdminImpl implements Admin {
 		}
 		else throw new UnsupportedOperationException();
 	}
-	public List<Pair<String, String>> getAdmins() {
-		return this.admins;
-	}
-	
-	//CONTROLLO VALORI INPUT
-	public boolean checkAdmin (String username, String password) {
+	private boolean checkAdmin (String username, String password) {
 		if(this.admins.contains(new Pair<String, String>(username, password))) return true;
 		else return false;
 	}
@@ -108,70 +98,47 @@ public class AdminImpl implements Admin {
 		set.addAll(Arrays.asList(Operation.values()));
 		return set;
 	}
-	
-	//GESTIONE OPERAZIONI
-	private void setOperations() {	
-		this.op.put(new Pair<Integer, String>(1, "ciccio"), new Pair<Operation, Pair<Double,Double>>
-			(Operation.INSTRUCTOR, new Pair<>(50.00, 2.00)));
-		this.op.put(new Pair<Integer, String>(2, "simo"), new Pair<Operation, Pair<Double,Double>>
-			(Operation.STORAGE, new Pair<>(32.50, 10.00)));
-		this.op.put(new Pair<Integer, String>(3, "mari"), new Pair<Operation, Pair<Double,Double>>
-			(Operation.BUY, new Pair<>(150.90, 7.00)));
-		this.op.put(new Pair<Integer, String>(4, "antonio"), new Pair<Operation, Pair<Double,Double>>
-			(Operation.RENT, new Pair<>(80.00, 15.50)));
-		this.op.put(new Pair<Integer, String>(5, "ciccio"), new Pair<Operation, Pair<Double,Double>>
-			(Operation.SKIPASS, new Pair<>(160.90, 4.00)));
-		this.op.put(new Pair<Integer, String>(6, "ciccio"), new Pair<Operation, Pair<Double,Double>>
-			(Operation.INSTRUCTOR, new Pair<>(70.00, 4.00)));
-		this.op.put(new Pair<Integer, String>(7, "babbo"), new Pair<Operation, Pair<Double,Double>>
-			(Operation.INSTRUCTOR, new Pair<>(65.00, 1.00)));
+	public Object1 getBuyObject(String image) {
+		Object1 obj=null;
+		for(Object1 elem : this.getBuyObjects()) {
+			if(elem.getObjectImage().equals(admins)) obj=elem;
+		}
+		return obj;
 	}
-	private TreeSet<Pair<Integer, String>> createOrderedSet() {
-		return new TreeSet<>(new Comparator<Pair<Integer, String>>() {
-			public int compare(Pair<Integer, String> p1, Pair<Integer, String> p2) {
-				if(p1.getX()>p2.getX()) return 1;
-				else if(p1.getX()<p2.getX()) return -1;
-				else return 0;
-			}
-		});
+	public Object2 getRentAndStorageObject(String image) {
+		Object2 obj=null;
+		for(Object2 elem : this.getRentAndStorageObjects()) {
+			if(elem.getObjectImage().equals(image)) obj=elem;
+		}
+		return obj;
 	}
-	public Set<Pair<Integer, String>> getOperationsKeys() {
-		TreeSet<Pair<Integer, String>> set = createOrderedSet();
-        set.addAll(this.op.keySet());
-        return set;
+	public Instructor getInstructor(String description) {
+		Instructor inst=null;
+		for(Instructor elem : this.getInstructors()) {
+			if(elem.getInstructorDescription().equals(description)) inst=elem;
+		}
+		return inst;
 	}
-	public Set<Pair<Integer, String>> getUserOperations(String user) {
-		TreeSet<Pair<Integer, String>> set = createOrderedSet();
-        for(Pair<Integer, String> elem : this.op.keySet()) {
-        	if(elem.getY().equals(user)) {
-        		set.add(elem);
-        	}
-        }
-		return set;
+	public Skipass getSkipass(String description) {
+		Skipass sk=null;
+		for(Skipass elem : this.getSkipass()) {
+			if(elem.getSkipassDescription().equals(description)) sk=elem;
+		}
+		return sk;
 	}
-	public Set<Pair<Integer, String>> getTypeOperations(Operation type) {
-		TreeSet<Pair<Integer, String>> set = createOrderedSet();
-        for(Pair<Integer, String> elem : this.op.keySet()) {
-        	if(getOperation(elem).getX().equals(type)) {
-        		set.add(elem);
-        	}
-        }
-		return set;        	
+	public Season getSeason(String detail) {
+		Season seas=null;
+		for(Season elem : this.getSeasons()) {
+			if(elem.getSeasonDetail().equals(detail)) seas=elem;
+		}
+		return seas;
 	}
-	public Set<Pair<Integer, String>> getUserAndTypeOperations(String user, Operation type) {
-		TreeSet<Pair<Integer, String>> set = createOrderedSet();
-        for(Pair<Integer, String> elem : this.op.keySet()) {
-        	if(elem.getY().equals(user)&&getOperation(elem).getX().equals(type)) {
-        		set.add(elem);
-        	}
-        }
-		return set;
-	}
-	public Pair<Operation, Pair<Double, Double>> getOperation(Pair<Integer, String> operation) {
-		return this.op.get(operation);
-	}
-	public String getOperationDetails(Pair<Operation, Pair<Double, Double>> operation) {
-		return operation.getX().getValueDescription()+"= "+operation.getY().getY();
+	public Operation getOperationType(String description) {
+		Operation type=null;
+		for(Operation elem : this.getOperationTypes()) {
+			if(elem.getOperationDescription().equals(description)) type=elem;
+		}
+		return type;
 	}
 	
 	//CALCOLO PREZZO
@@ -191,29 +158,75 @@ public class AdminImpl implements Admin {
 		return obj.getObjectStoragePrice(numObj, numDays);
 	}
 	
+	//GESTIONE OPERAZIONI
+    public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> getOperations() {
+    	return this.op;
+    }
+    public Set<Pair<Integer, String>> getAllOperations() {
+		TreeSet<Pair<Integer, String>> set = createOrderedSet();
+        set.addAll(this.op.keySet());
+        return set;
+	}
+	public Set<Pair<Integer, String>> getUserOperations(String user) {
+		TreeSet<Pair<Integer, String>> set = createOrderedSet();
+        for(Pair<Integer, String> elem : this.op.keySet()) {
+        	if(elem.getY().equals(user)) set.add(elem);
+        }
+		return set;
+	}
+	public Set<Pair<Integer, String>> getTypeOperations(Operation type) {
+		TreeSet<Pair<Integer, String>> set = createOrderedSet();
+        for(Pair<Integer, String> elem : this.op.keySet()) {
+        	if(this.op.get(elem).getX().equals(type)) set.add(elem);
+        }
+		return set;        	
+	}
+	public Set<Pair<Integer, String>> getUserAndTypeOperations(String user, Operation type) {
+		TreeSet<Pair<Integer, String>> set = createOrderedSet();
+        for(Pair<Integer, String> elem : this.op.keySet()) {
+        	if(elem.getY().equals(user)&&this.op.get(elem).getX().equals(type)) set.add(elem);
+        }
+		return set;
+	}
+	public String getOperationDescription(Pair<Integer, String> operation) {
+		return this.op.get(operation).getX().getOperationDescription();
+	}
+	public String getOperationDetails(Pair<Integer, String> operation) {
+		return this.op.get(operation).getX().getValueDescription()+"= "+this.op.get(operation).getY().getY();
+	}
+	private TreeSet<Pair<Integer, String>> createOrderedSet() {
+		return new TreeSet<>(new Comparator<Pair<Integer, String>>() {
+			public int compare(Pair<Integer, String> p1, Pair<Integer, String> p2) {
+				if(p1.getX()>p2.getX()) return 1;
+				else if(p1.getX()<p2.getX()) return -1;
+				else return 0;
+			}
+		});
+	}
+	
 	//CALCOLO INCASSI E GUADAGNI
-	public Pair<String, String> getTotalRoundedGain() {
-		return new Pair<String, String>(round(getTotalGain().getX()), round(getTotalGain().getY()));
-	}
-	public Pair<String, String> getOperationRoundedGain(Pair<Operation, Pair<Double, Double>> operation) {
-		return new Pair<String, String>(round(getOperationGain(operation).getX()), round(getOperationGain(operation).getY()));
-	}
 	public String round (double num) {
 		NumberFormat numForm = NumberFormat.getInstance();
 		numForm.setMaximumFractionDigits(2);
 		numForm.setMinimumFractionDigits(2);
 		return numForm.format(num);
 	}
+	public Pair<String, String> getTotalRoundedGain() {
+		return new Pair<String, String>(round(getTotalGain().getX()), round(getTotalGain().getY()));
+	}
+	public Pair<String, String> getOperationRoundedGain(Pair<Integer, String> operation) {
+		return new Pair<String, String>(round(getOperationGain(operation).getX()), round(getOperationGain(operation).getY()));
+	}
 	private Pair<Double, Double> getTotalGain() {
 		double gain1=0.00, gain2=0.00;
-		for(Pair<Integer, String> oper : getOperationsKeys()) {
-			gain1=gain1+getOperationGain(getOperation(oper)).getX();
-			gain2=gain2+getOperationGain(getOperation(oper)).getY();
+		for(Pair<Integer, String> oper : getAllOperations()) {
+			gain1=gain1+this.getOperationGain(oper).getX();
+			gain2=gain2+this.getOperationGain(oper).getY();
 		}
 		return new Pair<Double, Double>(gain1, gain2);
 	}
-	private Pair<Double, Double> getOperationGain(Pair<Operation, Pair<Double, Double>> operation) {
-		return operation.getX().getOperationGain(operation.getY());
+	private Pair<Double, Double> getOperationGain(Pair<Integer, String> operation) {
+		return this.op.get(operation).getX().getOperationGain(this.op.get(operation).getY());
 	}
 
 }
