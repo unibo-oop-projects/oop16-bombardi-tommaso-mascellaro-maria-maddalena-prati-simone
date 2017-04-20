@@ -1,5 +1,6 @@
 package controller;
 
+import java.util.Map;
 import java.util.Set;
 
 import controller.interfaces.Controller;
@@ -96,28 +97,46 @@ public class ControllerImpl extends CheckImpl implements Controller {
 	}
 	
 	//CALCOLO PREZZO OPERAZIONE
-	public String getBuyPrice(Object1 obj, String numObj) {
+	public Pair<Double, String> getBuyPrice(Object1 obj, String numObj) {
 		if(!this.checkObjects(numObj).isPresent()) throw new IllegalArgumentException();
-		else return ma.round(ma.getBuyPrice(obj, this.checkObjects(numObj).get()))+" €";
+		else {
+			double price=ma.getBuyPrice(obj, this.checkObjects(numObj).get());	
+			return new Pair<Double, String>(price, ma.round(price)+" €");
+		}
 	}
-	public String getRentPrice(Object2 obj, String numObj, String numDays, Season season) {
+	public Pair<Double, String> getRentPrice(Object2 obj, String numObj, String numDays, Season season) {
 		if(!this.checkObjects(numObj).isPresent()||!this.checkDays(numDays).isPresent()) throw new IllegalArgumentException();	
-		else return ma.round(ma.getRentPrice(obj, this.checkObjects(numObj).get(), this.checkDays(numDays).get(), season))+" €";
+		else {
+			double price=ma.getRentPrice(obj, this.checkObjects(numObj).get(), this.checkDays(numDays).get(), season);
+			return new Pair<Double, String>(price, ma.round(price)+" €");
+		}
 	}
-	public String getInstructorPrice(Instructor inst, String numSkiers, Season season) {
+	public Pair<Double, String> getInstructorPrice(Instructor inst, String numSkiers, Season season) {
 		if(!this.checkStudents(numSkiers).isPresent()) throw new IllegalArgumentException();
-		else return ma.round(ma.getInstructorPrice(inst, this.checkStudents(numSkiers).get(), season))+" €";
+		else {
+			double price=ma.getInstructorPrice(inst, this.checkStudents(numSkiers).get(), season);
+			return new Pair<Double, String>(price, ma.round(price)+" €");
+		}
 	}
-	public String getSkipassPrice(Skipass skip, String numObj, Season season) {
+	public Pair<Double, String> getSkipassPrice(Skipass skip, String numObj, Season season) {
 		if(!this.checkObjects(numObj).isPresent()) throw new IllegalArgumentException();
-		else return ma.round(ma.getSkipassPrice(skip, this.checkObjects(numObj).get(), season))+" €";
+		else {
+			double price=ma.getSkipassPrice(skip, this.checkObjects(numObj).get(), season);
+			return new Pair<Double, String>(price, ma.round(price)+" €");
+		}
 	}
-	public String getStoragePrice(Object2 obj, String numObj, String numDays) {
+	public Pair<Double, String> getStoragePrice(Object2 obj, String numObj, String numDays) {
 		if(!this.checkObjects(numObj).isPresent()||!this.checkDays(numDays).isPresent()) throw new IllegalArgumentException();
-		return ma.round(ma.getStoragePrice(obj, this.checkObjects(numObj).get(), this.checkDays(numDays).get()))+" €";
+		else {
+			double price=ma.getStoragePrice(obj, this.checkObjects(numObj).get(), this.checkDays(numDays).get());
+			return new Pair<Double, String>(price, ma.round(price)+" €");
+		}
 	}
 	
 	//SALDO NEGOZIO E GESTIONE OPERAZIONI
+	public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> getOperations() {
+		return ma.getOperations();
+	}
 	public Set<Pair<Integer, String>> getAllOperations() {
 		return ma.getAllOperations();
 	}
