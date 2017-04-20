@@ -1,4 +1,4 @@
-package model.admin;
+package model.admin.enums;
 
 public enum Skipass {
 	
@@ -26,10 +26,10 @@ public enum Skipass {
 	}
 	//PREZZO SKIPASS
 	public double getSkipassPrice(int numObj, Season season) {
-		return getSingleSkipassPrice(season);
+		return this.getSingleSkipassPrice(season)*numObj;
 	}
 	private double getSingleSkipassPrice(Season season) {
-		return season.getSeasonRate()*getSinglePrice();
+		return season.getSeasonRate()*this.getSinglePrice();
 	}
 	private double getSinglePrice() {
 		switch (this) {

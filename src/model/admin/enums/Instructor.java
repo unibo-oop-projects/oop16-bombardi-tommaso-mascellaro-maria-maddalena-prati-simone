@@ -1,4 +1,4 @@
-package model.admin;
+package model.admin.enums;
 
 public enum Instructor {
 	
@@ -22,16 +22,15 @@ public enum Instructor {
 	}
 	//PREZZO MAESTRO
 	public double getInstructorPrice(int numSkiers, Season season) {
-		double price=0.00;
-		double rebateRate=1.00;
+		double price=0.00, rate=1.00;
 		for(int count=1; count<=numSkiers; count++) {
-			price=price+(getSinglePersonInstructorPrice(season)*rebateRate);
-			rebateRate=rebateRate-0.25;
+			price=price+(this.getSinglePersonInstructorPrice(season)*rate);
+			rate=rate-0.25;
 		}
 		return price;
 	}
 	private double getSinglePersonInstructorPrice(Season season) {
-		return season.getSeasonRate()*getSinglePersonPrice();
+		return season.getSeasonRate()*this.getSinglePersonPrice();
 	}
 	private double getSinglePersonPrice() {
 		switch (this) {

@@ -1,4 +1,4 @@
-package model.admin;
+package model.admin.enums;
 
 public enum Object1 {
 	
@@ -51,7 +51,7 @@ public enum Object1 {
 	}
 	//PREZZO VENDITA ARTICOLO
 	public double getObjectBuyPrice(int numObj) {
-		return getSingleObjectBuyPrice()*numObj;
+		return this.getSingleObjectBuyPrice()*numObj;
 	}
 	private double getSingleObjectBuyPrice() {
 		switch (this) {

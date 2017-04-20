@@ -1,4 +1,6 @@
-package model.admin;
+package model.admin.enums;
+
+import model.admin.Pair;
 
 public enum Operation {
 
@@ -31,9 +33,9 @@ public enum Operation {
 		//GUADAGNO OPERAZIONE
 		public Pair<Double, Double> getOperationGain(Pair<Double, Double> info) {
 			switch (this) {
-				case BUY:			return new Pair<Double, Double>(info.getX(), getBuyGain(info));
-				case RENT:			return new Pair<Double, Double>(info.getX(), getRentGain(info));
-				case INSTRUCTOR:	return new Pair<Double, Double>(info.getX(), getInstructorGain(info));
+				case BUY:			return new Pair<Double, Double>(info.getX(), this.getBuyGain(info));
+				case RENT:			return new Pair<Double, Double>(info.getX(), this.getRentGain(info));
+				case INSTRUCTOR:	return new Pair<Double, Double>(info.getX(), this.getInstructorGain(info));
 				case SKIPASS:		return new Pair<Double, Double>(info.getX(), info.getX());
 				default:			return new Pair<Double, Double>(info.getX(), info.getX());
 			}

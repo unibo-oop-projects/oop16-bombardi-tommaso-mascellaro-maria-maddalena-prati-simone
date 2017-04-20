@@ -1,4 +1,4 @@
-package model.admin;
+package model.admin.enums;
 
 public enum Season {
 	
@@ -15,7 +15,7 @@ public enum Season {
 		}
 	}
 	//DETTAGLI STAGIONE
-	public String getSeasonDetails() {
+	public String getSeasonDetail() {
 		switch (this) {
 			case HIGH_SEASON:		return "Dicembre-Gennaio";
 			case MID_SEASON:		return "Febbraio-Marzo";
