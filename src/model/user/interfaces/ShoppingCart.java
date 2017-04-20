@@ -12,12 +12,14 @@ public interface ShoppingCart {
     
     public void noloProduct(int quantity, Object2 obj, int duration, Season season);
     
-    public void depositProduct(int duration, Object2 obj, Season season);
+    public void depositProduct(int numObj, int duration, Object2 obj, Season season);
     
-    public void bookLesson(int numPeople, int duration, Season season, Instructor type);
+    public void bookLesson(int numPeople, Season season, Instructor type);
     
     public void buySkiPass(int quantity, Skipass type, Season season);
 	
-	public void removeFromCart();
+	public void removeFromCart(int index);
+	
+	public void checkout();
 	
 }
