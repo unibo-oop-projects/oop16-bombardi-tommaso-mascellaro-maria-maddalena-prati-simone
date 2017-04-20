@@ -1,20 +1,5 @@
 package model.user.interfaces;
 
-import model.admin.enums.Instructor;
-import model.admin.enums.Object1;
-import model.admin.enums.Object2;
-import model.admin.enums.Season;
-import model.admin.enums.Skipass;
-
 public interface User {
 	
-	public void buyProduct(int quantity, Object1 obj);
-    
-    public void noloProduct(int quantity, Object2 obj, int duration, Season season);
-    
-    public void depositProduct(int duration, Object2 obj, Season season);
-    
-    public void bookLesson(int numPeople, int duration, Season season, Instructor type);
-    
-    public void buySkiPass(int quantity, Skipass type, Season season);
 }
