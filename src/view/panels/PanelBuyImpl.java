@@ -1,75 +1,73 @@
 package view.panels;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.awt.Color;
+import java.awt.Image;
+import java.util.HashMap;
+import java.util.Map;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+import controller.ControllerImpl;
+import controller.interfaces.Controller;
+import model.admin.enums.Object1;
 import view.panels.interfaces.PanelBuy;
 
 
 public class PanelBuyImpl extends JPanel implements PanelBuy {
 	private static final long serialVersionUID = 1L;
+	private final Controller ci;
+	
 	private final JButton btnRetMenu;
-	/*private final JButton btnJacket;
-	private final JButton btnSki;
-	private final JButton btnSnow;
-	private final JButton btnGloves;
-	private final JButton btnScarf;*/
-	private List<JButton> jbList;
+	private final JButton btnCart;
 	
-
-	private ImageIcon icon;
-	//private JLabel label;
+	private Map<JButton, Object1> jbMap;
 	
+	private final Color bluette;
+	private final ImageIcon imgCart;
+		
     public PanelBuyImpl() {
     	
+    	this.ci = new ControllerImpl();
+    	this.jbMap = new HashMap<>();
     	
     	
-    	icon = new ImageIcon("background/sfondo.jpeg");
-    	this.jbList = new ArrayList <>();
-    	
-    	/*this.btnGloves = new JButton(icon);
-    	this.btnGloves.setBounds(10, 10, 100, 100);
-    	this.add(btnGloves);
-    	
-    	this.btnJacket = new JButton(icon);
-    	this.btnJacket.setBounds(130, 10, 100, 100);
-    	this.add(btnJacket);
-    	
-    	this.btnScarf = new JButton(icon);
-    	this.btnScarf.setBounds(250, 10, 100, 100);
-    	this.add(btnScarf);
-    	
-    	this.btnSki = new JButton(icon);
-    	this.btnSki.setBounds(370, 10, 100, 100);
-    	this.add(btnSki);
-    	
-    	this.btnSnow = new JButton(icon);
-    	this.btnSnow.setBounds(10, 150, 100, 100);
-    	this.add(btnSnow);*/
-    	//label = new JLabel(icon);
-    	int a=10, b=10;
-    	for (int i=1;i<=3;i++) {
-    		a=10;
-    		for (int j=1;j<=4;j++) {
-        		JButton bt = new JButton(icon);
-        		bt.setBounds(a, b, 100, 100);
-        		this.jbList.add(bt);
-        		this.add(bt);
-        		a=a+110;
+    	int countCol = 0;
+    	int countRig = 0;
+    	for(Object1 obj : ci.getBuyObjects()) {
+    		ImageIcon icon = new ImageIcon(obj.getObjectImage());
+    		JButton bt = new JButton(icon);
+    		JLabel jl = new JLabel (obj.getObjectDescription());
+    		Image scaledImage = icon.getImage().getScaledInstance(FrameSize.WIDTH.getValue()/7,(int)(FrameSize.HEIGHT.getValue()/5), Image.SCALE_DEFAULT);
+    		icon.setImage(scaledImage);
+    		bt.setBounds(FrameSize.HEIGHT.getValue()/20+(FrameSize.WIDTH.getValue()/4*countCol), FrameSize.HEIGHT.getValue()/25+(FrameSize.HEIGHT.getValue()/4*countRig), FrameSize.WIDTH.getValue()/7, FrameSize.HEIGHT.getValue()/5);
+    		jl.setBounds(FrameSize.HEIGHT.getValue()/20+(FrameSize.WIDTH.getValue()/4*countCol), FrameSize.HEIGHT.getValue()/4+(int)((FrameSize.HEIGHT.getValue()/4*countRig)), FrameSize.WIDTH.getValue()/7, FrameSize.HEIGHT.getValue()/40);
+    		this.jbMap.put(bt, obj);
+    		this.add(bt);
+    		this.add(jl);
+    		countCol++;
+    		if(countCol==4) {
+    			countCol=0;
+    			countRig++;
     		}
-    		b=b+130;
     	}
-
-
-    	this.btnRetMenu = new JButton("Torna al Menù");
-		this.btnRetMenu.setBounds(300, 400, 150, 50);
+    	
+    	imgCart = new ImageIcon("pictures/carrello.gif");
+    	this.btnCart = new JButton(imgCart);
+		Image scaledImage = imgCart.getImage().getScaledInstance(FrameSize.WIDTH.getValue()/12,(int)(FrameSize.HEIGHT.getValue()/10), Image.SCALE_DEFAULT);
+		
+		imgCart.setImage(scaledImage);	
+		this.btnCart.setBounds((int)(FrameSize.WIDTH.getValue()/1.2), (int)(FrameSize.HEIGHT.getValue()/1.25), (int)(FrameSize.WIDTH.getValue()/12), FrameSize.HEIGHT.getValue()/10);
+    	this.add(btnCart);
+    	
+    	this.btnRetMenu = new JButton("Pagina precedente");
+		this.btnRetMenu.setBounds((int)(FrameSize.WIDTH.getValue()/1.8), (int)(FrameSize.HEIGHT.getValue()/1.25), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
 		this.add(btnRetMenu);
 	
-
+		this.bluette = new Color (171, 205, 239);
+		this.setBackground(bluette);
 		this.setLayout(null);
 		this.setVisible(false);
     }

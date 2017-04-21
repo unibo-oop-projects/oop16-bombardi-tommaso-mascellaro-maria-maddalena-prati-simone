@@ -1,5 +1,9 @@
 package view.panels.interfaces;
 
-public interface PanelTable {
+import javax.swing.JButton;
+import javax.swing.JPanel;
 
+public interface PanelTable {
+	public JPanel getPanelTable();
+	public JButton getBtnRetMenu();
 }

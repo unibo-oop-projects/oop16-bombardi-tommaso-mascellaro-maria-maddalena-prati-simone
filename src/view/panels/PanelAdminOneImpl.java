@@ -1,5 +1,6 @@
 package view.panels;
 
+import java.awt.Color;
 import java.awt.Font;
 
 import javax.swing.JButton;
@@ -22,51 +23,55 @@ public class PanelAdminOneImpl extends JPanel implements PanelAdminOne{
 	private final JButton btnOperationUser;
 	private final JButton btnOperationType;
 	private final JButton btnOperationUserType;
+	private final Color bluette;
 	
     public PanelAdminOneImpl() {
     	
     	this.title = new JLabel ("Scegli cosa visualizzare:");
-    	this.title.setBounds(20, 20, 460, 70);
-		this.title.setFont(new Font("Tahoma", Font.PLAIN, 30));
+    	this.title.setBounds((int)(FrameSize.WIDTH.getValue()/15), (int)(FrameSize.HEIGHT.getValue()/20), (int)(FrameSize.WIDTH.getValue()/1.5), FrameSize.HEIGHT.getValue()/10);
+		this.title.setFont(new Font("Tahoma", Font.PLAIN, FrameSize.WIDTH.getValue()/20));
 		this.add(title);
         
     	this.btnAllOperation = new JButton("Tutte le operazioni");
-		this.btnAllOperation.setBounds(20, 110, 460, 30);
-		this.btnAllOperation.setFont(new Font("Tahoma", Font.PLAIN, 20));
+		this.btnAllOperation.setBounds((int)(FrameSize.WIDTH.getValue()/15), (int)(FrameSize.HEIGHT.getValue()/6), (int)(FrameSize.WIDTH.getValue()/1.2), (int)(FrameSize.HEIGHT.getValue()/15));
+		this.btnAllOperation.setFont(new Font("Tahoma", Font.PLAIN, FrameSize.WIDTH.getValue()/30));
 		this.btnAllOperation.setOpaque(true);
 		this.add(btnAllOperation);
 		
 		this.btnOperationType = new JButton("Operazioni per tipo");
-		this.btnOperationType.setBounds(20, 160, 460, 30);
-		this.btnOperationType.setFont(new Font("Tahoma", Font.PLAIN, 20));
+		this.btnOperationType.setBounds((int)(FrameSize.WIDTH.getValue()/15), (int)(FrameSize.HEIGHT.getValue()/3.6), (int)(FrameSize.WIDTH.getValue()/1.2), (int)(FrameSize.HEIGHT.getValue()/15));
+		this.btnOperationType.setFont(new Font("Tahoma", Font.PLAIN, FrameSize.WIDTH.getValue()/30));
 		this.add(btnOperationType);
 		
 		this.btnOperationUser = new JButton("Operazioni per utente");
-		this.btnOperationUser.setBounds(20, 210, 460, 30);
-		this.btnOperationUser.setFont(new Font("Tahoma", Font.PLAIN, 20));
+		this.btnOperationUser.setBounds((int)(FrameSize.WIDTH.getValue()/15), (int)(FrameSize.HEIGHT.getValue()/2.55), (int)(FrameSize.WIDTH.getValue()/1.2), (int)(FrameSize.HEIGHT.getValue()/15));
+		this.btnOperationUser.setFont(new Font("Tahoma", Font.PLAIN, FrameSize.WIDTH.getValue()/30));
 		this.add(btnOperationUser);
     	
 		this.btnOperationUserType = new JButton("Operazioni per utente e tipo");
-		this.btnOperationUserType.setBounds(20, 260, 460, 30);
-		this.btnOperationUserType.setFont(new Font("Tahoma", Font.PLAIN, 20));
+		this.btnOperationUserType.setBounds((int)(FrameSize.WIDTH.getValue()/15), (int)(FrameSize.HEIGHT.getValue()/2), (int)(FrameSize.WIDTH.getValue()/1.2), (int)(FrameSize.HEIGHT.getValue()/15));
+		this.btnOperationUserType.setFont(new Font("Tahoma", Font.PLAIN, FrameSize.WIDTH.getValue()/30));
 		this.add(btnOperationUserType);
 		
 		this.labgain = new JLabel ("Incasso totale del negozio:"+ci.getTotalGain().getX()+"€");
-    	this.labgain.setBounds(20, 310, 460, 30);
-		this.labgain.setFont(new Font("Tahoma", Font.PLAIN, 20));
+    	this.labgain.setBounds((int)(FrameSize.WIDTH.getValue()/15), (int)(FrameSize.HEIGHT.getValue()/1.7), (int)(FrameSize.WIDTH.getValue()/1.2), (int)(FrameSize.HEIGHT.getValue()/15));
+		this.labgain.setFont(new Font("Tahoma", Font.PLAIN, FrameSize.WIDTH.getValue()/30));
 		this.add(labgain);
 		
 		this.labgain1 = new JLabel ("Guadagno totale del negozio:"+ci.getTotalGain().getY()+"€");
-    	this.labgain1.setBounds(20, 340, 460, 30);
-		this.labgain1.setFont(new Font("Tahoma", Font.PLAIN, 20));
+    	this.labgain1.setBounds((int)(FrameSize.WIDTH.getValue()/15), (int)(FrameSize.HEIGHT.getValue()/1.5), (int)(FrameSize.WIDTH.getValue()/1.2), (int)(FrameSize.HEIGHT.getValue()/15));
+		this.labgain1.setFont(new Font("Tahoma", Font.PLAIN, FrameSize.WIDTH.getValue()/30));
 		this.add(labgain1);
 		
 		
 		
     	this.btnRetMenu = new JButton("Torna al Menù");
-		this.btnRetMenu.setBounds(300, 400, 150, 50);
+		this.btnRetMenu.setBounds((int)(FrameSize.WIDTH.getValue()/1.5), (int)(FrameSize.HEIGHT.getValue()/1.3), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
 		this.add(btnRetMenu);
 		
+		this.bluette = new Color (171, 205, 239);
+		this.setBackground(bluette);
+				
 		this.setLayout(null);
 		this.setVisible(false);
     }
