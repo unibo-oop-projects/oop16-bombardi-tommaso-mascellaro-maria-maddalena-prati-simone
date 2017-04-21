@@ -4,12 +4,15 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import controller.ControllerImpl;
 import controller.interfaces.Controller;
+import model.admin.enums.Operation;
 import view.panels.FrameSize;
 import view.panels.PanelAdminOneImpl;
 import view.panels.PanelBaseImpl;
@@ -97,7 +100,6 @@ public class SkiCenterGUI extends JFrame  {
 			@Override
 			public void actionPerformed(ActionEvent e) {
 				switchPanel(panelSkipassObj.getPanelSkipass(), panelUserOneObj.getPanelUserOne());
-				
 			}
 		});
 		//VAI ALLA PAGINA DI ACQUISTI
@@ -175,11 +177,15 @@ public class SkiCenterGUI extends JFrame  {
 				try{
 					ci.loginAdmin(panelLoginAdminObj.getUsername().getText(), panelLoginAdminObj.getPassword().getText());
 	            } catch (final IllegalArgumentException exc) {
-	            	JOptionPane.showMessageDialog(null, "RIPROVA");
+	            	JOptionPane.showMessageDialog(null, "Username e password devono avere da 5 a 8 caratteri");
+	            	login=false;
+	            
+	            } catch (final UnsupportedOperationException exc) {
+	            	JOptionPane.showMessageDialog(null, "Le credenziali non corrispondono a nessun amministratore");
 	            	login=false;
 	            }
 				if(login) {
-					JOptionPane.showMessageDialog(null, "EFFETTUATO CON SUCCESSO");
+					JOptionPane.showMessageDialog(null, "Login effettuato correttamente");
 					switchPanel(panelLoginAdminObj.getLoginAdminPanel(), panelAdminOneObj.getPanelAdminOne());
 				}
 				panelLoginAdminObj.getUsername().setText("");
@@ -210,6 +216,13 @@ public class SkiCenterGUI extends JFrame  {
 				switchPanel(panelAdminOneObj.getPanelAdminOne(), panelTableObj.getPanelTable());
 			}
 		});
+		panelTableObj.getBtnRetMenu().addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				switchPanel(panelTableObj.getPanelTable(), panelAdminOneObj.getPanelAdminOne());
+			}
+		});
 		//VAI ALLA TABELLA DI OPERAZIONI PER UTENTE
 		panelAdminOneObj.getBtnOperationUser().addActionListener(new ActionListener() {
 					
@@ -217,12 +230,15 @@ public class SkiCenterGUI extends JFrame  {
 			public void actionPerformed(ActionEvent e) {
 				String input;
 				input = JOptionPane.showInputDialog("Digita l'username");
-				
-				if(ci.getUserOperations(input).isEmpty()){
-					JOptionPane.showMessageDialog(null, "RIPROVA");
-				}else {
-					JOptionPane.showMessageDialog(null, "EFFETTUATO CON SUCCESSO");
-					switchPanel(panelAdminOneObj.getPanelAdminOne(), panelBasicObj.getPanelWelcome());
+			
+				if(ci.getUserOperations(input)== null){
+					if(ci.getUserOperations(input).isEmpty()){
+						JOptionPane.showMessageDialog(null, "Utente non trovato");
+	
+					}else {
+						JOptionPane.showMessageDialog(null, "Utente trovato");
+						switchPanel(panelAdminOneObj.getPanelAdminOne(), panelBasicObj.getPanelWelcome());
+					}
 				}
 			}
 		});
@@ -231,12 +247,15 @@ public class SkiCenterGUI extends JFrame  {
 			
 			@Override
 			public void actionPerformed(ActionEvent arg0) {
-				//int scelta;
-				//JOptionPane.showInputDialog(null, "Scegli l'operazione da visualizzare", "Lettura", JOptionPane.INFORMATION_MESSAGE, null, ci.getOperation(operation), possibleValues[0]);
-				//Object[] possibleValues = { "prima", "seconda" };
 				
-				//Object sel_input = JOptionPane.showInputDialog(null, "Scegli", "Operazioni",JOptionPane.INFORMATION_MESSAGE, null, possibleValues, possibleValues[0]);
-				 
+				List<Object> values=new ArrayList<>();
+				for(Operation op : ci.getOperationTypes()) {
+					values.add(op.getOperationDescription());
+				}
+				JOptionPane.showInputDialog(null,"Scegli l'operazione da visualizzare", "Operazioni", JOptionPane.INFORMATION_MESSAGE, null, values.toArray(), values.get(0));
+
+
+				
 			}
 		});
 
