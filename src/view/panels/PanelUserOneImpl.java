@@ -22,6 +22,8 @@ public class PanelUserOneImpl extends JPanel implements PanelUserOne {
 	
 	private final ImageIcon img;
 	private final JLabel labelImg;
+	private final ImageIcon imgCart;
+	private final JButton btnCart;
 	
 	public PanelUserOneImpl(){
 		
@@ -57,9 +59,17 @@ public class PanelUserOneImpl extends JPanel implements PanelUserOne {
 		this.btnInstructor.setBorderPainted(false);
 		
 		this.btnTornaMenu = new JButton ("Torna al Menù");
-		this.btnTornaMenu.setBounds((int)(FrameSize.WIDTH.getValue()/1.5), (int)(FrameSize.HEIGHT.getValue()/1.3), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
+		this.btnTornaMenu.setBounds((int)(FrameSize.WIDTH.getValue()/1.8), (int)(FrameSize.HEIGHT.getValue()/1.3), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
 		this.labelImg.add(btnTornaMenu);
 		this.btnTornaMenu.setBorderPainted(false);
+		
+		imgCart = new ImageIcon("pictures/carrello.gif");
+    	this.btnCart = new JButton(imgCart);
+		Image scaledImages = imgCart.getImage().getScaledInstance(FrameSize.WIDTH.getValue()/12,(int)(FrameSize.HEIGHT.getValue()/10), Image.SCALE_DEFAULT);
+		
+		imgCart.setImage(scaledImages);	
+		this.btnCart.setBounds((int)(FrameSize.WIDTH.getValue()/1.2), (int)(FrameSize.HEIGHT.getValue()/1.3), (int)(FrameSize.WIDTH.getValue()/12), FrameSize.HEIGHT.getValue()/10);
+    	this.labelImg.add(btnCart);
 		
 		this.add(labelImg);
 		

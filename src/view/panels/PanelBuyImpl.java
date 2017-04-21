@@ -12,7 +12,7 @@ import javax.swing.JPanel;
 
 import controller.ControllerImpl;
 import controller.interfaces.Controller;
-import model.admin.Object1;
+import model.admin.enums.Object1;
 import view.panels.interfaces.PanelBuy;
 
 
@@ -21,10 +21,12 @@ public class PanelBuyImpl extends JPanel implements PanelBuy {
 	private final Controller ci;
 	
 	private final JButton btnRetMenu;
+	private final JButton btnCart;
 	
 	private Map<JButton, Object1> jbMap;
 	
 	private final Color bluette;
+	private final ImageIcon imgCart;
 		
     public PanelBuyImpl() {
     	
@@ -40,8 +42,8 @@ public class PanelBuyImpl extends JPanel implements PanelBuy {
     		JLabel jl = new JLabel (obj.getObjectDescription());
     		Image scaledImage = icon.getImage().getScaledInstance(FrameSize.WIDTH.getValue()/7,(int)(FrameSize.HEIGHT.getValue()/5), Image.SCALE_DEFAULT);
     		icon.setImage(scaledImage);
-    		bt.setBounds(15+(FrameSize.WIDTH.getValue()/4*countCol), 15+(FrameSize.HEIGHT.getValue()/4*countRig), FrameSize.WIDTH.getValue()/7, FrameSize.HEIGHT.getValue()/5);
-    		jl.setBounds(15+(FrameSize.WIDTH.getValue()/4*countCol), 125+(int)((FrameSize.HEIGHT.getValue()/4*countRig)), FrameSize.WIDTH.getValue()/7, FrameSize.HEIGHT.getValue()/40);
+    		bt.setBounds(FrameSize.HEIGHT.getValue()/20+(FrameSize.WIDTH.getValue()/4*countCol), FrameSize.HEIGHT.getValue()/25+(FrameSize.HEIGHT.getValue()/4*countRig), FrameSize.WIDTH.getValue()/7, FrameSize.HEIGHT.getValue()/5);
+    		jl.setBounds(FrameSize.HEIGHT.getValue()/20+(FrameSize.WIDTH.getValue()/4*countCol), FrameSize.HEIGHT.getValue()/4+(int)((FrameSize.HEIGHT.getValue()/4*countRig)), FrameSize.WIDTH.getValue()/7, FrameSize.HEIGHT.getValue()/40);
     		this.jbMap.put(bt, obj);
     		this.add(bt);
     		this.add(jl);
@@ -52,11 +54,17 @@ public class PanelBuyImpl extends JPanel implements PanelBuy {
     		}
     	}
     	
+    	imgCart = new ImageIcon("pictures/carrello.gif");
+    	this.btnCart = new JButton(imgCart);
+		Image scaledImage = imgCart.getImage().getScaledInstance(FrameSize.WIDTH.getValue()/12,(int)(FrameSize.HEIGHT.getValue()/10), Image.SCALE_DEFAULT);
+		
+		imgCart.setImage(scaledImage);	
+		this.btnCart.setBounds((int)(FrameSize.WIDTH.getValue()/1.2), (int)(FrameSize.HEIGHT.getValue()/1.25), (int)(FrameSize.WIDTH.getValue()/12), FrameSize.HEIGHT.getValue()/10);
+    	this.add(btnCart);
+    	
     	this.btnRetMenu = new JButton("Pagina precedente");
-		this.btnRetMenu.setBounds((int)(FrameSize.WIDTH.getValue()/1.5), (int)(FrameSize.HEIGHT.getValue()/1.25), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
+		this.btnRetMenu.setBounds((int)(FrameSize.WIDTH.getValue()/1.8), (int)(FrameSize.HEIGHT.getValue()/1.25), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
 		this.add(btnRetMenu);
-		this.btnRetMenu.setContentAreaFilled(false);
-		this.btnRetMenu.setBorderPainted(false);
 	
 		this.bluette = new Color (171, 205, 239);
 		this.setBackground(bluette);
