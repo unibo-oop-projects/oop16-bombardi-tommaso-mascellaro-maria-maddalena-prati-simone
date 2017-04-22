@@ -39,14 +39,16 @@ public interface Controller {
 	public void addStorage (Object2 obj, String numObj, String numDays) throws IllegalArgumentException;
 	
 	//CALCOLO PREZZO OPERAZIONE
-	public Pair<Double, String> getBuyPrice(Object1 obj, String numObj) throws IllegalArgumentException;
-	public Pair<Double, String> getRentPrice(Object2 obj, String numObj, String numDays, Season season) throws IllegalArgumentException;
-	public Pair<Double, String> getInstructorPrice(Instructor inst, String numSkiers, Season season) throws IllegalArgumentException;
-	public Pair<Double, String> getSkipassPrice(Skipass skip, String numObj, Season season) throws IllegalArgumentException;
-	public Pair<Double, String> getStoragePrice(Object2 obj, String numObj, String numDays) throws IllegalArgumentException;
-
-	//SALDO NEGOZIO E GESTIONE OPERAZIONI
-    public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> getOperations();
+	public String getBuyPrice(Object1 obj, String numObj) throws IllegalArgumentException;
+	public String getRentPrice(Object2 obj, String numObj, String numDays, Season season) throws IllegalArgumentException;
+	public String getInstructorPrice(Instructor inst, String numSkiers, Season season) throws IllegalArgumentException;
+	public String getSkipassPrice(Skipass skip, String numObj, Season season) throws IllegalArgumentException;
+	public String getStoragePrice(Object2 obj, String numObj, String numDays) throws IllegalArgumentException;
+	
+	//MEMORIZZAZIONE OPERAZIONI
+	public void completeOperations(Map<Integer, Pair<Operation, Pair<Double, Double>>> op, String username) throws IllegalArgumentException;
+	
+	//GESTIONE OPERAZIONI E SALDO NEGOZIO
 	public Set<Pair<Integer, String>> getAllOperations();
 	public Set<Pair<Integer, String>> getUserOperations(String user);
 	public Set<Pair<Integer, String>> getTypeOperations(Operation type);
