@@ -14,40 +14,51 @@ import model.user.interfaces.ShoppingCart;
 public class ShoppingCartImpl implements ShoppingCart {
 	
 	Map<Integer, Pair<Operation, Pair<Double, Double>>> cart;
+	Map<Integer, Pair<String, String>> cartDetails;
 	int count; 
 	
 	ShoppingCartImpl() {
 		this.cart = new HashMap<>();
-		this.count = 0;
+		this.cartDetails = new HashMap<>();
+		this.count = 1;
 	}
 	@Override
 	public void buyProduct(int quantity, Object1 obj) {
 		cart.put(this.count, new Pair<>(Operation.BUY, 
-				new Pair<>(obj.getObjectBuyPrice(quantity), 5.00)));
+				new Pair<>(obj.getObjectBuyPrice(quantity), obj.getObjectBuyPrice(1))));
+		cartDetails.put(this.count, new Pair<>(" - Acquisto " + obj.getObjectDescription(), " - Quantità : " + quantity));
 		this.count++;
 	}
 	@Override
-	public void noloProduct(int quantity, Object2 obj, int duration, Season season) {
+	public void rentProduct(int quantity, Object2 obj, int duration, Season season) {
 		cart.put(this.count, new Pair<>(Operation.RENT, 
-				new Pair<>(obj.getObjectRentPrice(quantity, duration, season), 5.00)));
+				new Pair<>(obj.getObjectRentPrice(quantity, duration, season), obj.getObjectRentPrice(quantity, 1, season))));
+		cartDetails.put(this.count, new Pair<>(" - Noleggio " + obj.getObjectDescription() + 
+				" - Periodo : " + season.getSeasonDescription(), " - Quantità : " + quantity));
 		this.count++;
 	}
 	@Override
-	public void depositProduct(int numObj, int duration, Object2 obj, Season season) {
+	public void depositProduct(int numObj, int duration, Object2 obj) {
 		cart.put(this.count, new Pair<>(Operation.STORAGE, 
-				new Pair<>(obj.getObjectStoragePrice(numObj, duration), 5.00)));
+				new Pair<>(obj.getObjectStoragePrice(numObj, duration), (double)duration)));
+		cartDetails.put(this.count, new Pair<>(" - Deposito " + obj.getObjectDescription() + " per " + duration + " giorno/i",
+				" - Quantità : " + numObj));
 		this.count++;
 	}
 	@Override
-	public void bookLesson(int numeStudents, Season season, Instructor instructor) {
+	public void bookLesson(int numStudents, Season season, Instructor instructor) {
 		cart.put(this.count, new Pair<>(Operation.INSTRUCTOR, 
-				new Pair<>(instructor.getInstructorPrice(numeStudents, season), 5.00)));
+				new Pair<>(instructor.getInstructorPrice(numStudents, season), instructor.getDuration())));
+		cartDetails.put(this.count, new Pair<>(" - Lezione con " + instructor.getInstructorDescription() + 
+				" - Periodo : " + season.getSeasonDescription(), " - Numero studenti : " + numStudents));
 		this.count++;
 	}
 	@Override
 	public void buySkiPass(int quantity, Skipass skipass, Season season) {
 		cart.put(this.count, new Pair<>(Operation.SKIPASS, 
-				new Pair<>(skipass.getSkipassPrice(quantity, season), 5.00)));
+				new Pair<>(skipass.getSkipassPrice(quantity, season), skipass.getDuration())));
+		cartDetails.put(this.count, new Pair<>(" - Acquisto Skipass per " + skipass.getSkipassDescription() + 
+				" - Periodo : " + season.getSeasonDescription(), " - Quantità : " + quantity));
 		this.count++;
 	}
 	@Override
@@ -58,5 +69,11 @@ public class ShoppingCartImpl implements ShoppingCart {
 	@Override
 	public void checkout() {
 	
+	}
+	@Override
+	public void printCartDetails() {
+		for (int i : cartDetails.keySet()) {
+			System.out.println(i + cartDetails.get(i).getX() + cartDetails.get(i).getY());
+		}
 	}
 }
