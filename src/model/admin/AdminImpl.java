@@ -5,11 +5,14 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
 
+import controller.ControllerImpl;
+import controller.interfaces.Controller;
 import model.admin.enums.Instructor;
 import model.admin.enums.Object1;
 import model.admin.enums.Object2;
@@ -21,11 +24,12 @@ import model.admin.interfaces.Admin;
 public class AdminImpl implements Admin {
 	
 	private final List<Pair<String, String>> admins;
-    private  final Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> op;
+	private final Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> operations;
 
 	public AdminImpl() {
-		this.admins=new ArrayList<>();
-		this.op=new HashMap<>();
+		Demo dm=new Demo();
+		this.admins=new ArrayList<>(dm.demoAdmins());
+		this.operations=new HashMap<>(dm.demoOperations());
 	}
 	
 	//AUTENTICAZIONE PROPRIETARI
@@ -163,18 +167,25 @@ public class AdminImpl implements Admin {
 	}
 	
 	//MEMORIZZAZIONE OPERAZIONI
-	public void addStartOperations(Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> operations) {	
-		for(Pair<Integer, String> elem : operations.keySet()) {
-			this.op.put(elem, operations.get(elem));
+	private void updateOperations() {
+		Controller ci=new ControllerImpl();	
+		HashSet<Pair<Integer, String>> op=new HashSet<>();
+		try {
+			op.addAll(ci.readOperations().keySet());
+		} catch(UnsupportedOperationException exc) {}
+		for(Pair<Integer, String> elem : op) {
+			if(!this.operations.keySet().contains(elem)) this.operations.put(elem, ci.readOperations().get(elem));
 		}
 	}
 	public void addOperations(Map<Integer, Pair<Operation, Pair<Double, Double>>> operations, String username) {
+		this.updateOperations();
 		for(Integer elem : operations.keySet()) {
-			this.op.put(new Pair<Integer, String>(elem, username), operations.get(elem));
+			this.operations.put(new Pair<Integer, String>(elem, username), operations.get(elem));
 		}
 	}
 	public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> getOperations() {
-		return this.op;
+		this.updateOperations();
+		return this.operations;
 	}
 	
 	//GESTIONE OPERAZIONI
