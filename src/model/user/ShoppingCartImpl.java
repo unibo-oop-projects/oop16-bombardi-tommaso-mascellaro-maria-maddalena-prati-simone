@@ -33,7 +33,7 @@ public class ShoppingCartImpl implements ShoppingCart {
 	public void rentProduct(int quantity, Object2 obj, int duration, Season season) {
 		cart.put(this.count, new Pair<>(Operation.RENT, 
 				new Pair<>(obj.getObjectRentPrice(quantity, duration, season), obj.getObjectRentPrice(quantity, 1, season))));
-		cartDetails.put(this.count, new Pair<>(" - Noleggio " + obj.getObjectDescription() + 
+		cartDetails.put(this.count, new Pair<>(" - Noleggio " + obj.getObjectDescription() + " per " + duration + " giorno/i" + 
 				" - Periodo : " + season.getSeasonDescription(), " - Quantità : " + quantity));
 		this.count++;
 	}
@@ -63,8 +63,17 @@ public class ShoppingCartImpl implements ShoppingCart {
 	}
 	@Override
 	public void removeFromCart(int index) {
-		cart.remove(index);
+		if (index <= cart.size()) {
+		for(int i = index ; i < cart.keySet().size() ; i++) {
+			cart.replace(i, cart.get(i), cart.get(i+1));
+			cartDetails.replace(i, cartDetails.get(i), cartDetails.get(i+1));
+		}
+		cart.remove(cart.keySet().size());
+		cartDetails.remove(cartDetails.keySet().size());
 		this.count--;
+		} else {
+			throw new IllegalArgumentException();
+		}
 	}
 	@Override
 	public void checkout() {
