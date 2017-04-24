@@ -63,8 +63,6 @@ public class PanelAdminOneImpl extends JPanel implements PanelAdminOne{
 		this.labgain1.setFont(new Font("Tahoma", Font.PLAIN, FrameSize.WIDTH.getValue()/30));
 		this.add(labgain1);
 		
-		
-		
     	this.btnRetMenu = new JButton("Torna al Menù");
 		this.btnRetMenu.setBounds((int)(FrameSize.WIDTH.getValue()/1.5), (int)(FrameSize.HEIGHT.getValue()/1.3), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
 		this.add(btnRetMenu);

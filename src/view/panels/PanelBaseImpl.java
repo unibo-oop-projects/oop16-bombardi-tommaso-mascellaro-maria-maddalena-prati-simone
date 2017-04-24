@@ -19,11 +19,9 @@ public class PanelBaseImpl extends JPanel implements PanelBase{
 	
 	private final CardLayout cl;
 	private final JPanel panelWelcome;
-	
 	private final JButton btnUser;
 	private final JButton btnAdmin;
 	private final JLabel benvenuto;
-	
 	private final ImageIcon img;
 	private final JLabel labelImg;
 	
@@ -47,14 +45,9 @@ public class PanelBaseImpl extends JPanel implements PanelBase{
 		this.benvenuto.setForeground(Color.RED);
 		this.btnUser = new JButton ("Accedi come utente");
 		this.btnUser.setBounds(FrameSize.WIDTH.getValue()/6, (int)(FrameSize.HEIGHT.getValue()/1.3), (int)(FrameSize.WIDTH.getValue()/3.3), FrameSize.HEIGHT.getValue()/10);
-		//this.btnUser.setContentAreaFilled(false);
 		this.btnAdmin = new JButton ("Accedi come Amministratore");
 		this.btnAdmin.setBounds((int)(FrameSize.WIDTH.getValue()/1.8), (int)(FrameSize.HEIGHT.getValue()/1.3), (int)(FrameSize.WIDTH.getValue()/3.3), FrameSize.HEIGHT.getValue()/10);
-		
-		this.btnAdmin.setBorderPainted(false);
-		this.btnUser.setBorderPainted(false);
-		//this.btnAdmin.setBackground(Color.WHITE);
-		
+			
 		this.labelImg.add(btnAdmin);
 		this.labelImg.add(btnUser);
 		this.labelImg.add(benvenuto);

@@ -19,7 +19,6 @@ public class PanelUserOneImpl extends JPanel implements PanelUserOne {
 	private final JButton btnInstructor;
 	private final JButton btnStorage;
 	private final JButton btnTornaMenu;
-	
 	private final ImageIcon img;
 	private final JLabel labelImg;
 	private final ImageIcon imgCart;
@@ -36,32 +35,26 @@ public class PanelUserOneImpl extends JPanel implements PanelUserOne {
 		this.btnRent = new JButton ("NOLEGGIO");
 		this.btnRent.setBounds(FrameSize.WIDTH.getValue()/20, (int)(FrameSize.HEIGHT.getValue()/20), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
 		this.labelImg.add(btnRent);
-		this.btnRent.setBorderPainted(false);
 		
 		this.btnBuy = new JButton ("ACQUISTI");
 		this.btnBuy.setBounds(FrameSize.WIDTH.getValue()/20, (int)(FrameSize.HEIGHT.getValue()/5), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
 		this.labelImg.add(btnBuy);
-		this.btnBuy.setBorderPainted(false);
 		
 		this.btnSkipass = new JButton ("SKIPASS");
 		this.btnSkipass.setBounds(FrameSize.WIDTH.getValue()/20, (int)(FrameSize.HEIGHT.getValue()/2.8), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
 		this.labelImg.add(btnSkipass);
-		this.btnSkipass.setBorderPainted(false);
 		
 		this.btnStorage = new JButton ("DEPOSITO");
 		this.btnStorage.setBounds(FrameSize.WIDTH.getValue()/2, (int)(FrameSize.HEIGHT.getValue()/20), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
 		this.labelImg.add(btnStorage);
-		this.btnStorage.setBorderPainted(false);
 		
 		this.btnInstructor = new JButton ("MAESTRO");
 		this.btnInstructor.setBounds(FrameSize.WIDTH.getValue()/2, (int)(FrameSize.HEIGHT.getValue()/5), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
 		this.labelImg.add(btnInstructor);
-		this.btnInstructor.setBorderPainted(false);
 		
 		this.btnTornaMenu = new JButton ("Torna al Menù");
 		this.btnTornaMenu.setBounds((int)(FrameSize.WIDTH.getValue()/1.8), (int)(FrameSize.HEIGHT.getValue()/1.3), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
 		this.labelImg.add(btnTornaMenu);
-		this.btnTornaMenu.setBorderPainted(false);
 		
 		imgCart = new ImageIcon("pictures/carrello.gif");
     	this.btnCart = new JButton(imgCart);
