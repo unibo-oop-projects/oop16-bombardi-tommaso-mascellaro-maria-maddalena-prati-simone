@@ -18,23 +18,18 @@ import model.admin.interfaces.Admin;
 public class ControllerImpl extends UtilitiesImpl implements Controller {
 	
 	private final Admin ma;
-	private final Demo demo;
     private final String dir;
     private final File directory;
     private final File fileOperations;
     
 	public ControllerImpl() {
 		this.ma=new AdminImpl();
-		this.demo=new Demo();
 		this.dir=System.getProperty("user.home")+System.getProperty("file.separator")+"SkiCenter DB";
 		this.directory=new File(dir);
 		this.fileOperations=new File(this.dir+System.getProperty("file.separator")+"fileOperations.dat");
 		this.startApplication();
-		this.demo.setDemo(this.ma.getAdmins(), this.ma.getOperations());
-		this.saveOperations();	
 	}
 	
-	@SuppressWarnings("unchecked")
 	private void startApplication() {
 		//CREAZIONE CARTELLA
 		try {
@@ -48,20 +43,7 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 		} catch (IllegalArgumentException exc) {
 			System.out.println("Operations File Non Creato Correttamente");
 		}
-		//INIZIALIZZAZIONE MAPPA OPERAZIONI
-		try {
-			if(this.readFile(this.fileOperations).isPresent()) {
-				this.ma.addStartOperations((Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>>)this.readFile(this.fileOperations).get());
-			}
-		} catch (IllegalArgumentException exc) {}
 	}
-	private void saveOperations() {
-		try {
-			this.writeFile(ma.getOperations(), this.fileOperations);
-		} catch (IllegalArgumentException exc) {
-			System.out.println("Errore Durante La Scrittura Su File");
-		}
-	}	
 	
 	//AUTENTICAZIONE UTENTI E PROPRIETARI
 	public void loginAdmin (String username, String password) {
@@ -134,9 +116,25 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 	}
 	
 	//MEMORIZZAZIONE OPERAZIONI
+	@SuppressWarnings("unchecked")
+	public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> readOperations() {
+		if(!this.readFile(this.fileOperations).isPresent()) {
+			throw new UnsupportedOperationException();
+		}
+		else {
+			return (Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>>)this.readFile(fileOperations).get();
+		}
+	}
+	public void saveOperations(Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> op) {
+		try {
+			this.writeFile(op, this.fileOperations);
+		} catch (IllegalArgumentException exc) {
+			System.out.println("Errore Durante La Scrittura Su File");
+		}
+	}
 	public void completeOperations(Map<Integer, Pair<Operation, Pair<Double, Double>>> op, String username) {
 		this.ma.addOperations(op, username);
-		this.saveOperations();
+		this.saveOperations(this.ma.getOperations());
 	}
 	
 	//CALCOLO PREZZO OPERAZIONE
