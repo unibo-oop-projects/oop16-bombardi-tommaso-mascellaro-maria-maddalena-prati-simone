@@ -22,6 +22,6 @@ public interface ShoppingCart {
 	
 	public void checkout();
 	
-	public void printCart();
+	public void printCartDetails();
 	
 }
