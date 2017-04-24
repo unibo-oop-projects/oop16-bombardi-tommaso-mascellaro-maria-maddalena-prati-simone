@@ -2,6 +2,8 @@ package model.user.interfaces;
 
 public interface User {
 	
-	void checkout();
+	public void checkout();
+	
+	public void payment();
 	
 }
