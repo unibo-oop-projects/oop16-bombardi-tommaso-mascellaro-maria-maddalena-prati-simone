@@ -5,13 +5,18 @@ import java.awt.event.ActionListener;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Set;
+import java.util.TreeSet;
 
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import controller.ControllerImpl;
 import controller.interfaces.Controller;
+import model.admin.Pair;
+import model.admin.enums.Object1;
 import model.admin.enums.Operation;
 import view.panels.FrameSize;
 import view.panels.PanelAdminOneImpl;
@@ -213,6 +218,9 @@ public class SkiCenterGUI extends JFrame  {
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
+				panelTableObj.resetType();
+				panelTableObj.resetUsername();
+				panelTableObj.createTable();
 				switchPanel(panelAdminOneObj.getPanelAdminOne(), panelTableObj.getPanelTable());
 			}
 		});
@@ -221,6 +229,7 @@ public class SkiCenterGUI extends JFrame  {
 			@Override
 			public void actionPerformed(ActionEvent e) {
 				switchPanel(panelTableObj.getPanelTable(), panelAdminOneObj.getPanelAdminOne());
+				panelTableObj.deleteTable();
 			}
 		});
 		//VAI ALLA TABELLA DI OPERAZIONI PER UTENTE
@@ -231,17 +240,23 @@ public class SkiCenterGUI extends JFrame  {
 				String input;
 				input = JOptionPane.showInputDialog("Digita l'username");
 			
-				if(ci.getUserOperations(input)== null){
+				if(input==null) {
+				
+				}else{
 					if(ci.getUserOperations(input).isEmpty()){
 						JOptionPane.showMessageDialog(null, "Utente non trovato");
 	
 					}else {
 						JOptionPane.showMessageDialog(null, "Utente trovato");
-						switchPanel(panelAdminOneObj.getPanelAdminOne(), panelBasicObj.getPanelWelcome());
+						panelTableObj.resetType();
+						panelTableObj.setUsername(input);
+						panelTableObj.createTable();
+						switchPanel(panelAdminOneObj.getPanelAdminOne(), panelTableObj.getPanelTable());
 					}
 				}
 			}
 		});
+		
 		//VISUALIZZA OPERAZIONI PER TIPO
 		panelAdminOneObj.getBtnOperationType().addActionListener(new ActionListener() {
 			
@@ -249,13 +264,60 @@ public class SkiCenterGUI extends JFrame  {
 			public void actionPerformed(ActionEvent arg0) {
 				
 				List<Object> values=new ArrayList<>();
+			
 				for(Operation op : ci.getOperationTypes()) {
 					values.add(op.getOperationDescription());
 				}
-				JOptionPane.showInputDialog(null,"Scegli l'operazione da visualizzare", "Operazioni", JOptionPane.INFORMATION_MESSAGE, null, values.toArray(), values.get(0));
-
-
 				
+				Object input=JOptionPane.showInputDialog(null,"Scegli l'operazione da visualizzare", "Operazioni", JOptionPane.INFORMATION_MESSAGE, null, values.toArray(), values.get(0));
+
+				if(input==null) {
+					
+				}else{
+					panelTableObj.resetUsername();
+					panelTableObj.setType(ci.getOperationType(input.toString()));
+					panelTableObj.createTable();
+					switchPanel(panelAdminOneObj.getPanelAdminOne(), panelTableObj.getPanelTable());
+				}
+				
+				
+			}
+		});
+		//VISUALIZZA OPERAZIONI PER TIPO E UTENTE
+		panelAdminOneObj.getBtnOperationUserType().addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				String input;
+				input = JOptionPane.showInputDialog("Digita l'username");
+			
+				if(input==null) {
+				
+				}else{
+					if(ci.getUserOperations(input).isEmpty()){
+						JOptionPane.showMessageDialog(null, "Utente non trovato");
+	
+					}else {
+						JOptionPane.showMessageDialog(null, "Utente trovato");
+						Set<Object> val=new TreeSet<>(new Comparator<Object>() {
+							public int compare(Object o1, Object o2) {
+								return o1.toString().compareTo(o2.toString());
+							}	
+						});
+						for(Pair<Integer, String> op : ci.getUserOperations(input)) {
+							if(!val.contains(ci.getOperationDescription(op))) val.add(ci.getOperationDescription(op));
+						}
+						List<Object> values=new ArrayList<>(val);
+						Object input2=JOptionPane.showInputDialog(null,"Scegli l'operazione da visualizzare", "Operazioni", JOptionPane.INFORMATION_MESSAGE, null, values.toArray(), values.get(0));
+
+						if(input2!=null) {
+							panelTableObj.setUsername(input);
+							panelTableObj.setType(ci.getOperationType(input2.toString()));
+							panelTableObj.createTable();
+							switchPanel(panelAdminOneObj.getPanelAdminOne(), panelTableObj.getPanelTable());
+						}
+					}
+				}
 			}
 		});
 
