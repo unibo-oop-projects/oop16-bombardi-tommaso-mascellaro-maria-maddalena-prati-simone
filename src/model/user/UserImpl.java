@@ -16,7 +16,18 @@ public class UserImpl implements User {
 		this.password = password;
 		this.name = name;
 		this.surname = surname;
-		this.userCart = new ShoppingCartImpl(this.username);
+	}
+
+	@Override
+	public void checkout() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void payment() {
+		// TODO Auto-generated method stub
+		
 	}
 
 }
