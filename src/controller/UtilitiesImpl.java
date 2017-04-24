@@ -103,29 +103,31 @@ public class UtilitiesImpl implements Check, Save {
         }
         return d;
     }
-    public File writeFile(Object obj, File f) {
+    public Optional<File> writeFile(Object obj, File f) {
+    	Optional<File> file;
         if (!f.exists()) {
             f=this.createFile(f);
         }
         try {
             ObjectOutputStream fileWriter=new ObjectOutputStream(new FileOutputStream(f));
             fileWriter.writeObject(obj);
+            file=Optional.of(f);
             fileWriter.close();
         } catch (IOException e) {
-            throw new IllegalArgumentException();
+            file=Optional.of(f);
         }
-        return f;
+        return file;
     }
     public Optional<Object> readFile(File f) {
-        Optional<Object> obj=Optional.empty();
+        Optional<Object> obj;
         try {
             ObjectInputStream fileReader=new ObjectInputStream(new FileInputStream(f));
             obj=Optional.of(fileReader.readObject());
             fileReader.close();
         } catch (IOException e1) {
-            throw new IllegalArgumentException();
+            obj=Optional.empty();
         } catch (ClassNotFoundException e) {
-            throw new IllegalArgumentException();
+            obj=Optional.empty();
         }
         return obj;
     }

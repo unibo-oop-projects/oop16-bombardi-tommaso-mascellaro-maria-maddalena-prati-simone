@@ -9,7 +9,7 @@ public interface Save {
 
     public File createDir(File d) throws IllegalArgumentException;
    
-    public File writeFile(Object obj, File f) throws IllegalArgumentException;
+    public Optional<File> writeFile(Object obj, File f) throws IllegalArgumentException;
 
     public Optional<Object> readFile(File f) throws IllegalArgumentException;
 
