@@ -14,7 +14,7 @@ public interface ShoppingCart {
     
     public void depositProduct(int numObj, int duration, Object2 obj);
     
-    public void bookLesson(int numPeople, Season season, Instructor type);
+    public void bookLesson(int numStudents, Season season, Instructor type);
     
     public void buySkiPass(int quantity, Skipass type, Season season);
 	
