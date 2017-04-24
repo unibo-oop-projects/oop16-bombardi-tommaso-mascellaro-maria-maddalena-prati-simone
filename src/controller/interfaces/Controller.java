@@ -46,6 +46,8 @@ public interface Controller {
 	public String getStoragePrice(Object2 obj, String numObj, String numDays) throws IllegalArgumentException;
 	
 	//MEMORIZZAZIONE OPERAZIONI
+	public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> readOperations() throws UnsupportedOperationException;
+	public void saveOperations(Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> op);
 	public void completeOperations(Map<Integer, Pair<Operation, Pair<Double, Double>>> op, String username) throws IllegalArgumentException;
 	
 	//GESTIONE OPERAZIONI E SALDO NEGOZIO
