@@ -18,9 +18,7 @@ public interface ShoppingCart {
     
     public void buySkiPass(int quantity, Skipass type, Season season);
 	
-	public void removeFromCart(int index);
-	
-	public void checkout();
+	public void removeFromCart(int index) throws IllegalArgumentException;
 	
 	public void printCartDetails();
 	
