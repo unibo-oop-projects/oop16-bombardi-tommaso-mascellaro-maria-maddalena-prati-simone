@@ -14,37 +14,30 @@ import controller.interfaces.Save;
 public class UtilitiesImpl implements Check, Save {
 
 	//CHECK FUNCTIONS
-	public Optional<Integer> checkObjects (String num) {
-		Optional<Integer> op = Optional.empty();
-		if(this.checkInteger(num)) {
-			Integer val = new Integer(num);
-			if(val>=1&&val<=10) op = Optional.of(val);	
-		}
-		return op;
-	}
-	public Optional<Integer> checkDays (String num) {
-		Optional<Integer> op = Optional.empty();
-		if(this.checkInteger(num)) {
-			Integer val = new Integer(num);
-			if(val>=1&&val<=20) op = Optional.of(val);	
-		}
-		return op;
-	}
-	public Optional<Integer> checkStudents (String num) {
-		Optional<Integer> op = Optional.empty();
-		if(this.checkInteger(num)) {
-			Integer val = new Integer(num);
-			if(val>=1&&val<=4) op = Optional.of(val);	
-		}
-		return op;
-	}
 	public Optional<String> checkUsers (String info) {
 		Optional<String> op = Optional.empty();
 		if(this.checkString(info)) {
 			if(info.length()>=5&&info.length()<=8) op = Optional.of(info);
 		}
 		return op;
-	}	
+	}
+	public Optional<Integer> checkObjects (String num) {
+		return this.checkNumber(num, 10);
+	}
+	public Optional<Integer> checkDays (String num) {
+		return this.checkNumber(num, 20);
+	}
+	public Optional<Integer> checkStudents (String num) {
+		return this.checkNumber(num, 4);
+	}
+	private Optional<Integer> checkNumber (String num, int max) {
+		Optional<Integer> op = Optional.empty();
+		if(this.checkInteger(num)) {
+			Integer val = new Integer(num);
+			if(val>=1&&val<max) op = Optional.of(val);	
+		}
+		return op;
+	}
     private boolean checkInteger(String num) {
         int verifica=0;
         try {
@@ -66,7 +59,7 @@ public class UtilitiesImpl implements Check, Save {
             try {
                 f.createNewFile();
             } catch (IOException e) {
-                throw new IllegalArgumentException();
+                throw new IllegalStateException();
             }
         }
         else {
@@ -75,9 +68,9 @@ public class UtilitiesImpl implements Check, Save {
             		f.delete();
                     f.createNewFile();
             	} catch (SecurityException se) {
-            		throw new IllegalArgumentException();
+            		throw new IllegalStateException();
 	        	} catch (IOException e) {
-	        		throw new IllegalArgumentException();
+	        		throw new IllegalStateException();
 	            }
         	}
         }
@@ -88,7 +81,7 @@ public class UtilitiesImpl implements Check, Save {
         	try {
         		d.mkdir();
         	} catch (SecurityException se) {
-        		throw new IllegalArgumentException();
+        		throw new IllegalStateException();
             }   
         }
         else {
@@ -97,7 +90,7 @@ public class UtilitiesImpl implements Check, Save {
             		d.delete();
             		d.mkdir();
             	} catch (SecurityException se) {
-            		throw new IllegalArgumentException();
+            		throw new IllegalStateException();
                 }
         	}
         }
@@ -114,7 +107,7 @@ public class UtilitiesImpl implements Check, Save {
             file=Optional.of(f);
             fileWriter.close();
         } catch (IOException e) {
-            file=Optional.of(f);
+            file=Optional.empty();
         }
         return file;
     }
