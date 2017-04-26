@@ -47,8 +47,7 @@ public interface Controller {
 	
 	//MEMORIZZAZIONE OPERAZIONI
 	public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> readOperations() throws UnsupportedOperationException;
-	public void saveOperations(Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> op);
-	public void completeOperations(Map<Integer, Pair<Operation, Pair<Double, Double>>> op, String username) throws IllegalArgumentException;
+	public void completeOperations(Map<Integer, Pair<Operation, Pair<Double, Double>>> op, String username) throws UnsupportedOperationException;
 	
 	//GESTIONE OPERAZIONI E SALDO NEGOZIO
 	public Set<Pair<Integer, String>> getAllOperations();
