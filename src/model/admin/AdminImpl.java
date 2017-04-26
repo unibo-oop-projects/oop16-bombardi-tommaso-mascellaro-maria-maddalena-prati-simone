@@ -21,15 +21,14 @@ import model.admin.enums.Season;
 import model.admin.enums.Skipass;
 import model.admin.interfaces.Admin;
 
-public class AdminImpl implements Admin {
+public class AdminImpl extends Demo implements Admin {
 	
 	private final List<Pair<String, String>> admins;
 	private final Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> operations;
 
 	public AdminImpl() {
-		Demo dm=new Demo();
-		this.admins=new ArrayList<>(dm.demoAdmins());
-		this.operations=new HashMap<>(dm.demoOperations());
+		this.admins=new ArrayList<>(this.demoAdmins());
+		this.operations=new HashMap<>(this.demoOperations());
 	}
 	
 	//AUTENTICAZIONE PROPRIETARI
@@ -255,5 +254,7 @@ public class AdminImpl implements Admin {
 	private Pair<Double, Double> getOperationGain(Pair<Integer, String> operation) {
 		return this.getOperations().get(operation).getX().getOperationGain(this.getOperations().get(operation).getY());
 	}
+
+
 
 }
