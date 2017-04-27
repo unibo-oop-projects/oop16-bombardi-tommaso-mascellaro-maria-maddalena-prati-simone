@@ -1,5 +1,6 @@
 package controller;
 
+import java.io.File;
 import java.util.Map;
 import java.util.Set;
 
@@ -14,17 +15,33 @@ import model.admin.enums.Season;
 import model.admin.enums.Skipass;
 import model.admin.interfaces.Admin;
 
-public class ControllerImpl extends CheckImpl implements Controller {
+public class ControllerImpl extends UtilitiesImpl implements Controller {
 	
 	private final Admin ma;
-	private final Demo demo;
-	
+    private final String dir;
+    private final File directory;
+    private final File fileOperations;
+    
 	public ControllerImpl() {
 		this.ma=new AdminImpl();
-		this.demo=new Demo();
-
-		this.demo.setDemo(this.ma.getAdmins(), this.ma.getOperations());
-	}	
+		this.dir=System.getProperty("user.home")+System.getProperty("file.separator")+"SkiCenter DB";
+		this.directory=new File(dir);
+		this.fileOperations=new File(this.dir+System.getProperty("file.separator")+"fileOperations.dat");
+		this.createFolderAndFiles();
+	}
+	
+	private void createFolderAndFiles() {
+		try {
+			this.createDir(this.directory);
+		} catch (IllegalStateException exc) {
+			System.err.println("SkiCenter DB Directory Non Creata Correttamente");
+		}
+		try {
+			this.createFile(this.fileOperations);
+		} catch (IllegalStateException exc) {
+			System.err.println("Operations File Non Creato Correttamente");
+		}
+	}
 	
 	//AUTENTICAZIONE UTENTI E PROPRIETARI
 	public void loginAdmin (String username, String password) {
@@ -96,47 +113,40 @@ public class ControllerImpl extends CheckImpl implements Controller {
 		else ;
 	}
 	
+	//MEMORIZZAZIONE OPERAZIONI
+	@SuppressWarnings("unchecked")
+	public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> readOperations() {
+		if(!this.readFile(this.fileOperations).isPresent()) throw new UnsupportedOperationException();
+		else return (Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>>)this.readFile(fileOperations).get();
+	}
+	public void completeOperations(Map<Integer, Pair<Operation, Pair<Double, Double>>> op, String username) {
+		this.ma.addOperations(op, username);
+		if(!this.writeFile(this.ma.getOperations(), this.fileOperations).isPresent()) throw new UnsupportedOperationException();
+	}
+	
 	//CALCOLO PREZZO OPERAZIONE
-	public Pair<Double, String> getBuyPrice(Object1 obj, String numObj) {
+	public String getBuyPrice(Object1 obj, String numObj) {
 		if(!this.checkObjects(numObj).isPresent()) throw new IllegalArgumentException();
-		else {
-			double price=ma.getBuyPrice(obj, this.checkObjects(numObj).get());	
-			return new Pair<Double, String>(price, ma.round(price)+" €");
-		}
+		else return ma.round(ma.getBuyPrice(obj, this.checkObjects(numObj).get()))+" €";
 	}
-	public Pair<Double, String> getRentPrice(Object2 obj, String numObj, String numDays, Season season) {
+	public String getRentPrice(Object2 obj, String numObj, String numDays, Season season) {
 		if(!this.checkObjects(numObj).isPresent()||!this.checkDays(numDays).isPresent()) throw new IllegalArgumentException();	
-		else {
-			double price=ma.getRentPrice(obj, this.checkObjects(numObj).get(), this.checkDays(numDays).get(), season);
-			return new Pair<Double, String>(price, ma.round(price)+" €");
-		}
+		else return ma.round(ma.getRentPrice(obj, this.checkObjects(numObj).get(), this.checkDays(numDays).get(), season))+" €";
 	}
-	public Pair<Double, String> getInstructorPrice(Instructor inst, String numSkiers, Season season) {
+	public String getInstructorPrice(Instructor inst, String numSkiers, Season season) {
 		if(!this.checkStudents(numSkiers).isPresent()) throw new IllegalArgumentException();
-		else {
-			double price=ma.getInstructorPrice(inst, this.checkStudents(numSkiers).get(), season);
-			return new Pair<Double, String>(price, ma.round(price)+" €");
-		}
+		else return ma.round(ma.getInstructorPrice(inst, this.checkStudents(numSkiers).get(), season))+" €";
 	}
-	public Pair<Double, String> getSkipassPrice(Skipass skip, String numObj, Season season) {
+	public String getSkipassPrice(Skipass skip, String numObj, Season season) {
 		if(!this.checkObjects(numObj).isPresent()) throw new IllegalArgumentException();
-		else {
-			double price=ma.getSkipassPrice(skip, this.checkObjects(numObj).get(), season);
-			return new Pair<Double, String>(price, ma.round(price)+" €");
-		}
+		else return ma.round(ma.getSkipassPrice(skip, this.checkObjects(numObj).get(), season))+" €";
 	}
-	public Pair<Double, String> getStoragePrice(Object2 obj, String numObj, String numDays) {
+	public String getStoragePrice(Object2 obj, String numObj, String numDays) {
 		if(!this.checkObjects(numObj).isPresent()||!this.checkDays(numDays).isPresent()) throw new IllegalArgumentException();
-		else {
-			double price=ma.getStoragePrice(obj, this.checkObjects(numObj).get(), this.checkDays(numDays).get());
-			return new Pair<Double, String>(price, ma.round(price)+" €");
-		}
+		return ma.round(ma.getStoragePrice(obj, this.checkObjects(numObj).get(), this.checkDays(numDays).get()))+" €";
 	}
 	
 	//SALDO NEGOZIO E GESTIONE OPERAZIONI
-	public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> getOperations() {
-		return ma.getOperations();
-	}
 	public Set<Pair<Integer, String>> getAllOperations() {
 		return ma.getAllOperations();
 	}
