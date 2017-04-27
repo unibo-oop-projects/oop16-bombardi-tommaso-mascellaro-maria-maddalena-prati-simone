@@ -18,6 +18,14 @@ public class Demo {
 		return admins;
 	}
 	
+	public Map<Pair<String, String>, Pair<String, String>> demoUsers() {
+		Map<Pair<String, String>, Pair<String, String>> users=new HashMap<>();
+		users.put(new Pair<String, String>("anto63", "63anto"), new Pair<String, String>("Antonio", "Saluta"));
+		users.put(new Pair<String, String>("meri91", "91meri"), new Pair<String, String>("Maria", "Mascellaro"));
+		users.put(new Pair<String, String>("simo96", "96simo"), new Pair<String, String>("Simone", "Prati"));		
+		return users;
+	}
+	
 	public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> demoOperations() {
 		Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> operations=new HashMap<>();
 		operations.put(new Pair<Integer, String>(1, "anto63"), new Pair<Operation, Pair<Double,Double>>(Operation.INSTRUCTOR, new Pair<>(50.00, 2.00)));
