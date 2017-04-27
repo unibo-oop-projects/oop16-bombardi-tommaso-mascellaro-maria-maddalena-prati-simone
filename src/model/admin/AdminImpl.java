@@ -176,10 +176,10 @@ public class AdminImpl extends Demo implements Admin {
 			if(!this.operations.keySet().contains(elem)) this.operations.put(elem, ci.readOperations().get(elem));
 		}
 	}
-	public void addOperations(Map<Integer, Pair<Operation, Pair<Double, Double>>> operations, String username) {
+	public void addOperations(Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> operations) {
 		this.updateOperations();
-		for(Integer elem : operations.keySet()) {
-			this.operations.put(new Pair<Integer, String>(elem, username), operations.get(elem));
+		for(Pair<Integer, String> elem : operations.keySet()) {
+			this.operations.put(elem, operations.get(elem));
 		}
 	}
 	public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> getOperations() {

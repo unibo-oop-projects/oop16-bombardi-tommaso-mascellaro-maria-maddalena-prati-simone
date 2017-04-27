@@ -40,7 +40,7 @@ public interface Admin {
 	public double getStoragePrice(Object2 obj, int numObj, int numDays);
 	
 	//MEMORIZZAZIONE OPERAZIONI
-	public void addOperations(Map<Integer, Pair<Operation, Pair<Double, Double>>> operations, String username);
+	public void addOperations(Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> operations);
 	public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> getOperations();
 	
 	//GESTIONE OPERAZIONI
