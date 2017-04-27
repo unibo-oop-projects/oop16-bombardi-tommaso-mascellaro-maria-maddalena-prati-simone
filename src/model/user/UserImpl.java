@@ -2,41 +2,41 @@ package model.user;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 
+import model.admin.AdminImpl;
 import model.admin.enums.Instructor;
 import model.admin.enums.Object1;
 import model.admin.enums.Object2;
 import model.admin.enums.Operation;
 import model.admin.enums.Season;
 import model.admin.enums.Skipass;
+import model.admin.interfaces.Admin;
 import model.user.interfaces.ShoppingCart;
 import model.user.interfaces.User;
 
 public class UserImpl implements User, ShoppingCart {
 	
 	UserLoginImpl ul = new UserLoginImpl();
+	private final Admin ai = new AdminImpl();	
 	
 	//CARRELLO
 	Map<Integer, Pair<Operation, Pair<Double, Double>>> cart = new HashMap<>();
 	Map<Integer, Pair<Double, Pair<String, String>>> cartDetails = new HashMap<>();
 	int count = 1; 
+	
+	//UTENTE
+	Optional<String> currentUser = Optional.empty();
 
 	@Override
-	public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> checkout(String username, String password, 
-			String name, String surname) {
+	public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> checkout() {
 		Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> completedOps = new HashMap<>();
-		if (ul.checkLogin(username, password)) {
-			for (int i : this.cart.keySet()) {
-				completedOps.put(new Pair<>(i, username), this.cart.get(i));
-			}
-			return completedOps;
-		} else {
-			ul.register(username, password, name, surname);
-			for (int i : this.cart.keySet()) {
-				completedOps.put(new Pair<>(i, username), this.cart.get(i));
-			}
-			return completedOps;
+		int l = ai.getAllOperations().size();
+		for (int i : this.cart.keySet()) {
+			completedOps.put(new Pair<>(i+l, this.currentUser.get()), this.cart.get(i));
 		}
+		
+		return completedOps;
 	}
 	@Override
 	public void buyProduct(int quantity, Object1 obj) {
