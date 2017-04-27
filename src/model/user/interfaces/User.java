@@ -7,8 +7,7 @@ import model.user.Pair;
 
 public interface User {
 	
-	public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> checkout();
-	
-	public void payment();
+	public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> checkout(String username, String password, 
+			String name, String surname);
 	
 }
