@@ -1,9 +1,12 @@
 package model.user;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Optional;
 
+import controller.ControllerImpl;
+import controller.interfaces.Controller;
 import model.admin.AdminImpl;
 import model.admin.Pair;
 import model.admin.enums.Instructor;
@@ -14,25 +17,65 @@ import model.admin.enums.Season;
 import model.admin.enums.Skipass;
 import model.user.interfaces.ShoppingCart;
 import model.user.interfaces.User;
+import model.user.interfaces.UserLogin;
 
-public class UserImpl implements User, ShoppingCart {
+public class UserImpl implements User, ShoppingCart, UserLogin{
 	
-	UserLoginImpl ul;
 	private final AdminImpl ai;  //TOMMASO METTE A POSTO TUTTO
 	
 	//CARRELLO
-	Map<Integer, Pair<Operation, Pair<Double, Double>>> cart = new HashMap<>();
-	Map<Integer, Pair<Double, Pair<String, String>>> cartDetails = new HashMap<>();
-	int count = 1; 
+	private Map<Integer, Pair<Operation, Pair<Double, Double>>> cart = new HashMap<>();
+	private Map<Integer, Pair<Double, Pair<String, String>>> cartDetails = new HashMap<>();
+	private int count = 1; 
 	
 	//UTENTE
-	Optional<String> currentUser = Optional.empty();
+	private Map<Pair<String, String>, Pair<String, String>> users;
+	private Optional<String> currentUser = Optional.empty();
 	
 	public UserImpl(){
 		this.ai = new AdminImpl();
-		this.ul = new UserLoginImpl(this.ai.demoUsers());
+		this.users = new HashMap<>(this.ai.demoUsers());
 	}
-
+	
+	//USER LOGIN
+		@Override
+		public void register(String username, String password, String name, String surname) {
+			for (Pair<String, String> p : users.keySet()) {
+				if (username.equals(p.getX())) {
+					//USERNAME ALREADY EXIST
+					throw new UnsupportedOperationException();
+				}
+			}
+			this.updateUsers();
+			//CREATE NEW USER
+			users.put(new Pair<>(username, password), new Pair<>(name, surname));
+		}
+		public Map<Pair<String, String>, Pair<String, String>> getUsers() {
+			this.updateUsers();
+			return users;
+		}
+		@Override
+		public boolean checkLogin(String username, String password) {
+			for (Pair<String, String> p : users.keySet()) {
+				if (username.equals(p.getX()) && password.equals(p.getY())) {
+						//LOGIN OK
+						return true;
+					} 
+			}
+			return false;
+		}
+		private void updateUsers() {
+			Controller ci=new ControllerImpl();	
+			HashSet<Pair<String, String>> us = new HashSet<>();
+			try {
+				us.addAll(ci.readUsers().keySet());
+			} catch(UnsupportedOperationException exc) {}
+			for(Pair<String, String> elem : us) {
+				if(!this.users.keySet().contains(elem)) this.users.put(elem, ci.readUsers().get(elem));
+			}
+		}
+	
+	//USER
 	@Override
 	public void checkout() {
 		Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> completedOps = new HashMap<>();
@@ -42,6 +85,8 @@ public class UserImpl implements User, ShoppingCart {
 		}
 		ai.addOperations(completedOps);
 	}
+	
+	//SHOPPING CART
 	@Override
 	public void buyProduct(int quantity, Object1 obj) {
 		cart.put(this.count, new Pair<>(Operation.BUY, 
