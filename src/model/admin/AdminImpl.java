@@ -21,7 +21,7 @@ import model.admin.enums.Season;
 import model.admin.enums.Skipass;
 import model.admin.interfaces.Admin;
 
-public class AdminImpl extends Demo implements Admin {
+public class AdminImpl extends DemoImpl implements Admin {
 	
 	private final List<Pair<String, String>> admins;
 	private final Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> operations;
@@ -171,7 +171,7 @@ public class AdminImpl extends Demo implements Admin {
 		HashSet<Pair<Integer, String>> op=new HashSet<>();
 		try {
 			op.addAll(ci.readOperations().keySet());
-		} catch(UnsupportedOperationException exc) {}
+		} catch(UnsupportedOperationException exc) {}		
 		for(Pair<Integer, String> elem : op) {
 			if(!this.operations.keySet().contains(elem)) this.operations.put(elem, ci.readOperations().get(elem));
 		}
