@@ -10,16 +10,18 @@ public interface ShoppingCart {
 	
 	public void buyProduct(int quantity, Object1 obj);
     
-    public void noloProduct(int quantity, Object2 obj, int duration, Season season);
+    public void rentProduct(int quantity, Object2 obj, int duration, Season season);
     
-    public void depositProduct(int numObj, int duration, Object2 obj, Season season);
+    public void depositProduct(int numObj, int duration, Object2 obj);
     
-    public void bookLesson(int numPeople, Season season, Instructor type);
+    public void bookLesson(int numStudents, Season season, Instructor instructor);
     
-    public void buySkiPass(int quantity, Skipass type, Season season);
+    public void buySkiPass(int quantity, Skipass skipass, Season season);
 	
-	public void removeFromCart(int index);
+	public void removeFromCart(int index) throws IllegalArgumentException;
 	
-	public void checkout();
+	public void printCartDetails();
+	
+	public void emptyCart();
 	
 }
