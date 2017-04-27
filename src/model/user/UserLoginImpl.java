@@ -3,11 +3,16 @@ package model.user;
 import java.util.HashMap;
 import java.util.Map;
 
+import model.admin.Pair;
 import model.user.interfaces.UserLogin;
 
 public class UserLoginImpl implements UserLogin {
 	
-	private Map<Pair<String, String>, Pair<String, String>> users = new HashMap<>();
+	private Map<Pair<String, String>, Pair<String, String>> users;
+	
+	UserLoginImpl(Map<Pair<String, String>, Pair<String, String>> users){
+		this.users = new HashMap<>(users);
+	}
 
 	@Override
 	public void register(String username, String password, String name, String surname) {
