@@ -1,5 +1,6 @@
 package model.user;
 
+import java.util.HashMap;
 import java.util.Map;
 
 import model.admin.enums.Instructor;
@@ -15,17 +16,27 @@ public class UserImpl implements User, ShoppingCart {
 	
 	UserLoginImpl ul = new UserLoginImpl();
 	
-	Map<Integer, Pair<Operation, Pair<Double, Double>>> cart;
-	Map<Integer, Pair<Double, Pair<String, String>>> cartDetails;
-	int count; 
+	//CARRELLO
+	Map<Integer, Pair<Operation, Pair<Double, Double>>> cart = new HashMap<>();
+	Map<Integer, Pair<Double, Pair<String, String>>> cartDetails = new HashMap<>();
+	int count = 1; 
 
 	@Override
-	public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> checkout() {
-		return null;
-	}
-	@Override
-	public void payment() {
-		// TODO Auto-generated method stub
+	public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> checkout(String username, String password, 
+			String name, String surname) {
+		Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> completedOps = new HashMap<>();
+		if (ul.checkLogin(username, password)) {
+			for (int i : this.cart.keySet()) {
+				completedOps.put(new Pair<>(i, username), this.cart.get(i));
+			}
+			return completedOps;
+		} else {
+			ul.register(username, password, name, surname);
+			for (int i : this.cart.keySet()) {
+				completedOps.put(new Pair<>(i, username), this.cart.get(i));
+			}
+			return completedOps;
+		}
 	}
 	@Override
 	public void buyProduct(int quantity, Object1 obj) {
