@@ -8,6 +8,7 @@ import java.util.Optional;
 import controller.ControllerImpl;
 import controller.interfaces.Controller;
 import model.admin.AdminImpl;
+import model.admin.Demo;
 import model.admin.Pair;
 import model.admin.enums.Instructor;
 import model.admin.enums.Object1;
@@ -19,9 +20,7 @@ import model.user.interfaces.ShoppingCart;
 import model.user.interfaces.User;
 import model.user.interfaces.UserLogin;
 
-public class UserImpl implements User, ShoppingCart, UserLogin{
-	
-	private final AdminImpl ai;  //TOMMASO METTE A POSTO TUTTO
+public class UserImpl extends Demo implements User, ShoppingCart, UserLogin{
 	
 	//CARRELLO
 	private Map<Integer, Pair<Operation, Pair<Double, Double>>> cart = new HashMap<>();
@@ -33,57 +32,55 @@ public class UserImpl implements User, ShoppingCart, UserLogin{
 	private Optional<String> currentUser = Optional.empty();
 	
 	public UserImpl(){
-		this.ai = new AdminImpl();
-		this.users = new HashMap<>(this.ai.demoUsers());
+		this.users = new HashMap<>(this.demoUsers());
 	}
 	
 	//USER LOGIN
-		@Override
-		public void register(String username, String password, String name, String surname) {
-			for (Pair<String, String> p : users.keySet()) {
-				if (username.equals(p.getX())) {
-					//USERNAME ALREADY EXIST
-					throw new UnsupportedOperationException();
-				}
-			}
-			this.updateUsers();
-			//CREATE NEW USER
-			users.put(new Pair<>(username, password), new Pair<>(name, surname));
-		}
-		public Map<Pair<String, String>, Pair<String, String>> getUsers() {
-			this.updateUsers();
-			return users;
-		}
-		@Override
-		public boolean checkLogin(String username, String password) {
-			for (Pair<String, String> p : users.keySet()) {
-				if (username.equals(p.getX()) && password.equals(p.getY())) {
-						//LOGIN OK
-						return true;
-					} 
-			}
-			return false;
-		}
-		private void updateUsers() {
-			Controller ci=new ControllerImpl();	
-			HashSet<Pair<String, String>> us = new HashSet<>();
-			try {
-				us.addAll(ci.readUsers().keySet());
-			} catch(UnsupportedOperationException exc) {}
-			for(Pair<String, String> elem : us) {
-				if(!this.users.keySet().contains(elem)) this.users.put(elem, ci.readUsers().get(elem));
+	@Override
+	public void register(String username, String password, String name, String surname) {
+		for (Pair<String, String> p : users.keySet()) {
+			if (username.equals(p.getX())) {
+				//USERNAME ALREADY EXIST
+				throw new IllegalStateException();
 			}
 		}
+		this.updateUsers();
+		//CREATE NEW USER
+		users.put(new Pair<>(username, password), new Pair<>(name, surname));
+	}
+	public Map<Pair<String, String>, Pair<String, String>> getUsers() {
+		this.updateUsers();
+		return users;
+	}
+	@Override
+	public boolean checkLogin(String username, String password) {
+		for (Pair<String, String> p : users.keySet()) {
+			if (username.equals(p.getX()) && password.equals(p.getY())) {
+					//LOGIN OK
+					return true;
+				} 
+		}
+		return false;
+	}
+	private void updateUsers() {
+		Controller ci=new ControllerImpl();	
+		HashSet<Pair<String, String>> us = new HashSet<>();
+		try {
+			us.addAll(ci.readUsers().keySet());
+		} catch(UnsupportedOperationException exc) {}
+		for(Pair<String, String> elem : us) {
+			if(!this.users.keySet().contains(elem)) this.users.put(elem, ci.readUsers().get(elem));
+		}
+	}
 	
 	//USER
 	@Override
-	public void checkout() {
+	public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> checkout(int savedOps) {
 		Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> completedOps = new HashMap<>();
-		int l = ai.getAllOperations().size();
 		for (int i : this.cart.keySet()) {
-			completedOps.put(new Pair<>(i+l, this.currentUser.get()), this.cart.get(i));
+			completedOps.put(new Pair<>(i+savedOps, this.currentUser.get()), this.cart.get(i));
 		}
-		ai.addOperations(completedOps);
+		return completedOps;
 	}
 	
 	//SHOPPING CART
