@@ -6,8 +6,9 @@ import java.util.List;
 import java.util.Map;
 
 import model.admin.enums.Operation;
+import model.admin.interfaces.Demo;
 
-public class Demo {
+public class DemoImpl implements Demo {
 	
 	public List<Pair<String, String>> demoAdmins() {
 		List<Pair<String, String>> admins=new ArrayList<>();
