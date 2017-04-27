@@ -14,18 +14,24 @@ import model.admin.enums.Operation;
 import model.admin.enums.Season;
 import model.admin.enums.Skipass;
 import model.admin.interfaces.Admin;
+import model.user.UserImpl;
+import model.user.interfaces.User;
 
 public class ControllerImpl extends UtilitiesImpl implements Controller {
 	
 	private final Admin ma;
+	private final User mu;
     private final String dir;
     private final File directory;
+    private final File fileUsers;
     private final File fileOperations;
     
 	public ControllerImpl() {
 		this.ma=new AdminImpl();
+		this.mu=new UserImpl();
 		this.dir=System.getProperty("user.home")+System.getProperty("file.separator")+"SkiCenter DB";
 		this.directory=new File(dir);
+		this.fileUsers=new File(this.dir+System.getProperty("file.separator")+"fileUsers.dat");
 		this.fileOperations=new File(this.dir+System.getProperty("file.separator")+"fileOperations.dat");
 		this.createFolderAndFiles();
 	}
@@ -35,6 +41,11 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 			this.createDir(this.directory);
 		} catch (IllegalStateException exc) {
 			System.err.println("SkiCenter DB Directory Non Creata Correttamente");
+		}
+		try {
+			this.createFile(this.fileUsers);
+		} catch (IllegalStateException exc) {
+			System.err.println("Users File Non Creato Correttamente");
 		}
 		try {
 			this.createFile(this.fileOperations);
@@ -120,7 +131,8 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 		else return (Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>>)this.readFile(fileOperations).get();
 	}
 	public void completeOperations(Map<Integer, Pair<Operation, Pair<Double, Double>>> op, String username) {
-		this.ma.addOperations(op, username);
+		//aggiungi operazioni usando il model user
+		this.mu.checkout();
 		if(!this.writeFile(this.ma.getOperations(), this.fileOperations).isPresent()) throw new UnsupportedOperationException();
 	}
 	
