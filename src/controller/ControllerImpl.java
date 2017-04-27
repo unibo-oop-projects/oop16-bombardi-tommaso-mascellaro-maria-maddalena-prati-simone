@@ -15,12 +15,12 @@ import model.admin.enums.Season;
 import model.admin.enums.Skipass;
 import model.admin.interfaces.Admin;
 import model.user.UserImpl;
-import model.user.interfaces.User;
 
 public class ControllerImpl extends UtilitiesImpl implements Controller {
 	
 	private final Admin ma;
-	private final User mu;
+	private final UserImpl mu;
+	//meglio se simo fa interfaccia unica
     private final String dir;
     private final File directory;
     private final File fileUsers;
@@ -124,16 +124,32 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 		else ;
 	}
 	
+	//MEMORIZZAZIONE UTENTI
+	@SuppressWarnings("unchecked")
+	public Map<Pair<String, String>, Pair<String, String>> readUsers() {
+		if(!this.readFile(this.fileUsers).isPresent()) throw new UnsupportedOperationException();
+		else return (Map<Pair<String, String>, Pair<String, String>>)this.readFile(this.fileUsers).get();
+	}
+	//metti check
+	public void registerUser(String username, String password, String name, String surname) {
+		this.mu.register(username, password, name, surname);
+		if(!this.writeFile(this.mu.getUsers(), this.fileUsers).isPresent()) throw new UnsupportedOperationException();
+	}
+	
 	//MEMORIZZAZIONE OPERAZIONI
 	@SuppressWarnings("unchecked")
 	public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> readOperations() {
 		if(!this.readFile(this.fileOperations).isPresent()) throw new UnsupportedOperationException();
-		else return (Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>>)this.readFile(fileOperations).get();
+		else return (Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>>)this.readFile(this.fileOperations).get();
 	}
-	public void completeOperations(Map<Integer, Pair<Operation, Pair<Double, Double>>> op, String username) {
-		//aggiungi operazioni usando il model user
-		this.mu.checkout();
+	public void completeOperations() {		
+		this.ma.addOperations(this.mu.checkout(this.getAllOperations().size()));
 		if(!this.writeFile(this.ma.getOperations(), this.fileOperations).isPresent()) throw new UnsupportedOperationException();
+	}
+	
+	//GESTIONE UTENTI
+	public Map<Pair<String, String>, Pair<String, String>> getUsers() {
+		return this.mu.getUsers();
 	}
 	
 	//CALCOLO PREZZO OPERAZIONE
@@ -183,5 +199,6 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 	public Pair<String, String> getTotalGain() {
 		return ma.getTotalRoundedGain();
 	}
+
 
 }
