@@ -5,20 +5,20 @@ import java.util.Map;
 import java.util.Optional;
 
 import model.admin.AdminImpl;
+import model.admin.Pair;
 import model.admin.enums.Instructor;
 import model.admin.enums.Object1;
 import model.admin.enums.Object2;
 import model.admin.enums.Operation;
 import model.admin.enums.Season;
 import model.admin.enums.Skipass;
-import model.admin.interfaces.Admin;
 import model.user.interfaces.ShoppingCart;
 import model.user.interfaces.User;
 
 public class UserImpl implements User, ShoppingCart {
 	
-	UserLoginImpl ul = new UserLoginImpl();
-	private final Admin ai = new AdminImpl();	
+	UserLoginImpl ul;
+	private final AdminImpl ai;  //TOMMASO METTE A POSTO TUTTO
 	
 	//CARRELLO
 	Map<Integer, Pair<Operation, Pair<Double, Double>>> cart = new HashMap<>();
@@ -27,16 +27,20 @@ public class UserImpl implements User, ShoppingCart {
 	
 	//UTENTE
 	Optional<String> currentUser = Optional.empty();
+	
+	public UserImpl(){
+		this.ai = new AdminImpl();
+		this.ul = new UserLoginImpl(this.ai.demoUsers());
+	}
 
 	@Override
-	public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> checkout() {
+	public void checkout() {
 		Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> completedOps = new HashMap<>();
 		int l = ai.getAllOperations().size();
 		for (int i : this.cart.keySet()) {
 			completedOps.put(new Pair<>(i+l, this.currentUser.get()), this.cart.get(i));
 		}
-		
-		return completedOps;
+		ai.addOperations(completedOps);
 	}
 	@Override
 	public void buyProduct(int quantity, Object1 obj) {
