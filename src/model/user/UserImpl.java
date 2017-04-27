@@ -7,8 +7,7 @@ import java.util.Optional;
 
 import controller.ControllerImpl;
 import controller.interfaces.Controller;
-import model.admin.AdminImpl;
-import model.admin.Demo;
+import model.admin.DemoImpl;
 import model.admin.Pair;
 import model.admin.enums.Instructor;
 import model.admin.enums.Object1;
@@ -20,14 +19,14 @@ import model.user.interfaces.ShoppingCart;
 import model.user.interfaces.User;
 import model.user.interfaces.UserLogin;
 
-public class UserImpl extends Demo implements User, ShoppingCart, UserLogin{
+public class UserImpl extends DemoImpl implements User, ShoppingCart, UserLogin{
 	
-	//CARRELLO
+	//CART
 	private Map<Integer, Pair<Operation, Pair<Double, Double>>> cart = new HashMap<>();
 	private Map<Integer, Pair<Double, Pair<String, String>>> cartDetails = new HashMap<>();
 	private int count = 1; 
 	
-	//UTENTE
+	//USER
 	private Map<Pair<String, String>, Pair<String, String>> users;
 	private Optional<String> currentUser = Optional.empty();
 	
@@ -67,7 +66,7 @@ public class UserImpl extends Demo implements User, ShoppingCart, UserLogin{
 		HashSet<Pair<String, String>> us = new HashSet<>();
 		try {
 			us.addAll(ci.readUsers().keySet());
-		} catch(UnsupportedOperationException exc) {}
+		} catch(UnsupportedOperationException e) {}
 		for(Pair<String, String> elem : us) {
 			if(!this.users.keySet().contains(elem)) this.users.put(elem, ci.readUsers().get(elem));
 		}
