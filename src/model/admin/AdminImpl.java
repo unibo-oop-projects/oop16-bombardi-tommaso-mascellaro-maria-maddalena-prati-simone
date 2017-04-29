@@ -5,14 +5,12 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.TreeSet;
 
-import controller.ControllerImpl;
-import controller.interfaces.Controller;
 import model.admin.enums.Instructor;
 import model.admin.enums.Object1;
 import model.admin.enums.Object2;
@@ -22,26 +20,27 @@ import model.admin.enums.Skipass;
 import model.admin.interfaces.Admin;
 
 public class AdminImpl extends DemoImpl implements Admin {
-	
+
+	private Optional<String> currentAdmin;
 	private final List<Pair<String, String>> admins;
 	private final Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> operations;
 
 	public AdminImpl() {
+		this.currentAdmin=Optional.empty();
 		this.admins=new ArrayList<>(this.demoAdmins());
 		this.operations=new HashMap<>(this.demoOperations());
-	}
+	}	
 	
 	//AUTENTICAZIONE PROPRIETARI
-	public List<Pair<String, String>> getAdmins() {
-		return this.admins;
-	}
 	public void loginAdmin (String username, String password) {
-		if(this.checkAdmin(username, password)) ;
+		if(this.admins.contains(new Pair<String, String>(username, password))) this.currentAdmin=Optional.of(username);
 		else throw new UnsupportedOperationException();
 	}
-	private boolean checkAdmin (String username, String password) {
-		if(this.admins.contains(new Pair<String, String>(username, password))) return true;
-		else return false;
+	public void logoutAdmin() {
+		this.currentAdmin=Optional.empty();
+	}
+	public boolean isAdminLogged() {
+		return this.currentAdmin.isPresent();
 	}
 	
 	//VISUALIZZAZIONE ARTICOLI DISPONIBILI
@@ -166,24 +165,12 @@ public class AdminImpl extends DemoImpl implements Admin {
 	}
 	
 	//MEMORIZZAZIONE OPERAZIONI
-	private void updateOperations() {
-		Controller ci=new ControllerImpl();	
-		HashSet<Pair<Integer, String>> op=new HashSet<>();
-		try {
-			op.addAll(ci.readOperations().keySet());
-		} catch(UnsupportedOperationException exc) {}		
-		for(Pair<Integer, String> elem : op) {
-			if(!this.operations.keySet().contains(elem)) this.operations.put(elem, ci.readOperations().get(elem));
-		}
-	}
 	public void addOperations(Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> operations) {
-		this.updateOperations();
 		for(Pair<Integer, String> elem : operations.keySet()) {
-			this.operations.put(elem, operations.get(elem));
+			if(!this.getAllOperations().contains(elem)) this.operations.put(elem, operations.get(elem));
 		}
 	}
 	public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> getOperations() {
-		this.updateOperations();
 		return this.operations;
 	}
 	
