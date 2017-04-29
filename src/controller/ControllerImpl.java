@@ -1,6 +1,7 @@
 package controller;
 
 import java.io.File;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
@@ -34,6 +35,7 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 		this.fileUsers=new File(this.dir+System.getProperty("file.separator")+"fileUsers.dat");
 		this.fileOperations=new File(this.dir+System.getProperty("file.separator")+"fileOperations.dat");
 		this.createFolderAndFiles();
+		this.addFilesOperations();
 	}
 	
 	private void createFolderAndFiles() {
@@ -54,10 +56,26 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 		}
 	}
 	
+	private void addFilesOperations() {
+		Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> op;
+		try {
+			op=new HashMap<>(this.readOperations());
+		} catch(UnsupportedOperationException exc) {
+			op=new HashMap<>();
+		}
+		this.ma.addOperations(op);
+	}
+	
 	//AUTENTICAZIONE UTENTI E PROPRIETARI
 	public void loginAdmin (String username, String password) {
 		if(this.checkUsers(username).isPresent()&&this.checkUsers(password).isPresent()) ma.loginAdmin(username, password);
 		else throw new IllegalArgumentException();
+	}
+	public void logoutAdmin() {
+		this.ma.logoutAdmin();
+	}
+	public boolean isAdminLogged() {
+		return this.ma.isAdminLogged();
 	}
 	public void loginUser (String username, String password) {
 		if(this.checkUsers(username).isPresent()&&this.checkUsers(password).isPresent()) ;
@@ -142,7 +160,7 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 		if(!this.readFile(this.fileOperations).isPresent()) throw new UnsupportedOperationException();
 		else return (Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>>)this.readFile(this.fileOperations).get();
 	}
-	public void completeOperations() {		
+	public void completeOperations() {
 		this.ma.addOperations(this.mu.checkout(this.getAllOperations().size()));
 		if(!this.writeFile(this.ma.getOperations(), this.fileOperations).isPresent()) throw new UnsupportedOperationException();
 	}
@@ -199,6 +217,5 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 	public Pair<String, String> getTotalGain() {
 		return ma.getTotalRoundedGain();
 	}
-
 
 }
