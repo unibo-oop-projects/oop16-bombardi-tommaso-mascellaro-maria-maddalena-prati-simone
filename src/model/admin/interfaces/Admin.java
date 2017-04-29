@@ -1,6 +1,5 @@
 package model.admin.interfaces;
 
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -13,10 +12,11 @@ import model.admin.enums.Season;
 import model.admin.enums.Skipass;
 
 public interface Admin {
-	
+		
 	//AUTENTICAZIONE PROPRIETARI
-	public List<Pair<String, String>> getAdmins();
 	public void loginAdmin (String username, String password) throws UnsupportedOperationException;
+	public void logoutAdmin();
+	public boolean isAdminLogged();
 	
 	//VISUALIZZAZIONE ARTICOLI DISPONIBILI
 	public Set<Object1> getBuyObjects();
