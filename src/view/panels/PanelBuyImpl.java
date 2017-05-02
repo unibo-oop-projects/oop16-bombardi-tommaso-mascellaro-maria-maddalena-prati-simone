@@ -82,4 +82,9 @@ public class PanelBuyImpl extends JPanel implements PanelBuy {
 	public JButton getBtnRetMenu() {
 		return this.btnRetMenu;
 	}
+
+	@Override
+	public JButton getBtnCart() {
+		return this.btnCart;
+	}
 }

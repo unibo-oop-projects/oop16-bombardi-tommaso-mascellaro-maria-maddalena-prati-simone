@@ -107,7 +107,7 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
 				Season s = ci.getSeason(listSeason.getSelectedItem().toString());
 				
 				try {
-					price=ci.getInstructorPrice(ore, per, s).getY();
+					price=ci.getInstructorPrice(ore, per, s);
 				} catch(IllegalArgumentException exception) {
 					exc=true;
 					JOptionPane.showMessageDialog(null, "IL NUMERO DI PERSONE DEVE ESSERE DA 1 A 4");
@@ -157,6 +157,11 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
 	@Override
 	public JButton getBtnRetMenu() {
 		return this.btnRetMenu;
+	}
+
+	@Override
+	public JButton getBtnCart() {
+		return this.btnCart;
 	}
 
 }

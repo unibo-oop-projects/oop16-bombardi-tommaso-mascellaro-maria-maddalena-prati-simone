@@ -78,4 +78,9 @@ public class PanelRentImpl extends JPanel implements PanelRent{
 	public JButton getBtnReturnMenu() {
 		return this.btnRetMenu;
 	}
+
+	@Override
+	public JButton getBtnCart() {
+		return this.btnCart;
+	}
 }

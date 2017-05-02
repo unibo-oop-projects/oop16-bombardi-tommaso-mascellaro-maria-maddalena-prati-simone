@@ -110,7 +110,7 @@ public class PanelSkipassImpl extends JPanel implements PanelSkipass {
 				Season s = ci.getSeason(listSeason.getSelectedItem().toString());
 				
 				try {
-					price=ci.getSkipassPrice(sk, num, s).getY();
+					price=ci.getSkipassPrice(sk, num, s);
 				} catch(IllegalArgumentException exception) {
 					exc=true;
 					JOptionPane.showMessageDialog(null, "IL NUMERO DI SKIPASS DEVE ESSERE COMPRESO TRA 1 E 10");
@@ -161,6 +161,11 @@ public class PanelSkipassImpl extends JPanel implements PanelSkipass {
 	@Override
 	public JButton getBtnReturnMenu() {
 		return this.btnRetMenu;
+	}
+
+	@Override
+	public JButton getBtnCart() {
+		return this.btnCart;
 	}
 
 }

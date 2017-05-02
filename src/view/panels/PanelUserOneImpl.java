@@ -105,4 +105,9 @@ public class PanelUserOneImpl extends JPanel implements PanelUserOne {
 	public JButton getBtnInstructor() {
 		return this.btnInstructor;
 	}
+
+	@Override
+	public JButton getBtnCart() {
+		return this.btnCart;
+	}
 }

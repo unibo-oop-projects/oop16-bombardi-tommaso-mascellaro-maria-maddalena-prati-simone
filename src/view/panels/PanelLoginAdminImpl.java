@@ -18,7 +18,6 @@ public class PanelLoginAdminImpl extends JPanel implements PanelLoginAdmin {
 	
 	private static final long serialVersionUID = 1L;
 
-	//private final JPanel panelLoginAdmin;
 	private final JLabel labLoginAdmin;
 	private final JLabel labusername;
 	private final JLabel labpassword;
@@ -61,13 +60,10 @@ public class PanelLoginAdminImpl extends JPanel implements PanelLoginAdmin {
 		this.username = new JTextField();
 		this.username.setBounds((int)(FrameSize.WIDTH.getValue()/2), (int)(FrameSize.HEIGHT.getValue()/5), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/20);
 		this.labelImg.add(username);
-		//this.username.setColumns(10);
 		
 		this.password = new JPasswordField();
 		this.password.setBounds((int)(FrameSize.WIDTH.getValue()/2), (int)(FrameSize.HEIGHT.getValue()/3), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/20);
-		this.labelImg.add(password);
-		//this.password.setColumns(10);
-		
+		this.labelImg.add(password);		
 		
 		this.login = new JButton("LogIn");
 		this.login.setBounds((int)(FrameSize.WIDTH.getValue()/5), (int)(FrameSize.HEIGHT.getValue()/1.3), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);

@@ -7,17 +7,15 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import controller.ControllerImpl;
-import controller.interfaces.Controller;
+import model.admin.Pair;
 import view.panels.interfaces.PanelAdminOne;
 
 public class PanelAdminOneImpl extends JPanel implements PanelAdminOne{
 
 	private static final long serialVersionUID = 1L;
-	private final Controller ci = new ControllerImpl();
 	private final JLabel title;
-	private final JLabel labgain;
-	private final JLabel labgain1;
+	private JLabel labgain;
+	private JLabel labgain1;
 	private final JButton btnRetMenu;
 	private final JButton btnAllOperation;
 	private final JButton btnOperationUser;
@@ -53,12 +51,12 @@ public class PanelAdminOneImpl extends JPanel implements PanelAdminOne{
 		this.btnOperationUserType.setFont(new Font("Tahoma", Font.PLAIN, FrameSize.WIDTH.getValue()/30));
 		this.add(btnOperationUserType);
 		
-		this.labgain = new JLabel ("Incasso totale del negozio:"+ci.getTotalGain().getX()+"€");
+		this.labgain = new JLabel ("");
     	this.labgain.setBounds((int)(FrameSize.WIDTH.getValue()/15), (int)(FrameSize.HEIGHT.getValue()/1.7), (int)(FrameSize.WIDTH.getValue()/1.2), (int)(FrameSize.HEIGHT.getValue()/15));
 		this.labgain.setFont(new Font("Tahoma", Font.PLAIN, FrameSize.WIDTH.getValue()/30));
 		this.add(labgain);
 		
-		this.labgain1 = new JLabel ("Guadagno totale del negozio:"+ci.getTotalGain().getY()+"€");
+		this.labgain1 = new JLabel ("");
     	this.labgain1.setBounds((int)(FrameSize.WIDTH.getValue()/15), (int)(FrameSize.HEIGHT.getValue()/1.5), (int)(FrameSize.WIDTH.getValue()/1.2), (int)(FrameSize.HEIGHT.getValue()/15));
 		this.labgain1.setFont(new Font("Tahoma", Font.PLAIN, FrameSize.WIDTH.getValue()/30));
 		this.add(labgain1);
@@ -73,6 +71,12 @@ public class PanelAdminOneImpl extends JPanel implements PanelAdminOne{
 		this.setLayout(null);
 		this.setVisible(false);
     }
+    
+    public void setLabel(Pair<String, String> gain) {
+    	this.labgain.setText("Incasso totale del negozio:"+gain.getX());		
+		this.labgain1.setText("Guadagno totale del negozio:"+gain.getY());
+    	
+	}
       
 	@Override
 	public JPanel getPanelAdminOne() {
