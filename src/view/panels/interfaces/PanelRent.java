@@ -6,4 +6,6 @@ import javax.swing.JPanel;
 public interface PanelRent {
 	public JPanel getPanelRent();
 	public JButton getBtnReturnMenu();
+	public JButton getBtnCart();
+
 }

@@ -3,17 +3,12 @@ package view.panels.interfaces;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
-import model.admin.enums.Operation;
+import model.admin.Pair;
 
 public interface PanelTable {
 	
-	public void createTable();
-	public void resetUsername();
-	public void resetType();
-	public void setUsername(String username);
-	public void setType(Operation type);
+	public void addTableRow(Pair<Integer, String> oper, String descr, String detail, Pair<String, String> gain);
 	public void deleteTable();
-	
 	public JPanel getPanelTable();
 	public JButton getBtnRetMenu();
 }

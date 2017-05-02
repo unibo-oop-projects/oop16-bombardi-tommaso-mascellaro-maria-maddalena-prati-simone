@@ -6,4 +6,6 @@ import javax.swing.JPanel;
 public interface PanelSkipass {
 	public JPanel getPanelSkipass();
 	public JButton getBtnReturnMenu();
+	public JButton getBtnCart();
+
 }

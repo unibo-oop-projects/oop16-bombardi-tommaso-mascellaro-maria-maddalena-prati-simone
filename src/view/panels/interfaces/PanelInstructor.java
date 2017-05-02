@@ -7,5 +7,6 @@ public interface PanelInstructor {
 	
 	public JPanel getPanelInstructor();
 	public JButton getBtnRetMenu();
+	public JButton getBtnCart();
 
 }

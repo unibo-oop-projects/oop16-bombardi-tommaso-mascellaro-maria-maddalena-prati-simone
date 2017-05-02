@@ -12,5 +12,6 @@ public interface PanelUserOne {
 	public JButton getBtnRent();
 	public JButton getBtnStorage();
 	public JButton getBtnInstructor();
+	public JButton getBtnCart();
 
 }

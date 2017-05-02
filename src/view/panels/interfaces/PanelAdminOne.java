@@ -3,6 +3,8 @@ package view.panels.interfaces;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
+import model.admin.Pair;
+
 public interface PanelAdminOne {
 	
 	public JPanel getPanelAdminOne();
@@ -11,5 +13,7 @@ public interface PanelAdminOne {
 	public JButton getBtnOperationUser();
 	public JButton getBtnOperationType();
 	public JButton getBtnOperationUserType();
+    public void setLabel(Pair<String, String> gain);
+
 
 }
