@@ -2,37 +2,29 @@ package view.panels;
 
 
 import java.awt.BorderLayout;
-import java.util.Optional;
-import java.util.Set;
-
 import javax.swing.JButton;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
-import controller.ControllerImpl;
-import controller.interfaces.Controller;
 import model.admin.Pair;
-import model.admin.enums.Operation;
 import view.panels.interfaces.PanelTable;
 
 public class PanelTableImpl extends JPanel implements PanelTable {
 
 	private static final long serialVersionUID = 1L;
-	private final Controller ci;
 	private final JButton btnRetMenu;
 	private final BorderLayout bl;
 	
 	private JTable table;
-	private DefaultTableModel model;	
-	private Set<Pair<Integer, String>> col;
-	private Optional<Operation> type;
-	private Optional<String> username;
+	private DefaultTableModel model;
 	private JScrollPane sp;
 	
+	private int count;
+	
 	public PanelTableImpl() {
-		this.ci  = new ControllerImpl();
+		this.count = 0;
 		this.bl = new BorderLayout();
 		this.setLayout(bl);		
         this.btnRetMenu = new JButton("Pagina precedente");
@@ -55,44 +47,17 @@ public class PanelTableImpl extends JPanel implements PanelTable {
         this.setVisible(false);
 	}
 	
-	public void createTable() {
-		if(!this.type.isPresent()&&!this.username.isPresent()) {
-			this.col=ci.getAllOperations();
-		}
-		else if(!this.type.isPresent()&&this.username.isPresent()) {
-			this.col=ci.getUserOperations(this.username.get());
-		}
-		else if(this.type.isPresent()&&!this.username.isPresent()) {
-			this.col=ci.getTypeOperations(this.type.get());
-		}
-		else {
-			this.col=ci.getUserAndTypeOperations(this.username.get(), this.type.get());
-		}
-		for(Pair<Integer, String> op : col) {
-			model.addRow(new Object[]{op.getX(), op.getY(), ci.getOperationDescription(op),
-	   			ci.getOperationDetail(op), ci.getOperationGain(op).getX(), ci.getOperationGain(op).getY()});
-		}
+	public void addTableRow(Pair<Integer, String> oper, String descr, String detail, Pair<String, String> gain) {
+		model.addRow(new Object[]{oper.getX(), oper.getY(), descr, detail, gain.getX(), gain.getY()});
+		this.count++;
 	}
 	
 	public void deleteTable() {
-		for(int i=this.col.size()-1; i>=0; i--) {
+		for(int i=this.count-1; i>=0; i--) {
 			model.removeRow(i);
 		}
+		this.count=0;
 	}
-
-	public void resetUsername() {
-		this.username=Optional.empty();
-	}
-	public void resetType() {
-		this.type=Optional.empty();
-	}
-	public void setUsername(String username) {
-		this.username=Optional.of(username);
-	}
-	public void setType(Operation type) {
-		this.type=Optional.of(type);
-	}
-
 
 	@Override
 	public JPanel getPanelTable() {
