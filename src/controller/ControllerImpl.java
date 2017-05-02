@@ -35,9 +35,11 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 		this.fileUsers=new File(this.dir+System.getProperty("file.separator")+"fileUsers.dat");
 		this.fileOperations=new File(this.dir+System.getProperty("file.separator")+"fileOperations.dat");
 		this.createFolderAndFiles();
-		this.addFilesOperations();
+		this.addFileOperations();
+		this.addFileUsers();
 	}
 	
+	//APERTURA APPLICAZIONE
 	private void createFolderAndFiles() {
 		try {
 			this.createDir(this.directory);
@@ -55,8 +57,7 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 			System.err.println("Operations File Non Creato Correttamente");
 		}
 	}
-	
-	private void addFilesOperations() {
+	private void addFileOperations() {
 		Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> op;
 		try {
 			op=new HashMap<>(this.readOperations());
@@ -65,6 +66,17 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 		}
 		this.ma.addOperations(op);
 	}
+	private void addFileUsers() {
+		Map<Pair<String, String>, Pair<String, String>> us;
+		try {
+			us=new HashMap<>(this.readUsers());
+		} catch(UnsupportedOperationException exc) {
+			us=new HashMap<>();
+		}
+		//funzione inutile
+		us.size();
+		//aggiungi utenti al model user
+	}	
 	
 	//AUTENTICAZIONE UTENTI E PROPRIETARI
 	public void loginAdmin (String username, String password) {
@@ -142,21 +154,9 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 		else ;
 	}
 	
-	//MEMORIZZAZIONE UTENTI
+	//MEMORIZZAZIONE OPERAZIONI E UTENTI
 	@SuppressWarnings("unchecked")
-	public Map<Pair<String, String>, Pair<String, String>> readUsers() {
-		if(!this.readFile(this.fileUsers).isPresent()) throw new UnsupportedOperationException();
-		else return (Map<Pair<String, String>, Pair<String, String>>)this.readFile(this.fileUsers).get();
-	}
-	//metti check
-	public void registerUser(String username, String password, String name, String surname) {
-		this.mu.register(username, password, name, surname);
-		if(!this.writeFile(this.mu.getUsers(), this.fileUsers).isPresent()) throw new UnsupportedOperationException();
-	}
-	
-	//MEMORIZZAZIONE OPERAZIONI
-	@SuppressWarnings("unchecked")
-	public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> readOperations() {
+	private Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> readOperations() {
 		if(!this.readFile(this.fileOperations).isPresent()) throw new UnsupportedOperationException();
 		else return (Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>>)this.readFile(this.fileOperations).get();
 	}
@@ -164,10 +164,15 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 		this.ma.addOperations(this.mu.checkout(this.getAllOperations().size()));
 		if(!this.writeFile(this.ma.getOperations(), this.fileOperations).isPresent()) throw new UnsupportedOperationException();
 	}
-	
-	//GESTIONE UTENTI
-	public Map<Pair<String, String>, Pair<String, String>> getUsers() {
-		return this.mu.getUsers();
+	@SuppressWarnings("unchecked")
+	private Map<Pair<String, String>, Pair<String, String>> readUsers() {
+		if(!this.readFile(this.fileUsers).isPresent()) throw new UnsupportedOperationException();
+		else return (Map<Pair<String, String>, Pair<String, String>>)this.readFile(this.fileUsers).get();
+	}
+	public void registerUser(String username, String password, String name, String surname) {
+		//metti check per i vari input presi
+		this.mu.register(username, password, name, surname);
+		if(!this.writeFile(this.mu.getUsers(), this.fileUsers).isPresent()) throw new UnsupportedOperationException();
 	}
 	
 	//CALCOLO PREZZO OPERAZIONE
