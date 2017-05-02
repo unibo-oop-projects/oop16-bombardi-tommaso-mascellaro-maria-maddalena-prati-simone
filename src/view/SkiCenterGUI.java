@@ -16,12 +16,12 @@ import javax.swing.JPanel;
 import controller.ControllerImpl;
 import controller.interfaces.Controller;
 import model.admin.Pair;
-import model.admin.enums.Object1;
 import model.admin.enums.Operation;
 import view.panels.FrameSize;
 import view.panels.PanelAdminOneImpl;
 import view.panels.PanelBaseImpl;
 import view.panels.PanelBuyImpl;
+import view.panels.PanelCartImpl;
 import view.panels.PanelInstructorImpl;
 import view.panels.PanelLoginAdminImpl;
 import view.panels.PanelRentImpl;
@@ -31,6 +31,7 @@ import view.panels.PanelUserOneImpl;
 import view.panels.interfaces.PanelAdminOne;
 import view.panels.interfaces.PanelBase;
 import view.panels.interfaces.PanelBuy;
+import view.panels.interfaces.PanelCart;
 import view.panels.interfaces.PanelInstructor;
 import view.panels.interfaces.PanelLoginAdmin;
 import view.panels.interfaces.PanelRent;
@@ -52,6 +53,7 @@ public class SkiCenterGUI extends JFrame  {
 	private final PanelRent panelRentObj;
 	private final PanelInstructor panelInstructorObj;
 	private final PanelTable panelTableObj;
+	private final PanelCart panelCartObj;
 	
 	//cambia i pannelli, rp è il pannello da rimuovere, ap quello da aggiungere
 	private void switchPanel(JPanel rp, JPanel ap) {	
@@ -73,6 +75,7 @@ public class SkiCenterGUI extends JFrame  {
 		this.panelRentObj = new PanelRentImpl();
 		this.panelInstructorObj = new PanelInstructorImpl();
 		this.panelTableObj = new PanelTableImpl();
+		this.panelCartObj = new PanelCartImpl();
 		
 		panelBasicObj.getPanelBase().add(panelBasicObj.getPanelWelcome());
 		panelBasicObj.getPanelWelcome().setVisible(true);
@@ -167,6 +170,54 @@ public class SkiCenterGUI extends JFrame  {
 				switchPanel(panelRentObj.getPanelRent(), panelUserOneObj.getPanelUserOne());
 			}
 		});
+		
+		//VAI AL CARRELLO
+		panelUserOneObj.getBtnCart().addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				switchPanel(panelUserOneObj.getPanelUserOne(), panelCartObj.getPanelCart());
+			}
+		});
+		
+		panelSkipassObj.getBtnCart().addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				switchPanel(panelSkipassObj.getPanelSkipass(), panelCartObj.getPanelCart());
+			}
+		});
+		
+		panelRentObj.getBtnCart().addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				switchPanel(panelRentObj.getPanelRent(), panelCartObj.getPanelCart());
+			}
+		});
+		
+		panelBuyObj.getBtnCart().addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				switchPanel(panelBuyObj.getPanelBuy(), panelCartObj.getPanelCart());
+			}
+		});
+		panelInstructorObj.getBtnCart().addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				switchPanel(panelInstructorObj.getPanelInstructor(), panelCartObj.getPanelCart());
+			}
+		});
+		
+		panelCartObj.getBtnRetMenu().addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				switchPanel(panelCartObj.getPanelCart(), panelUserOneObj.getPanelUserOne());
+			}
+		});
 		//////////////////////////////////PANNELLI AMMINISTRATORE////////////////////////////////
 		//VAI AL PANNELLO DI LOGIN AMMINISTRATORE
 		panelBasicObj.getBtnAdminPanel().addActionListener(new ActionListener() {
@@ -191,6 +242,7 @@ public class SkiCenterGUI extends JFrame  {
 	            }
 				if(login) {
 					JOptionPane.showMessageDialog(null, "Login effettuato correttamente");
+					panelAdminOneObj.setLabel(ci.getTotalGain());
 					switchPanel(panelLoginAdminObj.getLoginAdminPanel(), panelAdminOneObj.getPanelAdminOne());
 				}
 				panelLoginAdminObj.getUsername().setText("");
@@ -218,9 +270,9 @@ public class SkiCenterGUI extends JFrame  {
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				panelTableObj.resetType();
-				panelTableObj.resetUsername();
-				panelTableObj.createTable();
+				for(Pair<Integer, String> elem : ci.getAllOperations()) {
+					panelTableObj.addTableRow(elem, ci.getOperationDescription(elem), ci.getOperationDetail(elem), ci.getOperationGain(elem));
+				}
 				switchPanel(panelAdminOneObj.getPanelAdminOne(), panelTableObj.getPanelTable());
 			}
 		});
@@ -248,9 +300,9 @@ public class SkiCenterGUI extends JFrame  {
 	
 					}else {
 						JOptionPane.showMessageDialog(null, "Utente trovato");
-						panelTableObj.resetType();
-						panelTableObj.setUsername(input);
-						panelTableObj.createTable();
+						for(Pair<Integer, String> elem : ci.getUserOperations(input)) {
+							panelTableObj.addTableRow(elem, ci.getOperationDescription(elem), ci.getOperationDetail(elem), ci.getOperationGain(elem));
+						}
 						switchPanel(panelAdminOneObj.getPanelAdminOne(), panelTableObj.getPanelTable());
 					}
 				}
@@ -274,9 +326,9 @@ public class SkiCenterGUI extends JFrame  {
 				if(input==null) {
 					
 				}else{
-					panelTableObj.resetUsername();
-					panelTableObj.setType(ci.getOperationType(input.toString()));
-					panelTableObj.createTable();
+					for(Pair<Integer, String> elem : ci.getTypeOperations(ci.getOperationType(input.toString()))) {
+						panelTableObj.addTableRow(elem, ci.getOperationDescription(elem), ci.getOperationDetail(elem), ci.getOperationGain(elem));
+					}
 					switchPanel(panelAdminOneObj.getPanelAdminOne(), panelTableObj.getPanelTable());
 				}
 				
@@ -311,10 +363,11 @@ public class SkiCenterGUI extends JFrame  {
 						Object input2=JOptionPane.showInputDialog(null,"Scegli l'operazione da visualizzare", "Operazioni", JOptionPane.INFORMATION_MESSAGE, null, values.toArray(), values.get(0));
 
 						if(input2!=null) {
-							panelTableObj.setUsername(input);
-							panelTableObj.setType(ci.getOperationType(input2.toString()));
-							panelTableObj.createTable();
-							switchPanel(panelAdminOneObj.getPanelAdminOne(), panelTableObj.getPanelTable());
+							for(Pair<Integer, String> elem : ci.getUserAndTypeOperations(input.toString(), ci.getOperationType(input2.toString()))) {
+								panelTableObj.addTableRow(elem, ci.getOperationDescription(elem), ci.getOperationDetail(elem), ci.getOperationGain(elem));
+							}
+						switchPanel(panelAdminOneObj.getPanelAdminOne(), panelTableObj.getPanelTable());
+						
 						}
 					}
 				}
