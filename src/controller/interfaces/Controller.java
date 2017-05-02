@@ -1,6 +1,5 @@
 package controller.interfaces;
 
-import java.util.Map;
 import java.util.Set;
 
 import model.admin.Pair;
@@ -47,16 +46,9 @@ public interface Controller {
 	public String getSkipassPrice(Skipass skip, String numObj, Season season) throws IllegalArgumentException;
 	public String getStoragePrice(Object2 obj, String numObj, String numDays) throws IllegalArgumentException;
 	
-	//MEMORIZZAZIONE UTENTI
-	public Map<Pair<String, String>, Pair<String, String>> readUsers() throws UnsupportedOperationException;
-	public void registerUser(String username, String password, String name, String surname) throws UnsupportedOperationException;
-	
-	//MEMORIZZAZIONE OPERAZIONI
-	public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> readOperations() throws UnsupportedOperationException;
+	//MEMORIZZAZIONE OPERAZIONI E UTENTI
 	public void completeOperations() throws UnsupportedOperationException;
-	
-	//GESTIONE UTENTI
-	public Map<Pair<String, String>, Pair<String, String>> getUsers();
+	public void registerUser(String username, String password, String name, String surname) throws UnsupportedOperationException;
 	
 	//GESTIONE OPERAZIONI E SALDO NEGOZIO
 	public Set<Pair<Integer, String>> getAllOperations();
