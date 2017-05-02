@@ -34,7 +34,7 @@ public class UtilitiesImpl implements Check, Save {
 		Optional<Integer> op = Optional.empty();
 		if(this.checkInteger(num)) {
 			Integer val = new Integer(num);
-			if(val>=1&&val<max) op = Optional.of(val);	
+			if(val>=1&&val<=max) op = Optional.of(val);	
 		}
 		return op;
 	}

@@ -15,6 +15,8 @@ public interface Controller {
 	
 	//AUTENTICAZIONE UTENTI E PROPRIETARI
 	public void loginAdmin (String username, String password) throws IllegalArgumentException;
+	public void logoutAdmin();
+	public boolean isAdminLogged();
 	public void loginUser (String username, String password) throws IllegalArgumentException;
 	
 	//VISUALIZZAZIONE ARTICOLI DISPONIBILI
