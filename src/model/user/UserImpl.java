@@ -1,5 +1,6 @@
 package model.user;
 
+import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -46,6 +47,7 @@ public class UserImpl extends DemoImpl implements User{
 		for (Pair<String, String> p : users.keySet()) {
 			if (username.equals(p.getX()) && password.equals(p.getY())) {
 					//LOGIN OK
+					this.currentUser = Optional.of(username);
 					return true;
 				} 
 		}
@@ -68,6 +70,8 @@ public class UserImpl extends DemoImpl implements User{
 		for (int i : this.cart.keySet()) {
 			completedOps.put(new Pair<>(i+savedOps, this.currentUser.get()), this.cart.get(i));
 		}
+		this.currentUser = Optional.empty();
+		this.emptyCart();
 		return completedOps;
 	}
 	
@@ -147,5 +151,14 @@ public class UserImpl extends DemoImpl implements User{
 	public void emptyCart() {
 		this.cart.clear();
 		this.cartDetails.clear();
+	}
+	//PAYMENT
+	@Override
+	public boolean checkPayment(String owner, String code, Date date, String cvc) {
+		// owner stringa di lettere
+		// code numero lungo 16 cifre
+		// date che sia nel futuro rispetto a ora e formato corretto
+		// cvc che sia un numero di 3 cifre
+		return true;
 	}
 }
