@@ -1,12 +1,9 @@
 package model.user;
 
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Map;
 import java.util.Optional;
 
-import controller.ControllerImpl;
-import controller.interfaces.Controller;
 import model.admin.DemoImpl;
 import model.admin.Pair;
 import model.admin.enums.Instructor;
@@ -15,11 +12,9 @@ import model.admin.enums.Object2;
 import model.admin.enums.Operation;
 import model.admin.enums.Season;
 import model.admin.enums.Skipass;
-import model.user.interfaces.ShoppingCart;
 import model.user.interfaces.User;
-import model.user.interfaces.UserLogin;
 
-public class UserImpl extends DemoImpl implements User, ShoppingCart, UserLogin{
+public class UserImpl extends DemoImpl implements User{
 	
 	//CART
 	private Map<Integer, Pair<Operation, Pair<Double, Double>>> cart = new HashMap<>();
@@ -43,13 +38,8 @@ public class UserImpl extends DemoImpl implements User, ShoppingCart, UserLogin{
 				throw new IllegalStateException();
 			}
 		}
-		this.updateUsers();
 		//CREATE NEW USER
 		users.put(new Pair<>(username, password), new Pair<>(name, surname));
-	}
-	public Map<Pair<String, String>, Pair<String, String>> getUsers() {
-		this.updateUsers();
-		return users;
 	}
 	@Override
 	public boolean checkLogin(String username, String password) {
@@ -61,15 +51,14 @@ public class UserImpl extends DemoImpl implements User, ShoppingCart, UserLogin{
 		}
 		return false;
 	}
-	private void updateUsers() {
-		Controller ci=new ControllerImpl();	
-		HashSet<Pair<String, String>> us = new HashSet<>();
-		try {
-			us.addAll(ci.readUsers().keySet());
-		} catch(UnsupportedOperationException e) {}
-		for(Pair<String, String> elem : us) {
-			if(!this.users.keySet().contains(elem)) this.users.put(elem, ci.readUsers().get(elem));
+	//MEMORIZZAZIONE UTENTI
+	public void addUsers(Map<Pair<String, String>, Pair<String, String>> users) {
+		for(Pair<String, String> p : users.keySet()) {
+			if(!this.getUsers().containsKey(p)) this.users.put(p, users.get(p));
 		}
+	}
+	public Map<Pair<String, String>, Pair<String, String>> getUsers() {
+		return users;
 	}
 	
 	//USER
@@ -144,7 +133,7 @@ public class UserImpl extends DemoImpl implements User, ShoppingCart, UserLogin{
 	@Override
 	public void printCartDetails() {
 		for (int i : cartDetails.keySet()) {
-			System.out.println(i + cartDetails.get(i).getY().getX() + " ----> Price = " + cartDetails.get(i).getX());
+			System.out.println(i + cartDetails.get(i).getY().getX() + " - Price = " + cartDetails.get(i).getX());
 			System.out.println(cartDetails.get(i).getY().getY());
 		}
 	}
