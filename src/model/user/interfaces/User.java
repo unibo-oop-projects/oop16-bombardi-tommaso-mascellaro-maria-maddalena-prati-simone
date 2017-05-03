@@ -17,7 +17,11 @@ public interface User {
 	
 	//USER LOGIN
 	public void register(String username, String password, String name, String surname) throws IllegalStateException;
-    public boolean checkLogin(String username, String password);
+    public void checkLogin(String username, String password) throws UnsupportedOperationException;
+    
+    //MEMORIZZAZIONE UTENTI
+    public void addUsers(Map<Pair<String, String>, Pair<String, String>> users);
+    public Map<Pair<String, String>, Pair<String, String>> getUsers();
 	
 	//SHOPPING CART
 	public void buyProduct(int quantity, Object1 obj);
@@ -28,4 +32,7 @@ public interface User {
 	public void removeFromCart(int index) throws IllegalArgumentException;
 	public void printCartDetails();
 	public void emptyCart();
+	
+	//PAYMENT
+	public boolean checkPayment(String owner, String code, String date, int cvc) throws IllegalArgumentException;
 }
