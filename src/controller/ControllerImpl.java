@@ -135,23 +135,23 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 	//AGGIUNTA ARTICOLI E SERVIZI AL CARRELLO
 	public void addBuyObject (Object1 obj, String numObj) {
 		if(!this.checkObjects(numObj).isPresent()) throw new IllegalArgumentException();
-		else ;
+		else this.mu.buyProduct(this.checkObjects(numObj).get(), obj);
 	}
 	public void addRentObject (Object2 obj, String numObj, String numDays, Season season) {
 		if(!this.checkObjects(numObj).isPresent()||!this.checkDays(numObj).isPresent()) throw new IllegalArgumentException();
-		else ;
+		else this.mu.rentProduct(this.checkObjects(numObj).get(), obj, this.checkDays(numDays).get(), season);
 	}
 	public void addInstructor (Instructor type, String numStudents, Season season) {
 		if(!this.checkStudents(numStudents).isPresent()) throw new IllegalArgumentException();
-		else ;
+		else this.mu.bookLesson(this.checkStudents(numStudents).get(), season, type);
 	}
 	public void addSkipass (Skipass type, String numObj, Season season) {
 		if(!this.checkObjects(numObj).isPresent()) throw new IllegalArgumentException();
-		else ;
+		else this.mu.buySkiPass(this.checkObjects(numObj).get(), type, season);
 	}
 	public void addStorage (Object2 obj, String numObj, String numDays) {
 		if(!this.checkObjects(numObj).isPresent()||!this.checkDays(numObj).isPresent()) throw new IllegalArgumentException();
-		else ;
+		else this.mu.depositProduct(this.checkObjects(numObj).get(), this.checkDays(numDays).get(), obj);
 	}
 	
 	//MEMORIZZAZIONE OPERAZIONI E UTENTI
