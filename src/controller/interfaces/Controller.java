@@ -48,7 +48,7 @@ public interface Controller {
 	
 	//MEMORIZZAZIONE OPERAZIONI E UTENTI
 	public void completeOperations() throws UnsupportedOperationException;
-	public void registerUser(String username, String password, String name, String surname) throws UnsupportedOperationException;
+	public void registerUser(String username, String password, String name, String surname) throws IllegalArgumentException, UnsupportedOperationException;
 	
 	//GESTIONE OPERAZIONI E SALDO NEGOZIO
 	public Set<Pair<Integer, String>> getAllOperations();
