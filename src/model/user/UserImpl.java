@@ -1,6 +1,9 @@
 package model.user;
 
-import java.util.Date;
+import java.text.DateFormat;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -17,12 +20,11 @@ import model.user.interfaces.User;
 
 public class UserImpl extends DemoImpl implements User{
 	
-	//CART
+	//CARRELLO
 	private Map<Integer, Pair<Operation, Pair<Double, Double>>> cart = new HashMap<>();
 	private Map<Integer, Pair<Double, Pair<String, String>>> cartDetails = new HashMap<>();
 	private int count = 1; 
-	
-	//USER
+	//UTENTE
 	private Map<Pair<String, String>, Pair<String, String>> users;
 	private Optional<String> currentUser = Optional.empty();
 	
@@ -30,7 +32,7 @@ public class UserImpl extends DemoImpl implements User{
 		this.users = new HashMap<>(this.demoUsers());
 	}
 	
-	//USER LOGIN
+	//LOGIN UTENTE
 	@Override
 	public void register(String username, String password, String name, String surname) {
 		for (Pair<String, String> p : users.keySet()) {
@@ -43,15 +45,14 @@ public class UserImpl extends DemoImpl implements User{
 		users.put(new Pair<>(username, password), new Pair<>(name, surname));
 	}
 	@Override
-	public boolean checkLogin(String username, String password) {
+	public void checkLogin(String username, String password) {
 		for (Pair<String, String> p : users.keySet()) {
 			if (username.equals(p.getX()) && password.equals(p.getY())) {
 					//LOGIN OK
 					this.currentUser = Optional.of(username);
-					return true;
 				} 
 		}
-		return false;
+		throw new UnsupportedOperationException();
 	}
 	//MEMORIZZAZIONE UTENTI
 	public void addUsers(Map<Pair<String, String>, Pair<String, String>> users) {
@@ -63,7 +64,7 @@ public class UserImpl extends DemoImpl implements User{
 		return users;
 	}
 	
-	//USER
+	//UTENTE
 	@Override
 	public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> checkout(int savedOps) {
 		Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> completedOps = new HashMap<>();
@@ -75,7 +76,7 @@ public class UserImpl extends DemoImpl implements User{
 		return completedOps;
 	}
 	
-	//SHOPPING CART
+	//CARRELLO
 	@Override
 	public void buyProduct(int quantity, Object1 obj) {
 		cart.put(this.count, new Pair<>(Operation.BUY, 
@@ -152,13 +153,51 @@ public class UserImpl extends DemoImpl implements User{
 		this.cart.clear();
 		this.cartDetails.clear();
 	}
-	//PAYMENT
+	
+	//PAGAMENTO
 	@Override
-	public boolean checkPayment(String owner, String code, Date date, String cvc) {
-		// owner stringa di lettere
-		// code numero lungo 16 cifre
-		// date che sia nel futuro rispetto a ora e formato corretto
-		// cvc che sia un numero di 3 cifre
-		return true;
+	public boolean checkPayment(String owner, String code, String date, int cvc) {
+		if(this.checkDate(date) && this.checkCardCode(code)) {
+			return true;
+		} else {
+			throw new IllegalArgumentException();
+		}
+	}
+	//CHECK PER IL PAGAMENTO
+	private boolean checkCardCode(String code){
+		long numCard = 0L;
+		if(!code.isEmpty() && code.length() == 16) {
+			try {
+	            numCard = Long.parseLong(code);
+	        } catch (NumberFormatException e) {}
+			if(numCard == 0L) {
+				return false;   
+			} else{
+				return true;
+			}
+		}
+		return false;
+	}
+	private boolean checkDate(String date){
+		DateFormat df = new SimpleDateFormat("MM/yyyy");
+        Calendar expireDate = Calendar.getInstance();
+        Calendar today = Calendar.getInstance();
+
+        try {
+            expireDate.setTime(df.parse(date));
+        } catch (ParseException e) {
+            return false;
+        }
+       
+        if ((expireDate.get(Calendar.MONTH) <= 12) && (expireDate.get(Calendar.MONTH) > 0)) {
+            if ((expireDate.get(Calendar.YEAR) > today.get(Calendar.YEAR))) {
+                return true;
+            } else if ((expireDate.get(Calendar.YEAR) == today.get(Calendar.YEAR))) {
+                if ((expireDate.get(Calendar.MONTH) >= today.get(Calendar.MONTH))) {
+                    return true;
+                }
+            }
+        } 
+		return false;
 	}
 }
