@@ -7,5 +7,10 @@ public interface PanelSkipass {
 	public JPanel getPanelSkipass();
 	public JButton getBtnReturnMenu();
 	public JButton getBtnCart();
+	public JButton getBtnAddCart();
+	public String getNum();
+	public String getDay();
+	public String getSeason();
+
 
 }

@@ -7,5 +7,6 @@ public interface PanelCart {
 	
 	public JPanel getPanelCart();
 	public JButton getBtnRetMenu();
+	public JButton getBtnFinishOp();
 
 }
