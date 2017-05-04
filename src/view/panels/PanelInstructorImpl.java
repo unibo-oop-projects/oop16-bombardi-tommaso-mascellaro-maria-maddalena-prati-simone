@@ -52,7 +52,7 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
 		this.title.setFont(new Font("Tahoma",Font.PLAIN, FrameSize.WIDTH.getValue()/25));
 		this.add(title);
 			
-		this.hours = new JLabel ("Scegli la durata");
+		this.hours = new JLabel ("Scegli il tipo di lezione");
 		this.hours.setBounds((int)(FrameSize.WIDTH.getValue()/6), (int)(FrameSize.HEIGHT.getValue()/5), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/20);
 		this.add(hours);
 		
@@ -74,7 +74,7 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
 		this.listSeason.setBounds((int)(FrameSize.WIDTH.getValue()/2), (int)(FrameSize.HEIGHT.getValue()/3), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/20);
 		this.add(listSeason);
 		
-		this.person = new JLabel ("Inserisci i partecipanti (1-4)");
+		this.person = new JLabel ("Numero di partecipanti (1-4)");
 		this.person.setBounds((int)(FrameSize.WIDTH.getValue()/6), (int)(FrameSize.HEIGHT.getValue()/2.15), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/20);
 		this.add(person);
 		
@@ -85,7 +85,6 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
 		this.btnAddCart = new JButton ("Aggiungi al carrello");
 		this.btnAddCart.setBounds((int)(FrameSize.WIDTH.getValue()/20), (int)(FrameSize.HEIGHT.getValue()/1.3), (int)(FrameSize.WIDTH.getValue()/4.5), FrameSize.HEIGHT.getValue()/10);
 		this.add(btnAddCart);
-		this.btnAddCart.setEnabled(false);
 		
 		this.labPrice = new JLabel();
 		this.labPrice.setBounds((int)(FrameSize.WIDTH.getValue()/2), (int)(FrameSize.HEIGHT.getValue()/1.8), FrameSize.WIDTH.getValue()/2, FrameSize.HEIGHT.getValue()/10);
@@ -115,7 +114,6 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
 				}
 				if(!exc) {
 					labPrice.setText(" Prezzo = "+price);
-					btnAddCart.setEnabled(true);
 				}
 			}
 		});
@@ -162,6 +160,27 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
 	@Override
 	public JButton getBtnCart() {
 		return this.btnCart;
+	}
+
+	@Override
+	public JButton getBtnAddCart() {
+		return this.btnAddCart;
+	}
+
+	@Override
+	public String getNum() {
+		return this.numPerson.getText();
+	}
+
+	@Override
+	public String getInstructor() {
+		return listHours.getSelectedItem().toString();
+		
+	}
+
+	@Override
+	public String getSeason() {
+		return listSeason.getSelectedItem().toString();
 	}
 
 }

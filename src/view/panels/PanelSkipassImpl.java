@@ -63,7 +63,7 @@ public class PanelSkipassImpl extends JPanel implements PanelSkipass {
 			this.listSeason.addItem(elem.getSeasonDetail());
 		}	
 		
-		this.days = new JLabel ("Scegli il numero di giorni");
+		this.days = new JLabel ("Scegli la durata");
 		this.days.setBounds((int)(FrameSize.WIDTH.getValue()/6), (int)(FrameSize.HEIGHT.getValue()/5), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/20);
 		this.add(days);
 		
@@ -77,7 +77,7 @@ public class PanelSkipassImpl extends JPanel implements PanelSkipass {
 		this.listSeason.setBounds((int)(FrameSize.WIDTH.getValue()/2), (int)(FrameSize.HEIGHT.getValue()/3), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/20);
 		this.add(listSeason);
 		
-		this.number = new JLabel("Quantità");
+		this.number = new JLabel("Numero di skipass (1-10)");
 		this.number.setBounds((int)(FrameSize.WIDTH.getValue()/6), (int)(FrameSize.HEIGHT.getValue()/2.15), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/20);
 		this.add(number);
 		
@@ -93,7 +93,6 @@ public class PanelSkipassImpl extends JPanel implements PanelSkipass {
 		this.btnAddCart = new JButton ("Aggiungi al carrello");
 		this.btnAddCart.setBounds((int)(FrameSize.WIDTH.getValue()/20), (int)(FrameSize.HEIGHT.getValue()/1.3), (int)(FrameSize.WIDTH.getValue()/4.5), FrameSize.HEIGHT.getValue()/10);
 		this.add(btnAddCart);
-		this.btnAddCart.setEnabled(false);
 		
 		this.btnPrice = new JButton ("Calcola Prezzo");
 		this.btnPrice.setBounds((int)(FrameSize.WIDTH.getValue()/3.3), (int)(FrameSize.HEIGHT.getValue()/1.3), (int)(FrameSize.WIDTH.getValue()/4.5), FrameSize.HEIGHT.getValue()/10);
@@ -118,7 +117,6 @@ public class PanelSkipassImpl extends JPanel implements PanelSkipass {
 				}
 				if(!exc) {
 					labPrice.setText(" Prezzo = "+price);
-					btnAddCart.setEnabled(true);
 				}
 			}
 		});
@@ -166,6 +164,27 @@ public class PanelSkipassImpl extends JPanel implements PanelSkipass {
 	@Override
 	public JButton getBtnCart() {
 		return this.btnCart;
+	}
+
+	@Override
+	public JButton getBtnAddCart() {
+		return this.btnAddCart;
+	}
+
+	@Override
+	public String getNum() {
+		return this.quantity.getText();
+	}
+
+	@Override
+	public String getDay() {
+		return this.listDays.getSelectedItem().toString();
+	
+	}
+
+	@Override
+	public String getSeason() {
+		return this.listSeason.getSelectedItem().toString();
 	}
 
 }

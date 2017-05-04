@@ -32,8 +32,7 @@ public class PanelBuyImpl extends JPanel implements PanelBuy {
     	
     	this.ci = new ControllerImpl();
     	this.jbMap = new HashMap<>();
-    	
-    	
+    		
     	int countCol = 0;
     	int countRig = 0;
     	for(Object1 obj : ci.getBuyObjects()) {
@@ -87,4 +86,11 @@ public class PanelBuyImpl extends JPanel implements PanelBuy {
 	public JButton getBtnCart() {
 		return this.btnCart;
 	}
+
+	@Override
+	public Map<JButton, Object1> getBtnObj() {
+		return this.jbMap;
+	}
+
+	
 }
