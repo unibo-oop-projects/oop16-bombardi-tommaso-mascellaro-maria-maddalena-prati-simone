@@ -216,6 +216,13 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 	public void removeAllOperations() {
 		this.mu.emptyCart();
 	}
+	public void pay(String owner, String number, String date, String cvc) {
+		if(this.checkCardOwner(owner).isPresent()&&this.checkCardNumber(number).isPresent()&&
+				this.checkCardDate(date).isPresent()&&this.checkCardCvc(cvc).isPresent()) {
+			this.mu.checkPayment(owner, number, date, this.checkCardCvc(cvc).get());
+		}
+		else throw new IllegalArgumentException();
+	}
 	
 	//MEMORIZZAZIONE OPERAZIONI E UTENTI
 	@SuppressWarnings("unchecked")
@@ -239,12 +246,12 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 		else throw new UnsupportedOperationException();
 	}
 	public void registerUser(String username, String password, String name, String surname) {
-		//sarebbero da aggiungere i check per nome e cognome
-		if(this.checkUsers(username).isPresent()&&this.checkUsers(password).isPresent()) {
-			this.mu.register(username, password, name, surname);
-			if(!this.writeFile(this.mu.getUsers(), this.fileUsers).isPresent()) {
-				throw new UnsupportedOperationException();
-			}
+		if(this.checkName(name).isPresent()&&this.checkName(surname).isPresent()&&
+			this.checkUsers(username).isPresent()&&this.checkUsers(password).isPresent()) {
+				this.mu.register(username, password, name, surname);
+				if(!this.writeFile(this.mu.getUsers(), this.fileUsers).isPresent()) {
+					throw new UnsupportedOperationException();
+				}
 		}
 		else throw new IllegalArgumentException();
 	}
