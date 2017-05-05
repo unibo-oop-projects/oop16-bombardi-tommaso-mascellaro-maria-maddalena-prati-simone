@@ -32,6 +32,7 @@ public interface User {
 	public void removeFromCart(int index) throws IllegalArgumentException;
 	public void emptyCart();
 	public Map<Integer, Pair<Double, Pair<String, String>>> getCartDetails();
+	public String getCartTotalPrice();
 	
 	//PAYMENT
 	public boolean checkPayment(String owner, String code, String date, int cvc) throws IllegalArgumentException;
