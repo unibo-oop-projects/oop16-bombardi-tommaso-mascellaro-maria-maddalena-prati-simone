@@ -31,7 +31,7 @@ public interface User {
     public void buySkiPass(int quantity, Skipass skipass, Season season);	
 	public void removeFromCart(int index) throws IllegalArgumentException;
 	public void emptyCart();
-	public Map<Integer, Pair<Double, Pair<String, String>>> getCartDetails();
+	public Map<Integer, Pair<String, Pair<String, String>>> getCartDetails();
 	public String getCartTotalPrice();
 	
 	//PAYMENT
