@@ -12,6 +12,9 @@ import model.admin.enums.Skipass;
 
 public interface Controller {
 	
+	//rimuovi dal carrello qualcosa
+	//svuota carrello
+	
 	//AUTENTICAZIONE UTENTI E PROPRIETARI
 	public void loginAdmin (String username, String password) throws IllegalArgumentException;
 	public void logoutAdmin();
