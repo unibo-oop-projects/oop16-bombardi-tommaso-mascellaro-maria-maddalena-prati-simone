@@ -83,4 +83,9 @@ public class PanelRentImpl extends JPanel implements PanelRent{
 	public JButton getBtnCart() {
 		return this.btnCart;
 	}
+
+	@Override
+	public Map<JButton, Object2> getBtnObj() {
+		return this.jbMap;
+	}
 }
