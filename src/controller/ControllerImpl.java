@@ -96,7 +96,7 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 		else throw new IllegalArgumentException();
 	}
 	
-	//VISUALIZZAZIONE ARTICOLI DISPONIBILI
+	//VISUALIZZAZIONE DI TUTTI I TIPI
 	public Set<Object1> getBuyObjects() {	
 		return ma.getBuyObjects();
 	}
@@ -115,6 +115,8 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 	public Set<Operation> getOperationTypes() {
 		return ma.getOperationTypes();
 	}
+	
+	//RITORNO DEL TIPO SELEZIONATO
 	public Object1 getBuyObject(String image) {
 		return ma.getBuyObject(image);
 	}
