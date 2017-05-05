@@ -23,6 +23,9 @@ public class UtilitiesImpl implements Check, Save {
 	public Optional<Integer> checkStudents (String num) {
 		return this.checkNumber(num, 1, 4);
 	}
+	public Optional<Integer> checkIndex (String num) {
+		return this.checkNumber(num, 1);
+	}
 	public Optional<Integer> checkCardCvc (String num) {
 		return this.checkNumber(num, 1, 999);
 	}
@@ -40,7 +43,15 @@ public class UtilitiesImpl implements Check, Save {
 		}
 		return op;
 	}
-    private boolean checkInteger(String num) {
+ 	private Optional<Integer> checkNumber (String num, int min) {
+		Optional<Integer> op = Optional.empty();
+		if(this.checkInteger(num)) {
+			Integer val = new Integer(num);
+			if(val>=min) op = Optional.of(val);	
+		}
+		return op;
+ 	}
+ 	private boolean checkInteger(String num) {
         int verifica=0;
         try {
             verifica=Integer.parseInt(num);
