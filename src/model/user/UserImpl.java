@@ -75,7 +75,6 @@ public class UserImpl extends DemoImpl implements User{
 		}
 		this.currentUser = Optional.empty();
 		this.emptyCart();
-		this.count = 1;
 		return completedOps;
 	}
 	
@@ -142,8 +141,13 @@ public class UserImpl extends DemoImpl implements User{
 	}
 	@Override
 	public void emptyCart() {
+		this.count = 1;
 		this.cart.clear();
 		this.cartDetails.clear();
+	}
+	public String getCartTotalPrice() {
+		return null;
+		
 	}
 	
 	//PAGAMENTO
