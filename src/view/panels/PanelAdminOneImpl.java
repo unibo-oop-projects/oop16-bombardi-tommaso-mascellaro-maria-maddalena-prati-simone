@@ -21,6 +21,7 @@ public class PanelAdminOneImpl extends JPanel implements PanelAdminOne{
 	private final JButton btnOperationUser;
 	private final JButton btnOperationType;
 	private final JButton btnOperationUserType;
+	private final JButton btnLogout;
 	private final Color bluette;
 	
     public PanelAdminOneImpl() {
@@ -65,6 +66,10 @@ public class PanelAdminOneImpl extends JPanel implements PanelAdminOne{
 		this.btnRetMenu.setBounds((int)(FrameSize.WIDTH.getValue()/1.5), (int)(FrameSize.HEIGHT.getValue()/1.3), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
 		this.add(btnRetMenu);
 		
+		this.btnLogout = new JButton("LogOut");
+		this.btnLogout.setBounds((int)(FrameSize.WIDTH.getValue()/2.5), (int)(FrameSize.HEIGHT.getValue()/1.3), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
+		this.add(btnLogout);
+		
 		this.bluette = new Color (171, 205, 239);
 		this.setBackground(bluette);
 				
@@ -106,6 +111,11 @@ public class PanelAdminOneImpl extends JPanel implements PanelAdminOne{
 	@Override
 	public JButton getBtnOperationUserType() {
 		return this.btnOperationUserType;
+	}
+
+	@Override
+	public JButton getBtnLogout() {
+		return this.btnLogout;
 	}
 	
 }
