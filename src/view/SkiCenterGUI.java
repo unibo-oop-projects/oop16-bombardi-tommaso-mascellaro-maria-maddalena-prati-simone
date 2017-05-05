@@ -81,6 +81,11 @@ public class SkiCenterGUI extends JFrame  {
 		ap.setVisible(true);
 		rp.setVisible(false);
 	}
+	private void printCart(){
+		for(Integer i : ci.getCart().keySet()) {
+			panelCartObj.addTableRow(i, ci.getCart().get(i));
+		}
+	}
 	 
 	public SkiCenterGUI() throws IOException {
 		
@@ -299,9 +304,7 @@ public class SkiCenterGUI extends JFrame  {
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				for(Pair<Integer, String> elem : ci.getAllOperations()) {
-					panelCartObj.addTableRow(elem, ci.getOperationDescription(elem), ci.getOperationDetail(elem), ci.getOperationGain(elem));
-				}
+				printCart();
 				switchPanel(panelUserOneObj.getPanelUserOne(), panelCartObj.getPanelCart());
 			}
 		});
@@ -310,6 +313,7 @@ public class SkiCenterGUI extends JFrame  {
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
+				printCart();
 				switchPanel(panelSkipassObj.getPanelSkipass(), panelCartObj.getPanelCart());
 			}
 		});
@@ -318,6 +322,7 @@ public class SkiCenterGUI extends JFrame  {
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
+				printCart();
 				switchPanel(panelRentObj.getPanelRent(), panelCartObj.getPanelCart());
 			}
 		});
@@ -326,6 +331,7 @@ public class SkiCenterGUI extends JFrame  {
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
+				printCart();
 				switchPanel(panelRentDetailsObj.getPanelRentDetails(), panelCartObj.getPanelCart());
 				
 			}
@@ -335,6 +341,7 @@ public class SkiCenterGUI extends JFrame  {
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
+				printCart();
 				switchPanel(panelBuyObj.getPanelBuy(), panelCartObj.getPanelCart());
 			}
 		});
@@ -342,6 +349,7 @@ public class SkiCenterGUI extends JFrame  {
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
+				printCart();
 				switchPanel(panelBuyDetailsObj.getPanelBuyDetails(), panelCartObj.getPanelCart());
 				
 			}
@@ -350,6 +358,7 @@ public class SkiCenterGUI extends JFrame  {
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
+				printCart();
 				switchPanel(panelInstructorObj.getPanelInstructor(), panelCartObj.getPanelCart());
 				
 			}
@@ -358,6 +367,7 @@ public class SkiCenterGUI extends JFrame  {
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
+				printCart();
 				switchPanel(panelStorageObj.getPanelStorage(), panelCartObj.getPanelCart());
 				
 			}
@@ -366,6 +376,7 @@ public class SkiCenterGUI extends JFrame  {
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
+				printCart();
 				switchPanel(panelStorageDetailsObj.getPanelStorageDetails(), panelCartObj.getPanelCart());
 				
 			}
@@ -478,7 +489,7 @@ public class SkiCenterGUI extends JFrame  {
 	            	login=false;
 	            
 	            } catch (final UnsupportedOperationException exc) {
-	            	JOptionPane.showMessageDialog(null, "Le credenziali non corrispondono a nessun amministratore");
+	            	JOptionPane.showMessageDialog(null, "Le credenziali non corrispondono a nessun utente");
 	            	login=false;
 	            }
 				if(login) {
