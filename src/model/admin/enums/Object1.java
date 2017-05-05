@@ -29,7 +29,7 @@ public enum Object1 {
 			case SCARF:				return "Sciarpa";
 			case SNOW_COAT:			return "Giacca A Vento";
 			case SNOW_PANTS:		return "Pantaloni Neve";
-			default:				return "Scaroni Neve";
+			default:				return "Scarponi Neve";
 		}
 	}
 	//PERCORSO IMMAGINE ARTICOLO
