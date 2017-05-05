@@ -46,7 +46,7 @@ public interface Controller {
 	public void addStorage (Object2 obj, String numObj, String numDays) throws IllegalArgumentException;
 	
 	//GESTIONE E VISUALIZZAZIONE DEL CARRELLO
-	public Map<Integer, Pair<Double, Pair<String, String>>> getCart();
+	public Map<Integer, Pair<String, Pair<String, String>>> getCart();
 	public void removeOperation(String index);
 	public void removeAllOperations();
 	
