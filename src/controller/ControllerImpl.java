@@ -170,12 +170,7 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 	
 	//GESTIONE E VISUALIZZAZIONE DEL CARRELLO
 	public Map<Integer, Pair<String, Pair<String, String>>> getCart() {
-		Map<Integer, Pair<String, Pair<String, String>>> cart=new HashMap<>();
-		for(Integer num : this.mu.getCartDetails().keySet()) {
-			cart.put(num, new Pair<String, Pair<String,String>>
-				(this.ma.round(this.mu.getCartDetails().get(num).getX())+" €", this.mu.getCartDetails().get(num).getY()));
-		}
-		return cart;
+		return this.mu.getCartDetails();
 	}
 	public void removeOperation(String index) {
 		this.mu.removeFromCart(new Integer(index));
