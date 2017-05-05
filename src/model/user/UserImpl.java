@@ -1,6 +1,7 @@
 package model.user;
 
 import java.text.DateFormat;
+import java.text.NumberFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -146,8 +147,11 @@ public class UserImpl extends DemoImpl implements User{
 		this.cartDetails.clear();
 	}
 	public String getCartTotalPrice() {
-		return null;
-		
+		double totalPrice = 0;
+		for(final int i : this.cartDetails.keySet()) {
+			totalPrice = totalPrice + this.cartDetails.get(i).getX();
+		}
+		return this.round(totalPrice);
 	}
 	
 	//PAGAMENTO
@@ -195,5 +199,13 @@ public class UserImpl extends DemoImpl implements User{
             }
         } 
 		return false;
+	}
+
+//ARROTONDAMENTO PREZZI
+	private String round (double num) {
+		NumberFormat numForm = NumberFormat.getInstance();
+		numForm.setMaximumFractionDigits(2);
+		numForm.setMinimumFractionDigits(2);
+		return numForm.format(num);
 	}
 }
