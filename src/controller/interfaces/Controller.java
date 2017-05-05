@@ -54,6 +54,7 @@ public interface Controller {
 	public String getCartPrice();
 	public void removeOperation(String index) throws IllegalArgumentException;
 	public void removeAllOperations();
+	public void pay(String owner, String code, String date, String cvc) throws IllegalArgumentException;
 		
 	//MEMORIZZAZIONE OPERAZIONI E UTENTI
 	public void completeOperations() throws UnsupportedOperationException;
