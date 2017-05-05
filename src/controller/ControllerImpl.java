@@ -168,6 +168,17 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 		else throw new IllegalArgumentException();
 	}
 	
+	//GESTIONE E VISUALIZZAZIONE DEL CARRELLO
+	public Map<Integer, Pair<Double, Pair<String, String>>> getCart() {
+		return this.mu.getCartDetails();
+	}
+	public void removeOperation(String index) {
+		this.mu.removeFromCart(new Integer(index));
+	}
+	public void removeAllOperations() {
+		this.mu.emptyCart();
+	}
+	
 	//MEMORIZZAZIONE OPERAZIONI E UTENTI
 	@SuppressWarnings("unchecked")
 	private Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> readOperations() {
