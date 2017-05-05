@@ -46,13 +46,15 @@ public class UserImpl extends DemoImpl implements User{
 	}
 	@Override
 	public void checkLogin(String username, String password) {
+		boolean login=false;
 		for (Pair<String, String> p : users.keySet()) {
 			if (username.equals(p.getX()) && password.equals(p.getY())) {
 					//LOGIN OK
 					this.currentUser = Optional.of(username);
+					login=true;
 				} 
 		}
-		throw new UnsupportedOperationException();
+		if(!login) throw new UnsupportedOperationException();
 	}
 	//MEMORIZZAZIONE UTENTI
 	public void addUsers(Map<Pair<String, String>, Pair<String, String>> users) {
