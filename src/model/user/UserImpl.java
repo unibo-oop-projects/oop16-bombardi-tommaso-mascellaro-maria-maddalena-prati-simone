@@ -85,7 +85,7 @@ public class UserImpl extends DemoImpl implements User{
 		cart.put(this.count, new Pair<>(Operation.BUY, 
 				new Pair<>(obj.getObjectBuyPrice(quantity), obj.getObjectBuyPrice(1))));
 		cartDetails.put(this.count, new Pair<>(obj.getObjectBuyPrice(quantity), 
-				new Pair<>(" - Acquisto " + obj.getObjectDescription(), "Quantità : " + quantity)));
+				new Pair<>("Acquisto " + obj.getObjectDescription(), "Quantità : " + quantity)));
 		this.count++;
 	}
 	@Override
@@ -93,8 +93,7 @@ public class UserImpl extends DemoImpl implements User{
 		cart.put(this.count, new Pair<>(Operation.RENT, 
 				new Pair<>(obj.getObjectRentPrice(quantity, duration, season), obj.getObjectRentPrice(quantity, 1, season))));
 		cartDetails.put(this.count, new Pair<>(obj.getObjectRentPrice(quantity, duration, season), 
-				new Pair<>(" - Noleggio " + obj.getObjectDescription() + " per " + duration + " giorno/i" + 
-				" - Periodo : " + season.getSeasonDescription(), "Quantità : " + quantity)));
+				new Pair<>("Noleggio " + obj.getObjectDescription(), "Quantità : " + quantity + " Numero Giorni : " + duration)));
 		this.count++;
 	}
 	@Override
@@ -102,8 +101,7 @@ public class UserImpl extends DemoImpl implements User{
 		cart.put(this.count, new Pair<>(Operation.STORAGE, 
 				new Pair<>(obj.getObjectStoragePrice(numObj, duration), (double)duration)));
 		cartDetails.put(this.count, new Pair<>(obj.getObjectStoragePrice(numObj, duration), 
-				new Pair<>(" - Deposito " + obj.getObjectDescription() + " per " + duration + " giorno/i",
-				"Quantità : " + numObj)));
+				new Pair<>("Deposito " + obj.getObjectDescription(), "Quantità : " + numObj + " Numero Giorni : " + duration)));
 		this.count++;
 	}
 	@Override
@@ -111,8 +109,7 @@ public class UserImpl extends DemoImpl implements User{
 		cart.put(this.count, new Pair<>(Operation.INSTRUCTOR, 
 				new Pair<>(instructor.getInstructorPrice(numStudents, season), instructor.getDuration())));
 		cartDetails.put(this.count, new Pair<>(instructor.getInstructorPrice(numStudents, season), 
-				new Pair<>(" - Lezione con " + instructor.getInstructorDescription() + 
-				" - Periodo : " + season.getSeasonDescription(), "Numero studenti : " + numStudents)));
+				new Pair<>("Lezione con " + instructor.getInstructorDescription(), "Numero studenti : " + numStudents)));
 		this.count++;
 	}
 	@Override
@@ -120,8 +117,7 @@ public class UserImpl extends DemoImpl implements User{
 		cart.put(this.count, new Pair<>(Operation.SKIPASS, 
 				new Pair<>(skipass.getSkipassPrice(quantity, season), skipass.getDuration())));
 		cartDetails.put(this.count, new Pair<>(skipass.getSkipassPrice(quantity, season), 
-				new Pair<>(" - Acquisto Skipass per " + skipass.getSkipassDescription() + 
-				" - Periodo : " + season.getSeasonDescription(), "Quantità : " + quantity)));
+				new Pair<>("Acquisto Skipass per " + skipass.getSkipassDescription(), "Quantità : " + quantity)));
 		this.count++;
 	}
 	@Override
