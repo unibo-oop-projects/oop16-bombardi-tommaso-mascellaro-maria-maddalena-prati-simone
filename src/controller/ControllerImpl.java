@@ -16,12 +16,12 @@ import model.admin.enums.Season;
 import model.admin.enums.Skipass;
 import model.admin.interfaces.Admin;
 import model.user.UserImpl;
+import model.user.interfaces.User;
 
 public class ControllerImpl extends UtilitiesImpl implements Controller {
 	
 	private final Admin ma;
-	private final UserImpl mu;
-	//meglio se simo fa interfaccia unica
+	private final User mu;
     private final String dir;
     private final File directory;
     private final File fileUsers;
@@ -73,15 +73,13 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 		} catch(UnsupportedOperationException exc) {
 			us=new HashMap<>();
 		}
-		//funzione inutile
-		us.size();
-		//aggiungi utenti al model user
+		this.mu.addUsers(us);
 	}	
 	
 	//AUTENTICAZIONE UTENTI E PROPRIETARI
 	public void loginAdmin (String username, String password) {
 		if(this.checkUsers(username).isPresent()&&this.checkUsers(password).isPresent()) {
-			ma.loginAdmin(username, password);
+			this.ma.loginAdmin(username, password);
 		}
 		else throw new IllegalArgumentException();
 	}
@@ -92,7 +90,8 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 		return this.ma.isAdminLogged();
 	}
 	public void loginUser (String username, String password) {
-		if(this.checkUsers(username).isPresent()&&this.checkUsers(password).isPresent()) {	
+		if(this.checkUsers(username).isPresent()&&this.checkUsers(password).isPresent()) {
+			this.mu.checkLogin(username, password);
 		}
 		else throw new IllegalArgumentException();
 	}
@@ -143,7 +142,7 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 		else throw new IllegalArgumentException();
 	}
 	public void addRentObject (Object2 obj, String numObj, String numDays, Season season) {
-		if(this.checkObjects(numObj).isPresent()||!this.checkDays(numObj).isPresent()) {
+		if(this.checkObjects(numObj).isPresent()&&this.checkDays(numObj).isPresent()) {
 			this.mu.rentProduct(this.checkObjects(numObj).get(), obj, this.checkDays(numDays).get(), season);
 		}
 		else throw new IllegalArgumentException();
@@ -161,7 +160,7 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 		else throw new IllegalArgumentException();
 	}
 	public void addStorage (Object2 obj, String numObj, String numDays) {
-		if(this.checkObjects(numObj).isPresent()||!this.checkDays(numObj).isPresent()) {
+		if(this.checkObjects(numObj).isPresent()&&this.checkDays(numObj).isPresent()) {
 			this.mu.depositProduct(this.checkObjects(numObj).get(), this.checkDays(numDays).get(), obj);
 		}
 		else throw new IllegalArgumentException();
@@ -190,7 +189,7 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 	}
 	public void registerUser(String username, String password, String name, String surname) {
 		//sarebbero da aggiungere i check per nome e cognome
-		if(this.checkUsers(username).isPresent()||!this.checkUsers(password).isPresent()) {
+		if(this.checkUsers(username).isPresent()&&this.checkUsers(password).isPresent()) {
 			this.mu.register(username, password, name, surname);
 			if(!this.writeFile(this.mu.getUsers(), this.fileUsers).isPresent()) {
 				throw new UnsupportedOperationException();
@@ -207,7 +206,7 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 		else throw new IllegalArgumentException();
 	}
 	public String getRentPrice(Object2 obj, String numObj, String numDays, Season season) {
-		if(this.checkObjects(numObj).isPresent()||!this.checkDays(numDays).isPresent()) {
+		if(this.checkObjects(numObj).isPresent()&&this.checkDays(numDays).isPresent()) {
 			return ma.round(ma.getRentPrice(obj, this.checkObjects(numObj).get(), this.checkDays(numDays).get(), season))+" €";
 		}
 		else throw new IllegalArgumentException();
@@ -225,7 +224,7 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 		else throw new IllegalArgumentException();
 	}
 	public String getStoragePrice(Object2 obj, String numObj, String numDays) {
-		if(this.checkObjects(numObj).isPresent()||!this.checkDays(numDays).isPresent()) {
+		if(this.checkObjects(numObj).isPresent()&&this.checkDays(numDays).isPresent()) {
 			return ma.round(ma.getStoragePrice(obj, this.checkObjects(numObj).get(), this.checkDays(numDays).get()))+" €";
 		}
 		else throw new IllegalArgumentException();
