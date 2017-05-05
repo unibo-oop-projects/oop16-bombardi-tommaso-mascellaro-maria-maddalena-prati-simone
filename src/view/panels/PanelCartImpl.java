@@ -48,7 +48,6 @@ public class PanelCartImpl extends JPanel implements PanelCart {
 		
 		this.table = new JTable(model);
 		this.table.setEnabled(false);
-		this.table.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 		table.getColumn("Num op.").setPreferredWidth(FrameSize.WIDTH.getValue()/12);
 		table.getColumn("Username").setPreferredWidth(FrameSize.WIDTH.getValue()/10);
 		table.getColumn("Tipo op.").setPreferredWidth(FrameSize.WIDTH.getValue()/5);
