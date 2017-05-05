@@ -1,5 +1,6 @@
 package controller.interfaces;
 
+import java.util.Map;
 import java.util.Set;
 
 import model.admin.Pair;
@@ -43,6 +44,11 @@ public interface Controller {
 	public void addInstructor (Instructor type, String numStudents, Season season) throws IllegalArgumentException;
 	public void addSkipass (Skipass type, String numObj, Season season) throws IllegalArgumentException;
 	public void addStorage (Object2 obj, String numObj, String numDays) throws IllegalArgumentException;
+	
+	//GESTIONE E VISUALIZZAZIONE DEL CARRELLO
+	public Map<Integer, Pair<Double, Pair<String, String>>> getCart();
+	public void removeOperation(String index);
+	public void removeAllOperations();
 	
 	//CALCOLO PREZZO OPERAZIONE
 	public String getBuyPrice(Object1 obj, String numObj) throws IllegalArgumentException;
