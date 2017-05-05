@@ -137,8 +137,12 @@ public class UserImpl extends DemoImpl implements User{
 	public Map<Integer, Pair<Operation, Pair<Double, Double>>> getCart() {
 		return cart;
 	}
-	public Map<Integer, Pair<Double, Pair<String, String>>> getCartDetails() {
-		return cartDetails;
+	public Map<Integer, Pair<String, Pair<String, String>>> getCartDetails() {
+		Map<Integer, Pair<String, Pair<String, String>>> cd = new HashMap<>();
+		for(final int i : this.cartDetails.keySet()) {
+			cd.put(i, new Pair<>(this.round(this.cartDetails.get(i).getX()), this.cartDetails.get(i).getY()));
+		}
+		return cd;
 	}
 	@Override
 	public void emptyCart() {
