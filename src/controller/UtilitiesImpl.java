@@ -13,28 +13,30 @@ import controller.interfaces.Save;
 
 public class UtilitiesImpl implements Check, Save {
 
-	//CHECK FUNCTIONS
-	public Optional<String> checkUsers (String info) {
-		Optional<String> op = Optional.empty();
-		if(this.checkString(info)) {
-			if(info.length()>=5&&info.length()<=8) op = Optional.of(info);
-		}
-		return op;
-	}
+	//CHECK FUNCTIONS	
 	public Optional<Integer> checkObjects (String num) {
-		return this.checkNumber(num, 10);
+		return this.checkNumber(num, 1, 10);
 	}
 	public Optional<Integer> checkDays (String num) {
-		return this.checkNumber(num, 20);
+		return this.checkNumber(num, 1, 20);
 	}
 	public Optional<Integer> checkStudents (String num) {
-		return this.checkNumber(num, 4);
+		return this.checkNumber(num, 1, 4);
 	}
-	private Optional<Integer> checkNumber (String num, int max) {
+	public Optional<Integer> checkCardCvc (String num) {
+		return this.checkNumber(num, 1, 999);
+	}
+	public Optional<String> checkUsers (String str) {
+		return this.checkString(str, 5, 8);
+	}
+	public Optional<Integer> checkCardDate (String num) {
+		return this.checkNumber(num, 7, 7);
+	}	
+ 	private Optional<Integer> checkNumber (String num, int min, int max) {
 		Optional<Integer> op = Optional.empty();
 		if(this.checkInteger(num)) {
 			Integer val = new Integer(num);
-			if(val>=1&&val<=max) op = Optional.of(val);	
+			if(val>=min&&val<=max) op = Optional.of(val);	
 		}
 		return op;
 	}
@@ -48,7 +50,14 @@ public class UtilitiesImpl implements Check, Save {
             return false;
         }
     }
-    private boolean checkString(String str) {
+	private Optional<String> checkString (String str, int min, int max) {
+		Optional<String> op = Optional.empty();
+		if(this.checkChar(str)) {
+			if(str.length()>=min&&str.length()<=max) op = Optional.of(str);
+		}
+		return op;
+	}
+    private boolean checkChar(String str) {
         if (!str.isEmpty()&&!this.checkInteger(str)) return true;
         else return false;
     }

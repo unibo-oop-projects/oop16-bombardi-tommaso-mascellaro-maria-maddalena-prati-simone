@@ -16,12 +16,12 @@ import model.admin.enums.Season;
 import model.admin.enums.Skipass;
 import model.admin.interfaces.Admin;
 import model.user.UserImpl;
+import model.user.interfaces.User;
 
 public class ControllerImpl extends UtilitiesImpl implements Controller {
 	
 	private final Admin ma;
-	private final UserImpl mu;
-	//meglio se simo fa interfaccia unica
+	private final User mu;
     private final String dir;
     private final File directory;
     private final File fileUsers;
@@ -73,14 +73,14 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 		} catch(UnsupportedOperationException exc) {
 			us=new HashMap<>();
 		}
-		//funzione inutile
-		us.size();
-		//aggiungi utenti al model user
+		this.mu.addUsers(us);
 	}	
 	
 	//AUTENTICAZIONE UTENTI E PROPRIETARI
 	public void loginAdmin (String username, String password) {
-		if(this.checkUsers(username).isPresent()&&this.checkUsers(password).isPresent()) ma.loginAdmin(username, password);
+		if(this.checkUsers(username).isPresent()&&this.checkUsers(password).isPresent()) {
+			this.ma.loginAdmin(username, password);
+		}
 		else throw new IllegalArgumentException();
 	}
 	public void logoutAdmin() {
@@ -90,11 +90,13 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 		return this.ma.isAdminLogged();
 	}
 	public void loginUser (String username, String password) {
-		if(this.checkUsers(username).isPresent()&&this.checkUsers(password).isPresent()) ;
+		if(this.checkUsers(username).isPresent()&&this.checkUsers(password).isPresent()) {
+			this.mu.checkLogin(username, password);
+		}
 		else throw new IllegalArgumentException();
 	}
 	
-	//VISUALIZZAZIONE ARTICOLI DISPONIBILI
+	//VISUALIZZAZIONE DI TUTTI I TIPI
 	public Set<Object1> getBuyObjects() {	
 		return ma.getBuyObjects();
 	}
@@ -113,6 +115,8 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 	public Set<Operation> getOperationTypes() {
 		return ma.getOperationTypes();
 	}
+	
+	//RITORNO DEL TIPO SELEZIONATO
 	public Object1 getBuyObject(String image) {
 		return ma.getBuyObject(image);
 	}
@@ -134,67 +138,98 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 	
 	//AGGIUNTA ARTICOLI E SERVIZI AL CARRELLO
 	public void addBuyObject (Object1 obj, String numObj) {
-		if(!this.checkObjects(numObj).isPresent()) throw new IllegalArgumentException();
-		else this.mu.buyProduct(this.checkObjects(numObj).get(), obj);
+		if(this.checkObjects(numObj).isPresent()) {
+			this.mu.buyProduct(this.checkObjects(numObj).get(), obj);
+		}
+		else throw new IllegalArgumentException();
 	}
 	public void addRentObject (Object2 obj, String numObj, String numDays, Season season) {
-		if(!this.checkObjects(numObj).isPresent()||!this.checkDays(numObj).isPresent()) throw new IllegalArgumentException();
-		else this.mu.rentProduct(this.checkObjects(numObj).get(), obj, this.checkDays(numDays).get(), season);
+		if(this.checkObjects(numObj).isPresent()&&this.checkDays(numObj).isPresent()) {
+			this.mu.rentProduct(this.checkObjects(numObj).get(), obj, this.checkDays(numDays).get(), season);
+		}
+		else throw new IllegalArgumentException();
 	}
 	public void addInstructor (Instructor type, String numStudents, Season season) {
-		if(!this.checkStudents(numStudents).isPresent()) throw new IllegalArgumentException();
-		else this.mu.bookLesson(this.checkStudents(numStudents).get(), season, type);
+		if(this.checkStudents(numStudents).isPresent()) {
+			this.mu.bookLesson(this.checkStudents(numStudents).get(), season, type);
+		}
+		else throw new IllegalArgumentException();
 	}
 	public void addSkipass (Skipass type, String numObj, Season season) {
-		if(!this.checkObjects(numObj).isPresent()) throw new IllegalArgumentException();
-		else this.mu.buySkiPass(this.checkObjects(numObj).get(), type, season);
+		if(this.checkObjects(numObj).isPresent()) {
+			this.mu.buySkiPass(this.checkObjects(numObj).get(), type, season);
+		}
+		else throw new IllegalArgumentException();
 	}
 	public void addStorage (Object2 obj, String numObj, String numDays) {
-		if(!this.checkObjects(numObj).isPresent()||!this.checkDays(numObj).isPresent()) throw new IllegalArgumentException();
-		else this.mu.depositProduct(this.checkObjects(numObj).get(), this.checkDays(numDays).get(), obj);
+		if(this.checkObjects(numObj).isPresent()&&this.checkDays(numObj).isPresent()) {
+			this.mu.depositProduct(this.checkObjects(numObj).get(), this.checkDays(numDays).get(), obj);
+		}
+		else throw new IllegalArgumentException();
 	}
 	
 	//MEMORIZZAZIONE OPERAZIONI E UTENTI
 	@SuppressWarnings("unchecked")
 	private Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> readOperations() {
-		if(!this.readFile(this.fileOperations).isPresent()) throw new UnsupportedOperationException();
-		else return (Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>>)this.readFile(this.fileOperations).get();
+		if(this.readFile(this.fileOperations).isPresent()) {
+			return (Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>>)this.readFile(this.fileOperations).get();
+		}
+		else throw new UnsupportedOperationException();
 	}
 	public void completeOperations() {
 		this.ma.addOperations(this.mu.checkout(this.getAllOperations().size()));
-		if(!this.writeFile(this.ma.getOperations(), this.fileOperations).isPresent()) throw new UnsupportedOperationException();
+		if(!this.writeFile(this.ma.getOperations(), this.fileOperations).isPresent()) {
+			throw new UnsupportedOperationException();
+		}
 	}
 	@SuppressWarnings("unchecked")
 	private Map<Pair<String, String>, Pair<String, String>> readUsers() {
-		if(!this.readFile(this.fileUsers).isPresent()) throw new UnsupportedOperationException();
-		else return (Map<Pair<String, String>, Pair<String, String>>)this.readFile(this.fileUsers).get();
+		if(this.readFile(this.fileUsers).isPresent()) {
+			return (Map<Pair<String, String>, Pair<String, String>>)this.readFile(this.fileUsers).get();
+		}
+		else throw new UnsupportedOperationException();
 	}
 	public void registerUser(String username, String password, String name, String surname) {
-		//metti check per i vari input presi
-		this.mu.register(username, password, name, surname);
-		if(!this.writeFile(this.mu.getUsers(), this.fileUsers).isPresent()) throw new UnsupportedOperationException();
+		//sarebbero da aggiungere i check per nome e cognome
+		if(this.checkUsers(username).isPresent()&&this.checkUsers(password).isPresent()) {
+			this.mu.register(username, password, name, surname);
+			if(!this.writeFile(this.mu.getUsers(), this.fileUsers).isPresent()) {
+				throw new UnsupportedOperationException();
+			}
+		}
+		else throw new IllegalArgumentException();
 	}
 	
 	//CALCOLO PREZZO OPERAZIONE
 	public String getBuyPrice(Object1 obj, String numObj) {
-		if(!this.checkObjects(numObj).isPresent()) throw new IllegalArgumentException();
-		else return ma.round(ma.getBuyPrice(obj, this.checkObjects(numObj).get()))+" €";
+		if(this.checkObjects(numObj).isPresent()) {
+			return ma.round(ma.getBuyPrice(obj, this.checkObjects(numObj).get()))+" €";
+		}
+		else throw new IllegalArgumentException();
 	}
 	public String getRentPrice(Object2 obj, String numObj, String numDays, Season season) {
-		if(!this.checkObjects(numObj).isPresent()||!this.checkDays(numDays).isPresent()) throw new IllegalArgumentException();	
-		else return ma.round(ma.getRentPrice(obj, this.checkObjects(numObj).get(), this.checkDays(numDays).get(), season))+" €";
+		if(this.checkObjects(numObj).isPresent()&&this.checkDays(numDays).isPresent()) {
+			return ma.round(ma.getRentPrice(obj, this.checkObjects(numObj).get(), this.checkDays(numDays).get(), season))+" €";
+		}
+		else throw new IllegalArgumentException();
 	}
 	public String getInstructorPrice(Instructor inst, String numSkiers, Season season) {
-		if(!this.checkStudents(numSkiers).isPresent()) throw new IllegalArgumentException();
-		else return ma.round(ma.getInstructorPrice(inst, this.checkStudents(numSkiers).get(), season))+" €";
+		if(this.checkStudents(numSkiers).isPresent()) {
+			return ma.round(ma.getInstructorPrice(inst, this.checkStudents(numSkiers).get(), season))+" €";
+		}
+		else throw new IllegalArgumentException();
 	}
 	public String getSkipassPrice(Skipass skip, String numObj, Season season) {
-		if(!this.checkObjects(numObj).isPresent()) throw new IllegalArgumentException();
-		else return ma.round(ma.getSkipassPrice(skip, this.checkObjects(numObj).get(), season))+" €";
+		if(this.checkObjects(numObj).isPresent()) {
+			return ma.round(ma.getSkipassPrice(skip, this.checkObjects(numObj).get(), season))+" €";
+		}
+		else throw new IllegalArgumentException();
 	}
 	public String getStoragePrice(Object2 obj, String numObj, String numDays) {
-		if(!this.checkObjects(numObj).isPresent()||!this.checkDays(numDays).isPresent()) throw new IllegalArgumentException();
-		return ma.round(ma.getStoragePrice(obj, this.checkObjects(numObj).get(), this.checkDays(numDays).get()))+" €";
+		if(this.checkObjects(numObj).isPresent()&&this.checkDays(numDays).isPresent()) {
+			return ma.round(ma.getStoragePrice(obj, this.checkObjects(numObj).get(), this.checkDays(numDays).get()))+" €";
+		}
+		else throw new IllegalArgumentException();
 	}
 	
 	//SALDO NEGOZIO E GESTIONE OPERAZIONI

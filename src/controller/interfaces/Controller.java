@@ -12,19 +12,24 @@ import model.admin.enums.Skipass;
 
 public interface Controller {
 	
+	//rimuovi dal carrello qualcosa
+	//svuota carrello
+	
 	//AUTENTICAZIONE UTENTI E PROPRIETARI
 	public void loginAdmin (String username, String password) throws IllegalArgumentException;
 	public void logoutAdmin();
 	public boolean isAdminLogged();
 	public void loginUser (String username, String password) throws IllegalArgumentException;
 	
-	//VISUALIZZAZIONE ARTICOLI DISPONIBILI
+	//VISUALIZZAZIONE DI TUTTI I TIPI
 	public Set<Object1> getBuyObjects();
 	public Set<Object2> getRentAndStorageObjects();
 	public Set<Instructor> getInstructors();
 	public Set<Skipass> getSkipass();
 	public Set<Season> getSeasons();
 	public Set<Operation> getOperationTypes();
+	
+	//RITORNO DEL TIPO SELEZIONATO
 	public Object1 getBuyObject(String image);
 	public Object2 getRentAndStorageObject(String image);
 	public Instructor getInstructor(String description);
@@ -48,7 +53,7 @@ public interface Controller {
 	
 	//MEMORIZZAZIONE OPERAZIONI E UTENTI
 	public void completeOperations() throws UnsupportedOperationException;
-	public void registerUser(String username, String password, String name, String surname) throws UnsupportedOperationException;
+	public void registerUser(String username, String password, String name, String surname) throws IllegalArgumentException, UnsupportedOperationException;
 	
 	//GESTIONE OPERAZIONI E SALDO NEGOZIO
 	public Set<Pair<Integer, String>> getAllOperations();
