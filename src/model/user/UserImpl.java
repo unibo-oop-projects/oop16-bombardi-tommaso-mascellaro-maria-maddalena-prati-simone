@@ -85,7 +85,7 @@ public class UserImpl extends DemoImpl implements User{
 		cart.put(this.count, new Pair<>(Operation.BUY, 
 				new Pair<>(obj.getObjectBuyPrice(quantity), obj.getObjectBuyPrice(1))));
 		cartDetails.put(this.count, new Pair<>(obj.getObjectBuyPrice(quantity), 
-				new Pair<>("Acquisto " + obj.getObjectDescription(), "Quantit√† : " + quantity)));
+				new Pair<>("Acquisto " + obj.getObjectDescription(), "Quantit‡ : " + quantity)));
 		this.count++;
 	}
 	@Override
@@ -93,7 +93,7 @@ public class UserImpl extends DemoImpl implements User{
 		cart.put(this.count, new Pair<>(Operation.RENT, 
 				new Pair<>(obj.getObjectRentPrice(quantity, duration, season), obj.getObjectRentPrice(quantity, 1, season))));
 		cartDetails.put(this.count, new Pair<>(obj.getObjectRentPrice(quantity, duration, season), 
-				new Pair<>("Noleggio " + obj.getObjectDescription(), "Quantit√† : " + quantity + " Numero Giorni : " + duration)));
+				new Pair<>("Noleggio " + obj.getObjectDescription(), "Quantit‡ : " + quantity + "  //  Numero Giorni : " + duration)));
 		this.count++;
 	}
 	@Override
@@ -101,7 +101,7 @@ public class UserImpl extends DemoImpl implements User{
 		cart.put(this.count, new Pair<>(Operation.STORAGE, 
 				new Pair<>(obj.getObjectStoragePrice(numObj, duration), (double)duration)));
 		cartDetails.put(this.count, new Pair<>(obj.getObjectStoragePrice(numObj, duration), 
-				new Pair<>("Deposito " + obj.getObjectDescription(), "Quantit√† : " + numObj + " Numero Giorni : " + duration)));
+				new Pair<>("Deposito " + obj.getObjectDescription(), "Quantit‡ : " + numObj + "  //  Numero Giorni : " + duration)));
 		this.count++;
 	}
 	@Override
@@ -117,7 +117,7 @@ public class UserImpl extends DemoImpl implements User{
 		cart.put(this.count, new Pair<>(Operation.SKIPASS, 
 				new Pair<>(skipass.getSkipassPrice(quantity, season), skipass.getDuration())));
 		cartDetails.put(this.count, new Pair<>(skipass.getSkipassPrice(quantity, season), 
-				new Pair<>("Acquisto Skipass per " + skipass.getSkipassDescription(), "Quantit√† : " + quantity)));
+				new Pair<>("Acquisto Skipass per " + skipass.getSkipassDescription(), "Quantit‡ : " + quantity)));
 		this.count++;
 	}
 	@Override
@@ -140,7 +140,7 @@ public class UserImpl extends DemoImpl implements User{
 	public Map<Integer, Pair<String, Pair<String, String>>> getCartDetails() {
 		Map<Integer, Pair<String, Pair<String, String>>> cd = new HashMap<>();
 		for(final int i : this.cartDetails.keySet()) {
-			cd.put(i, new Pair<>(this.round(this.cartDetails.get(i).getX()), this.cartDetails.get(i).getY()));
+			cd.put(i, new Pair<>(this.round(this.cartDetails.get(i).getX())+" Ä", this.cartDetails.get(i).getY()));
 		}
 		return cd;
 	}
@@ -155,7 +155,7 @@ public class UserImpl extends DemoImpl implements User{
 		for(final int i : this.cartDetails.keySet()) {
 			totalPrice = totalPrice + this.cartDetails.get(i).getX();
 		}
-		return this.round(totalPrice);
+		return this.round(totalPrice)+" Ä";
 	}
 	
 	//PAGAMENTO
