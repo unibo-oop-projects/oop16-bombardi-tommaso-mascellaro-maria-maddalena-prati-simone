@@ -39,21 +39,17 @@ public class PanelCartImpl extends JPanel implements PanelCart {
 		
       
 		this.model = new DefaultTableModel();
-		model.addColumn("Num op.");
-		model.addColumn("Username"); 
+		model.addColumn("Num op."); 
 		model.addColumn("Tipo op."); 
-		model.addColumn("Dettaglio op."); 
-		model.addColumn("Incasso op. €"); 
-		model.addColumn("Guadagno op. €");
+		model.addColumn("Dettaglio op.");
+		model.addColumn("Costo op.");
 		
 		this.table = new JTable(model);
 		this.table.setEnabled(false);
 		table.getColumn("Num op.").setPreferredWidth(FrameSize.WIDTH.getValue()/12);
-		table.getColumn("Username").setPreferredWidth(FrameSize.WIDTH.getValue()/10);
 		table.getColumn("Tipo op.").setPreferredWidth(FrameSize.WIDTH.getValue()/5);
 		table.getColumn("Dettaglio op.").setPreferredWidth((int)(FrameSize.WIDTH.getValue()/3.1));
-		table.getColumn("Incasso op. €").setPreferredWidth(FrameSize.WIDTH.getValue()/7);
-		table.getColumn("Guadagno op. €").setPreferredWidth(FrameSize.WIDTH.getValue()/7);
+		table.getColumn("Costo op.").setPreferredWidth(FrameSize.WIDTH.getValue()/7);
 
 		this.table.setBounds(0, 0, FrameSize.WIDTH.getValue()*2, FrameSize.HEIGHT.getValue()/25);	
 		this.sp=new JScrollPane(table); 
@@ -73,12 +69,11 @@ public class PanelCartImpl extends JPanel implements PanelCart {
 		this.panelSouth.add(btnRetMenu);
 		
 		this.add(panelSouth, BorderLayout.SOUTH);
-		//this.setLayout(null);
 		this.setVisible(false);
 	}
-
-	public void addTableRow(Pair<Integer, String> oper, String descr, String detail, Pair<String, String> gain) {
-		model.addRow(new Object[]{oper.getX(), oper.getY(), descr, detail, gain.getX(), gain.getY()});
+	
+	public void addTableRow(Integer num,  Pair<String, Pair<String, String>> price) {
+		model.addRow(new Object[]{num, price.getY().getX(), price.getY().getY(), price.getX()});
 		this.count++;
 	}
 	
