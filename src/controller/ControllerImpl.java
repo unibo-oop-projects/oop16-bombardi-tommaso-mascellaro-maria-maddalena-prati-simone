@@ -136,6 +136,38 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 		return ma.getOperationType(description);
 	}
 	
+	//CALCOLO PREZZO OPERAZIONE
+	public String getBuyPrice(Object1 obj, String numObj) {
+		if(this.checkObjects(numObj).isPresent()) {
+			return ma.round(ma.getBuyPrice(obj, this.checkObjects(numObj).get()))+" €";
+		}
+		else throw new IllegalArgumentException();
+	}
+	public String getRentPrice(Object2 obj, String numObj, String numDays, Season season) {
+		if(this.checkObjects(numObj).isPresent()&&this.checkDays(numDays).isPresent()) {
+			return ma.round(ma.getRentPrice(obj, this.checkObjects(numObj).get(), this.checkDays(numDays).get(), season))+" €";
+		}
+		else throw new IllegalArgumentException();
+	}
+	public String getInstructorPrice(Instructor inst, String numSkiers, Season season) {
+		if(this.checkStudents(numSkiers).isPresent()) {
+			return ma.round(ma.getInstructorPrice(inst, this.checkStudents(numSkiers).get(), season))+" €";
+		}
+		else throw new IllegalArgumentException();
+	}
+	public String getSkipassPrice(Skipass skip, String numObj, Season season) {
+		if(this.checkObjects(numObj).isPresent()) {
+			return ma.round(ma.getSkipassPrice(skip, this.checkObjects(numObj).get(), season))+" €";
+		}
+		else throw new IllegalArgumentException();
+	}
+	public String getStoragePrice(Object2 obj, String numObj, String numDays) {
+		if(this.checkObjects(numObj).isPresent()&&this.checkDays(numDays).isPresent()) {
+			return ma.round(ma.getStoragePrice(obj, this.checkObjects(numObj).get(), this.checkDays(numDays).get()))+" €";
+		}
+		else throw new IllegalArgumentException();
+	}
+	
 	//AGGIUNTA ARTICOLI E SERVIZI AL CARRELLO
 	public void addBuyObject (Object1 obj, String numObj) {
 		if(this.checkObjects(numObj).isPresent()) {
@@ -172,8 +204,14 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 	public Map<Integer, Pair<String, Pair<String, String>>> getCart() {
 		return this.mu.getCartDetails();
 	}
+	public String getCartPrice() {
+		return this.mu.getCartTotalPrice();
+	}
 	public void removeOperation(String index) {
-		this.mu.removeFromCart(new Integer(index));
+		if(this.checkIndex(index).isPresent()) {
+			this.mu.removeFromCart(this.checkIndex(index).get());
+		}
+		else throw new IllegalArgumentException();
 	}
 	public void removeAllOperations() {
 		this.mu.emptyCart();
@@ -207,38 +245,6 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 			if(!this.writeFile(this.mu.getUsers(), this.fileUsers).isPresent()) {
 				throw new UnsupportedOperationException();
 			}
-		}
-		else throw new IllegalArgumentException();
-	}
-	
-	//CALCOLO PREZZO OPERAZIONE
-	public String getBuyPrice(Object1 obj, String numObj) {
-		if(this.checkObjects(numObj).isPresent()) {
-			return ma.round(ma.getBuyPrice(obj, this.checkObjects(numObj).get()))+" €";
-		}
-		else throw new IllegalArgumentException();
-	}
-	public String getRentPrice(Object2 obj, String numObj, String numDays, Season season) {
-		if(this.checkObjects(numObj).isPresent()&&this.checkDays(numDays).isPresent()) {
-			return ma.round(ma.getRentPrice(obj, this.checkObjects(numObj).get(), this.checkDays(numDays).get(), season))+" €";
-		}
-		else throw new IllegalArgumentException();
-	}
-	public String getInstructorPrice(Instructor inst, String numSkiers, Season season) {
-		if(this.checkStudents(numSkiers).isPresent()) {
-			return ma.round(ma.getInstructorPrice(inst, this.checkStudents(numSkiers).get(), season))+" €";
-		}
-		else throw new IllegalArgumentException();
-	}
-	public String getSkipassPrice(Skipass skip, String numObj, Season season) {
-		if(this.checkObjects(numObj).isPresent()) {
-			return ma.round(ma.getSkipassPrice(skip, this.checkObjects(numObj).get(), season))+" €";
-		}
-		else throw new IllegalArgumentException();
-	}
-	public String getStoragePrice(Object2 obj, String numObj, String numDays) {
-		if(this.checkObjects(numObj).isPresent()&&this.checkDays(numDays).isPresent()) {
-			return ma.round(ma.getStoragePrice(obj, this.checkObjects(numObj).get(), this.checkDays(numDays).get()))+" €";
 		}
 		else throw new IllegalArgumentException();
 	}
