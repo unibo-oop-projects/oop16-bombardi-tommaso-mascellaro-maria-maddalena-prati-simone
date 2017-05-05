@@ -10,7 +10,7 @@ public interface PanelCart {
 	public JPanel getPanelCart();
 	public JButton getBtnRetMenu();
 	public JButton getBtnFinishOp();
-	public void addTableRow(Pair<Integer, String> oper, String descr, String detail, Pair<String, String> gain);
+	public void addTableRow(Integer num,  Pair<String, Pair<String, String>> price);
 	public void deleteTable();
 
 }
