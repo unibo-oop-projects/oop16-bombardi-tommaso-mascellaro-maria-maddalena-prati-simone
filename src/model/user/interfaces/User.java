@@ -30,8 +30,9 @@ public interface User {
     public void bookLesson(int numStudents, Season season, Instructor instructor);
     public void buySkiPass(int quantity, Skipass skipass, Season season);	
 	public void removeFromCart(int index) throws IllegalArgumentException;
-	public void printCartDetails();
 	public void emptyCart();
+	public Map<Integer, Pair<String, Pair<String, String>>> getCartDetails();
+	public String getCartTotalPrice();
 	
 	//PAYMENT
 	public boolean checkPayment(String owner, String code, String date, int cvc) throws IllegalArgumentException;

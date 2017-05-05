@@ -1,6 +1,7 @@
 package model.user;
 
 import java.text.DateFormat;
+import java.text.NumberFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -84,7 +85,7 @@ public class UserImpl extends DemoImpl implements User{
 		cart.put(this.count, new Pair<>(Operation.BUY, 
 				new Pair<>(obj.getObjectBuyPrice(quantity), obj.getObjectBuyPrice(1))));
 		cartDetails.put(this.count, new Pair<>(obj.getObjectBuyPrice(quantity), 
-				new Pair<>(" - Acquisto " + obj.getObjectDescription(), "Quantità : " + quantity)));
+				new Pair<>("Acquisto " + obj.getObjectDescription(), "Quantità : " + quantity)));
 		this.count++;
 	}
 	@Override
@@ -92,8 +93,7 @@ public class UserImpl extends DemoImpl implements User{
 		cart.put(this.count, new Pair<>(Operation.RENT, 
 				new Pair<>(obj.getObjectRentPrice(quantity, duration, season), obj.getObjectRentPrice(quantity, 1, season))));
 		cartDetails.put(this.count, new Pair<>(obj.getObjectRentPrice(quantity, duration, season), 
-				new Pair<>(" - Noleggio " + obj.getObjectDescription() + " per " + duration + " giorno/i" + 
-				" - Periodo : " + season.getSeasonDescription(), "Quantità : " + quantity)));
+				new Pair<>("Noleggio " + obj.getObjectDescription(), "Quantità : " + quantity + " Numero Giorni : " + duration)));
 		this.count++;
 	}
 	@Override
@@ -101,8 +101,7 @@ public class UserImpl extends DemoImpl implements User{
 		cart.put(this.count, new Pair<>(Operation.STORAGE, 
 				new Pair<>(obj.getObjectStoragePrice(numObj, duration), (double)duration)));
 		cartDetails.put(this.count, new Pair<>(obj.getObjectStoragePrice(numObj, duration), 
-				new Pair<>(" - Deposito " + obj.getObjectDescription() + " per " + duration + " giorno/i",
-				"Quantità : " + numObj)));
+				new Pair<>("Deposito " + obj.getObjectDescription(), "Quantità : " + numObj + " Numero Giorni : " + duration)));
 		this.count++;
 	}
 	@Override
@@ -110,8 +109,7 @@ public class UserImpl extends DemoImpl implements User{
 		cart.put(this.count, new Pair<>(Operation.INSTRUCTOR, 
 				new Pair<>(instructor.getInstructorPrice(numStudents, season), instructor.getDuration())));
 		cartDetails.put(this.count, new Pair<>(instructor.getInstructorPrice(numStudents, season), 
-				new Pair<>(" - Lezione con " + instructor.getInstructorDescription() + 
-				" - Periodo : " + season.getSeasonDescription(), "Numero studenti : " + numStudents)));
+				new Pair<>("Lezione con " + instructor.getInstructorDescription(), "Numero studenti : " + numStudents)));
 		this.count++;
 	}
 	@Override
@@ -119,8 +117,7 @@ public class UserImpl extends DemoImpl implements User{
 		cart.put(this.count, new Pair<>(Operation.SKIPASS, 
 				new Pair<>(skipass.getSkipassPrice(quantity, season), skipass.getDuration())));
 		cartDetails.put(this.count, new Pair<>(skipass.getSkipassPrice(quantity, season), 
-				new Pair<>(" - Acquisto Skipass per " + skipass.getSkipassDescription() + 
-				" - Periodo : " + season.getSeasonDescription(), "Quantità : " + quantity)));
+				new Pair<>("Acquisto Skipass per " + skipass.getSkipassDescription(), "Quantità : " + quantity)));
 		this.count++;
 	}
 	@Override
@@ -137,23 +134,28 @@ public class UserImpl extends DemoImpl implements User{
 			throw new IllegalArgumentException();
 		}
 	}
-	@Override
-	public void printCartDetails() {
-		for (int i : cartDetails.keySet()) {
-			System.out.println(i + cartDetails.get(i).getY().getX() + " - Price = " + cartDetails.get(i).getX());
-			System.out.println(cartDetails.get(i).getY().getY());
-		}
-	}
 	public Map<Integer, Pair<Operation, Pair<Double, Double>>> getCart() {
 		return cart;
 	}
-	public Map<Integer, Pair<Double, Pair<String, String>>> getCartDetails() {
-		return cartDetails;
+	public Map<Integer, Pair<String, Pair<String, String>>> getCartDetails() {
+		Map<Integer, Pair<String, Pair<String, String>>> cd = new HashMap<>();
+		for(final int i : this.cartDetails.keySet()) {
+			cd.put(i, new Pair<>(this.round(this.cartDetails.get(i).getX()), this.cartDetails.get(i).getY()));
+		}
+		return cd;
 	}
 	@Override
 	public void emptyCart() {
+		this.count = 1;
 		this.cart.clear();
 		this.cartDetails.clear();
+	}
+	public String getCartTotalPrice() {
+		double totalPrice = 0;
+		for(final int i : this.cartDetails.keySet()) {
+			totalPrice = totalPrice + this.cartDetails.get(i).getX();
+		}
+		return this.round(totalPrice);
 	}
 	
 	//PAGAMENTO
@@ -201,5 +203,13 @@ public class UserImpl extends DemoImpl implements User{
             }
         } 
 		return false;
+	}
+
+//ARROTONDAMENTO PREZZI
+	private String round (double num) {
+		NumberFormat numForm = NumberFormat.getInstance();
+		numForm.setMaximumFractionDigits(2);
+		numForm.setMinimumFractionDigits(2);
+		return numForm.format(num);
 	}
 }
