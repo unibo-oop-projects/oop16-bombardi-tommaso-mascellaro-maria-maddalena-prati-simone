@@ -26,15 +26,36 @@ public class UtilitiesImpl implements Check, Save {
 	public Optional<Integer> checkIndex (String num) {
 		return this.checkNumber(num, 1);
 	}
-	public Optional<Integer> checkCardCvc (String num) {
-		return this.checkNumber(num, 1, 999);
-	}
+    public Optional<String> checkName(String str) {
+     	boolean check=true;
+    	for(int i=0;i<str.length();i++) {
+    		char c=str.charAt(i);
+    		if(!Character.isLetter(c)) check=false;
+    	}
+    	if(str.isEmpty()||!check) return Optional.empty();
+    	else return Optional.of(str);
+    }
 	public Optional<String> checkUsers (String str) {
 		return this.checkString(str, 5, 8);
 	}
-	public Optional<Integer> checkCardDate (String num) {
-		return this.checkNumber(num, 7, 7);
-	}	
+    public Optional<String> checkCardOwner(String str) {
+     	boolean check=true;
+    	for(int i=0;i<str.length();i++) {
+    		char c=str.charAt(i);
+    		if(!Character.isLetter(c)&&!Character.isWhitespace(c)) check=false;
+    	}
+    	if(str.isEmpty()||!check) return Optional.empty();
+    	else return Optional.of(str);
+    }
+    public Optional<String> checkCardNumber(String str) {
+     	return this.checkString(str, 16, 16);
+    }
+	public Optional<Integer> checkCardCvc (String num) {
+		return this.checkNumber(num, 1, 999);
+	}
+	public Optional<String> checkCardDate (String str) {
+		return this.checkString(str, 7, 7);
+	}
  	private Optional<Integer> checkNumber (String num, int min, int max) {
 		Optional<Integer> op = Optional.empty();
 		if(this.checkInteger(num)) {
@@ -63,12 +84,12 @@ public class UtilitiesImpl implements Check, Save {
     }
 	private Optional<String> checkString (String str, int min, int max) {
 		Optional<String> op = Optional.empty();
-		if(this.checkChar(str)) {
+		if(this.checkString(str)) {
 			if(str.length()>=min&&str.length()<=max) op = Optional.of(str);
 		}
 		return op;
 	}
-    private boolean checkChar(String str) {
+    private boolean checkString(String str) {
         if (!str.isEmpty()&&!this.checkInteger(str)) return true;
         else return false;
     }
