@@ -13,6 +13,7 @@ public interface PanelAdminOne {
 	public JButton getBtnOperationUser();
 	public JButton getBtnOperationType();
 	public JButton getBtnOperationUserType();
+	public JButton getBtnLogout();
     public void setLabel(Pair<String, String> gain);
 
 
