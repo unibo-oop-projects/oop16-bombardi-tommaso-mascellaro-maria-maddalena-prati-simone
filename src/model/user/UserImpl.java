@@ -75,6 +75,7 @@ public class UserImpl extends DemoImpl implements User{
 		}
 		this.currentUser = Optional.empty();
 		this.emptyCart();
+		this.count = 1;
 		return completedOps;
 	}
 	
@@ -135,13 +136,6 @@ public class UserImpl extends DemoImpl implements User{
 			this.count--;
 		} else {
 			throw new IllegalArgumentException();
-		}
-	}
-	@Override
-	public void printCartDetails() {
-		for (int i : cartDetails.keySet()) {
-			System.out.println(i + cartDetails.get(i).getY().getX() + " - Price = " + cartDetails.get(i).getX());
-			System.out.println(cartDetails.get(i).getY().getY());
 		}
 	}
 	public Map<Integer, Pair<Operation, Pair<Double, Double>>> getCart() {
