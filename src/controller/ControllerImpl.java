@@ -217,7 +217,7 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 		this.mu.emptyCart();
 	}
 	public void pay(String owner, String number, String date, String cvc) {
-		if(this.checkCardOwner(owner).isPresent()&&this.checkCardNumber(number).isPresent()&&
+		if(this.checkName(owner).isPresent()&&this.checkCardNumber(number).isPresent()&&
 				this.checkCardDate(date).isPresent()&&this.checkCardCvc(cvc).isPresent()) {
 			this.mu.checkPayment(owner, number, date, this.checkCardCvc(cvc).get());
 		}
