@@ -10,9 +10,8 @@ public interface Check {
 	public Optional<Integer> checkIndex (String num);
     public Optional<String> checkName(String str);
 	public Optional<String> checkUsers (String str);
-    public Optional<String> checkCardOwner(String str);
     public Optional<String> checkCardNumber(String str);
-	public Optional<Integer> checkCardCvc (String num);
 	public Optional<String> checkCardDate (String num);
+	public Optional<Integer> checkCardCvc (String num);
 	
 }
