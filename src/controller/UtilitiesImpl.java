@@ -15,60 +15,53 @@ public class UtilitiesImpl implements Check, Save {
 
 	//CHECK FUNCTIONS	
 	public Optional<Integer> checkObjects (String num) {
-		return this.checkNumber(num, 1, 10);
+		return this.checkNumber(num, 10);
 	}
 	public Optional<Integer> checkDays (String num) {
-		return this.checkNumber(num, 1, 20);
+		return this.checkNumber(num, 20);
 	}
 	public Optional<Integer> checkStudents (String num) {
-		return this.checkNumber(num, 1, 4);
+		return this.checkNumber(num, 4);
 	}
 	public Optional<Integer> checkIndex (String num) {
-		return this.checkNumber(num, 1);
+		return this.checkNumber(num);
 	}
     public Optional<String> checkName(String str) {
+     	int charCount=0;
      	boolean check=true;
     	for(int i=0;i<str.length();i++) {
     		char c=str.charAt(i);
-    		if(!Character.isLetter(c)) check=false;
+    		if(Character.isLetter(c)) charCount++;
+    		else {
+    			if(!Character.isSpaceChar(c)) check=false;
+    		}
     	}
-    	if(str.isEmpty()||!check) return Optional.empty();
+    	if(charCount<3||check) return Optional.empty();
     	else return Optional.of(str);
     }
 	public Optional<String> checkUsers (String str) {
 		return this.checkString(str, 5, 8);
 	}
-    public Optional<String> checkCardOwner(String str) {
-     	boolean check=true;
-    	for(int i=0;i<str.length();i++) {
-    		char c=str.charAt(i);
-    		if(!Character.isLetter(c)&&!Character.isWhitespace(c)) check=false;
-    	}
-    	if(str.isEmpty()||!check) return Optional.empty();
-    	else return Optional.of(str);
-    }
     public Optional<String> checkCardNumber(String str) {
-     	return this.checkString(str, 16, 16);
+     	return this.checkLength(str, 16, 16);
     }
-	public Optional<Integer> checkCardCvc (String num) {
-		return this.checkNumber(num, 1, 999);
-	}
 	public Optional<String> checkCardDate (String str) {
-		return this.checkString(str, 7, 7);
+		return this.checkLength(str, 7, 7);
 	}
- 	private Optional<Integer> checkNumber (String num, int min, int max) {
+	public Optional<Integer> checkCardCvc (String num) {
+		return this.checkNumber(num, 999);
+	}
+ 	private Optional<Integer> checkNumber (String num, int max) {
+ 		if(this.checkNumber(num).isPresent()){
+ 			if(this.checkNumber(num).get()>max) return Optional.empty();
+ 		}
+ 		return this.checkNumber(num);
+	}
+ 	private Optional<Integer> checkNumber (String num) {
 		Optional<Integer> op = Optional.empty();
 		if(this.checkInteger(num)) {
 			Integer val = new Integer(num);
-			if(val>=min&&val<=max) op = Optional.of(val);	
-		}
-		return op;
-	}
- 	private Optional<Integer> checkNumber (String num, int min) {
-		Optional<Integer> op = Optional.empty();
-		if(this.checkInteger(num)) {
-			Integer val = new Integer(num);
-			if(val>=min) op = Optional.of(val);	
+			if(val>=1) op = Optional.of(val);	
 		}
 		return op;
  	}
@@ -83,16 +76,13 @@ public class UtilitiesImpl implements Check, Save {
         }
     }
 	private Optional<String> checkString (String str, int min, int max) {
-		Optional<String> op = Optional.empty();
-		if(this.checkString(str)) {
-			if(str.length()>=min&&str.length()<=max) op = Optional.of(str);
-		}
-		return op;
+		if(!str.isEmpty()&&!this.checkInteger(str)) return this.checkLength(str, min, max);
+		else return Optional.empty();
 	}
-    private boolean checkString(String str) {
-        if (!str.isEmpty()&&!this.checkInteger(str)) return true;
-        else return false;
-    }
+	private Optional<String> checkLength (String str, int min, int max) {
+		if(str.length()>=min&&str.length()<=max) return Optional.of(str);
+		else return Optional.empty();
+	}
     
     //SAVE FUNCTIONS
     public File createFile(File f) {
