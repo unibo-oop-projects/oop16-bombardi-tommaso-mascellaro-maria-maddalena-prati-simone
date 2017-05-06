@@ -36,7 +36,7 @@ public class UtilitiesImpl implements Check, Save {
     			if(!Character.isSpaceChar(c)) check=false;
     		}
     	}
-    	if(charCount<3||check) return Optional.empty();
+    	if(charCount<3||!check) return Optional.empty();
     	else return Optional.of(str);
     }
 	public Optional<String> checkUsers (String str) {
