@@ -1,6 +1,7 @@
 package controller.interfaces;
 
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 
 import model.admin.Pair;
@@ -16,8 +17,10 @@ public interface Controller {
 	//AUTENTICAZIONE UTENTI E PROPRIETARI
 	public void loginAdmin (String username, String password) throws IllegalArgumentException;
 	public void logoutAdmin();
-	public boolean isAdminLogged();
+	public Optional<String> getCurrentAdmin();
 	public void loginUser (String username, String password) throws IllegalArgumentException;
+	public void logoutUser();
+	public Optional<String> getCurrentUser();
 	
 	//VISUALIZZAZIONE DI TUTTI I TIPI
 	public Set<Object1> getBuyObjects();
