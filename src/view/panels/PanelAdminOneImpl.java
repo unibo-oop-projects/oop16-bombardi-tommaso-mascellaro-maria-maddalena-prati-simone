@@ -14,6 +14,7 @@ public class PanelAdminOneImpl extends JPanel implements PanelAdminOne{
 
 	private static final long serialVersionUID = 1L;
 	private final JLabel title;
+	private final JLabel labNameAmm;
 	private JLabel labgain;
 	private JLabel labgain1;
 	private final JButton btnRetMenu;
@@ -26,9 +27,14 @@ public class PanelAdminOneImpl extends JPanel implements PanelAdminOne{
 	
     public PanelAdminOneImpl() {
     	
+    	this.labNameAmm = new JLabel ();
+    	this.labNameAmm.setBounds((int)(FrameSize.WIDTH.getValue()/15), (int)(FrameSize.HEIGHT.getValue()/45), (int)(FrameSize.WIDTH.getValue()/1.5), FrameSize.HEIGHT.getValue()/10);
+		this.labNameAmm.setFont(new Font("Tahoma", Font.PLAIN, FrameSize.WIDTH.getValue()/35));
+		this.add(labNameAmm);
+    	
     	this.title = new JLabel ("Scegli cosa visualizzare:");
-    	this.title.setBounds((int)(FrameSize.WIDTH.getValue()/15), (int)(FrameSize.HEIGHT.getValue()/20), (int)(FrameSize.WIDTH.getValue()/1.5), FrameSize.HEIGHT.getValue()/10);
-		this.title.setFont(new Font("Tahoma", Font.PLAIN, FrameSize.WIDTH.getValue()/20));
+    	this.title.setBounds((int)(FrameSize.WIDTH.getValue()/15), (int)(FrameSize.HEIGHT.getValue()/15), (int)(FrameSize.WIDTH.getValue()/1.5), FrameSize.HEIGHT.getValue()/10);
+		this.title.setFont(new Font("Tahoma", Font.PLAIN, FrameSize.WIDTH.getValue()/35));
 		this.add(title);
         
     	this.btnAllOperation = new JButton("Tutte le operazioni");
@@ -62,11 +68,11 @@ public class PanelAdminOneImpl extends JPanel implements PanelAdminOne{
 		this.labgain1.setFont(new Font("Tahoma", Font.PLAIN, FrameSize.WIDTH.getValue()/30));
 		this.add(labgain1);
 		
-    	this.btnRetMenu = new JButton("Torna al Menù");
+    	this.btnRetMenu = new JButton("Torna al menù");
 		this.btnRetMenu.setBounds((int)(FrameSize.WIDTH.getValue()/1.5), (int)(FrameSize.HEIGHT.getValue()/1.3), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
 		this.add(btnRetMenu);
 		
-		this.btnLogout = new JButton("LogOut");
+		this.btnLogout = new JButton("Logout");
 		this.btnLogout.setBounds((int)(FrameSize.WIDTH.getValue()/2.5), (int)(FrameSize.HEIGHT.getValue()/1.3), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
 		this.add(btnLogout);
 		
@@ -82,6 +88,10 @@ public class PanelAdminOneImpl extends JPanel implements PanelAdminOne{
 		this.labgain1.setText("Guadagno totale del negozio:"+gain.getY());
     	
 	}
+    
+    public void addLabelAmm (String name){
+    	this.labNameAmm.setText("Benvenuto "+name);
+    }
       
 	@Override
 	public JPanel getPanelAdminOne() {

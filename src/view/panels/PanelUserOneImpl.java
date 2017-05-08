@@ -32,27 +32,28 @@ public class PanelUserOneImpl extends JPanel implements PanelUserOne {
 		labelImg = new JLabel(img);
 		this.labelImg.setBounds(0, 0, FrameSize.WIDTH.getValue(), FrameSize.HEIGHT.getValue());
 		
-		this.btnRent = new JButton ("NOLEGGIO");
-		this.btnRent.setBounds(FrameSize.WIDTH.getValue()/20, (int)(FrameSize.HEIGHT.getValue()/20), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
-		this.labelImg.add(btnRent);
 		
-		this.btnBuy = new JButton ("ACQUISTI");
-		this.btnBuy.setBounds(FrameSize.WIDTH.getValue()/20, (int)(FrameSize.HEIGHT.getValue()/5), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
+		this.btnBuy = new JButton ("ACQUISTO");
+		this.btnBuy.setBounds(FrameSize.WIDTH.getValue()/20, (int)(FrameSize.HEIGHT.getValue()/20), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
 		this.labelImg.add(btnBuy);
 		
+		this.btnRent = new JButton ("NOLEGGIO");
+		this.btnRent.setBounds(FrameSize.WIDTH.getValue()/2, (int)(FrameSize.HEIGHT.getValue()/20), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
+		this.labelImg.add(btnRent);
+		
 		this.btnSkipass = new JButton ("SKIPASS");
-		this.btnSkipass.setBounds(FrameSize.WIDTH.getValue()/20, (int)(FrameSize.HEIGHT.getValue()/2.8), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
+		this.btnSkipass.setBounds(FrameSize.WIDTH.getValue()/20, (int)(FrameSize.HEIGHT.getValue()/5), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
 		this.labelImg.add(btnSkipass);
 		
 		this.btnStorage = new JButton ("DEPOSITO");
-		this.btnStorage.setBounds(FrameSize.WIDTH.getValue()/2, (int)(FrameSize.HEIGHT.getValue()/20), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
+		this.btnStorage.setBounds(FrameSize.WIDTH.getValue()/2, (int)(FrameSize.HEIGHT.getValue()/5), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
 		this.labelImg.add(btnStorage);
 		
 		this.btnInstructor = new JButton ("MAESTRO");
-		this.btnInstructor.setBounds(FrameSize.WIDTH.getValue()/2, (int)(FrameSize.HEIGHT.getValue()/5), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
+		this.btnInstructor.setBounds(FrameSize.WIDTH.getValue()/20, (int)(FrameSize.HEIGHT.getValue()/2.8), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
 		this.labelImg.add(btnInstructor);
 		
-		this.btnTornaMenu = new JButton ("Torna al Menù");
+		this.btnTornaMenu = new JButton ("Torna al menù");
 		this.btnTornaMenu.setBounds((int)(FrameSize.WIDTH.getValue()/1.8), (int)(FrameSize.HEIGHT.getValue()/1.3), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
 		this.labelImg.add(btnTornaMenu);
 		
