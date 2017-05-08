@@ -174,7 +174,7 @@ public class UserImpl extends DemoImpl implements User{
 	
 	//PAGAMENTO
 	@Override
-	public boolean checkPayment(String owner, String code, String date, int cvc) {
+	public boolean checkPayment(String code, String date) {
 		if(this.checkDate(date) && this.checkCardCode(code)) {
 			return true;
 		} else {
