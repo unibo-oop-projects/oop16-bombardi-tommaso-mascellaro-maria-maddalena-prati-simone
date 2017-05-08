@@ -1,9 +1,6 @@
 package model.user;
 
-import java.text.DateFormat;
 import java.text.NumberFormat;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.HashMap;
 import java.util.Map;
@@ -184,25 +181,30 @@ public class UserImpl extends DemoImpl implements User{
 		return false;
 	}
 	private boolean checkDate(String date){
-		DateFormat df = new SimpleDateFormat("MM/yyyy");
-        Calendar expireDate = Calendar.getInstance();
-        Calendar today = Calendar.getInstance();
-
-        try {
-            expireDate.setTime(df.parse(date));
-        } catch (ParseException e) {
-            return false;
-        }
-       
-        if ((expireDate.get(Calendar.MONTH) <= 12) && (expireDate.get(Calendar.MONTH) > 0)) {
-            if ((expireDate.get(Calendar.YEAR) > today.get(Calendar.YEAR))) {
-                return true;
-            } else if ((expireDate.get(Calendar.YEAR) == today.get(Calendar.YEAR))) {
-                if ((expireDate.get(Calendar.MONTH) >= today.get(Calendar.MONTH))) {
-                    return true;
-                }
-            }
-        } 
+		final String expireMonth = date.substring(0, 2);
+		final String expireYear = date.substring(3, 7);
+		int month = 0;
+		int year = 0;
+		Calendar today = Calendar.getInstance();
+		
+		if(date.substring(2, 3).equals("/")) {
+			try {
+				month = Integer.parseInt(expireMonth);
+		        year = Integer.parseInt(expireYear);
+			} catch (NumberFormatException e) {}
+			if(month == 0 || year == 0) {
+				return false;  
+			} 
+			if ((month <= 12) && (month > 0)) {
+				if (year > today.get(Calendar.YEAR)) {
+					return true;
+				} else if (year == today.get(Calendar.YEAR)) {
+					if (month >= today.get(Calendar.MONTH)) {
+						return true;
+					}
+				}
+			}
+		}
 		return false;
 	}
 
