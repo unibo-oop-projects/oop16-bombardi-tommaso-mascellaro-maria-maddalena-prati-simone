@@ -1,11 +1,9 @@
 package model.admin;
 
 import java.text.NumberFormat;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -21,26 +19,31 @@ import model.admin.interfaces.Admin;
 
 public class AdminImpl extends DemoImpl implements Admin {
 
-	private Optional<String> currentAdmin;
-	private final List<Pair<String, String>> admins;
+	private Optional<Pair<String, String>> currentAdmin;
+	private final Map<Pair<String, String>, Pair<String, String>> admins;
 	private final Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> operations;
 
 	public AdminImpl() {
 		this.currentAdmin=Optional.empty();
-		this.admins=new ArrayList<>(this.demoAdmins());
+		this.admins=new HashMap<>(this.demoAdmins());
 		this.operations=new HashMap<>(this.demoOperations());
 	}	
 	
 	//AUTENTICAZIONE PROPRIETARI
 	public void loginAdmin (String username, String password) {
-		if(this.admins.contains(new Pair<String, String>(username, password))) this.currentAdmin=Optional.of(username);
+		if(this.admins.keySet().contains(new Pair<String, String>(username, password))) {
+			this.currentAdmin=Optional.of(new Pair<String, String>(username, password));
+		}
 		else throw new UnsupportedOperationException();
 	}
 	public void logoutAdmin() {
 		this.currentAdmin=Optional.empty();
 	}
-	public boolean isAdminLogged() {
-		return this.currentAdmin.isPresent();
+	public Optional<String> getCurrentAdmin() {
+		if(this.currentAdmin.isPresent()) {
+			return Optional.of(this.admins.get(this.currentAdmin.get()).getX()+" "+this.admins.get(this.currentAdmin.get()).getY());
+		}
+		else return Optional.empty();
 	}
 	
 	//VISUALIZZAZIONE ARTICOLI DISPONIBILI
