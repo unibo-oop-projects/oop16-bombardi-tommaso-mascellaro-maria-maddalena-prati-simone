@@ -1,6 +1,7 @@
 package model.user.interfaces;
 
 import java.util.Map;
+import java.util.Optional;
 
 import model.admin.Pair;
 import model.admin.enums.Instructor;
@@ -18,6 +19,8 @@ public interface User {
 	//USER LOGIN
 	public void register(String username, String password, String name, String surname) throws IllegalStateException;
     public void checkLogin(String username, String password) throws UnsupportedOperationException;
+    public Optional<String> getLoggedUserName();
+    public void logout();
     
     //MEMORIZZAZIONE UTENTI
     public void addUsers(Map<Pair<String, String>, Pair<String, String>> users);
