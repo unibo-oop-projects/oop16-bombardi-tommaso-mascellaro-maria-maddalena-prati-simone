@@ -1,6 +1,7 @@
 package model.admin.interfaces;
 
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 
 import model.admin.Pair;
@@ -16,7 +17,7 @@ public interface Admin {
 	//AUTENTICAZIONE PROPRIETARI
 	public void loginAdmin (String username, String password) throws UnsupportedOperationException;
 	public void logoutAdmin();
-	public boolean isAdminLogged();
+	public Optional<String> getCurrentAdmin();
 	
 	//VISUALIZZAZIONE ARTICOLI DISPONIBILI
 	public Set<Object1> getBuyObjects();

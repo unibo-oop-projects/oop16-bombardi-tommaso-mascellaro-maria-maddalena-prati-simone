@@ -3,6 +3,7 @@ package controller;
 import java.io.File;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 
 import controller.interfaces.Controller;
@@ -85,15 +86,21 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 	}
 	public void logoutAdmin() {
 		this.ma.logoutAdmin();
-	}
-	public boolean isAdminLogged() {
-		return this.ma.isAdminLogged();
+	}	
+	public Optional<String> getCurrentAdmin() {
+		return this.ma.getCurrentAdmin();
 	}
 	public void loginUser (String username, String password) {
 		if(this.checkUsers(username).isPresent()&&this.checkUsers(password).isPresent()) {
 			this.mu.checkLogin(username, password);
 		}
 		else throw new IllegalArgumentException();
+	}
+	public void logoutUser() {
+		this.mu.logout();
+	}
+	public Optional<String> getCurrentUser() {
+		return this.mu.getLoggedUserName();
 	}
 	
 	//VISUALIZZAZIONE DI TUTTI I TIPI
@@ -202,10 +209,16 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 	
 	//GESTIONE E VISUALIZZAZIONE DEL CARRELLO
 	public Map<Integer, Pair<String, Pair<String, String>>> getCart() {
+		Map<Integer, Pair<String, Pair<String, String>>> cart=new HashMap<>();
+		for(int num : this.mu.getCartDetails().keySet()) {
+			cart.put(num, new Pair<String, Pair<String, String>>
+				(this.mu.getCartDetails().get(num).getX()+" €", this.mu.getCartDetails().get(num).getY()));
+		}
+		
 		return this.mu.getCartDetails();
 	}
 	public String getCartPrice() {
-		return this.mu.getCartTotalPrice();
+		return this.mu.getCartTotalPrice()+" €";
 	}
 	public void removeOperation(String index) {
 		if(this.checkIndex(index).isPresent()) {
@@ -219,7 +232,7 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 	public void pay(String owner, String number, String date, String cvc) {
 		if(this.checkName(owner).isPresent()&&this.checkCardNumber(number).isPresent()&&
 				this.checkCardDate(date).isPresent()&&this.checkCardCvc(cvc).isPresent()) {
-			this.mu.checkPayment(owner, number, date, this.checkCardCvc(cvc).get());
+			this.mu.checkPayment(number, date);
 		}
 		else throw new IllegalArgumentException();
 	}
