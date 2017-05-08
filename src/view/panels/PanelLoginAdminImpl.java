@@ -65,11 +65,11 @@ public class PanelLoginAdminImpl extends JPanel implements PanelLoginAdmin {
 		this.password.setBounds((int)(FrameSize.WIDTH.getValue()/2), (int)(FrameSize.HEIGHT.getValue()/3), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/20);
 		this.labelImg.add(password);		
 		
-		this.login = new JButton("LogIn");
+		this.login = new JButton("Login");
 		this.login.setBounds((int)(FrameSize.WIDTH.getValue()/5), (int)(FrameSize.HEIGHT.getValue()/1.3), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
 		this.labelImg.add(login);
 		
-		this.btnReturnMenu = new JButton("torna al menù");
+		this.btnReturnMenu = new JButton("Torna al menù");
 		this.btnReturnMenu.setBounds((int)(FrameSize.WIDTH.getValue()/1.5), (int)(FrameSize.HEIGHT.getValue()/1.3), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
 		this.labelImg.add(btnReturnMenu);
 		

@@ -91,7 +91,7 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
 		this.labPrice.setFont(new Font("Tahoma",Font.PLAIN, FrameSize.WIDTH.getValue()/25));
 		this.add(labPrice);
 		
-		this.btnPrice = new JButton ("Calcola Prezzo");
+		this.btnPrice = new JButton ("Calcola prezzo");
 		this.btnPrice.setBounds((int)(FrameSize.WIDTH.getValue()/3.3), (int)(FrameSize.HEIGHT.getValue()/1.3), (int)(FrameSize.WIDTH.getValue()/4.5), FrameSize.HEIGHT.getValue()/10);
 		this.add(btnPrice);
 		

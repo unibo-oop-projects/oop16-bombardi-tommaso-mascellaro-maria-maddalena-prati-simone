@@ -1,6 +1,7 @@
 package view.panels;
 
 import java.awt.Color;
+import java.awt.Font;
 import java.awt.Image;
 import java.util.HashMap;
 import java.util.Map;
@@ -22,7 +23,7 @@ public class PanelRentImpl extends JPanel implements PanelRent{
 	private final JButton btnRetMenu;
 	private final JButton btnCart;
 	private Map<JButton, Object2> jbMap;
-	
+	private final JLabel title;
 	private final Color bluette;
 	private final ImageIcon imgCart;
 	
@@ -30,6 +31,10 @@ public class PanelRentImpl extends JPanel implements PanelRent{
 		this.ci = new ControllerImpl();
     	this.jbMap = new HashMap<>();
     	
+    	this.title = new JLabel ("Scegli il prodotto che vuoi noleggiare");
+		this.title.setBounds((int)(FrameSize.WIDTH.getValue()/28), (int)(FrameSize.HEIGHT.getValue()/45), (int)(FrameSize.WIDTH.getValue()), FrameSize.HEIGHT.getValue()/10);
+		this.title.setFont(new Font("Tahoma",Font.PLAIN, FrameSize.WIDTH.getValue()/30));
+		this.add(title);
     	
     	int countCol = 0;
     	int countRig = 0;
@@ -39,8 +44,8 @@ public class PanelRentImpl extends JPanel implements PanelRent{
     		JLabel jl = new JLabel (obj.getObjectDescription());
     		Image scaledImage = icon.getImage().getScaledInstance(FrameSize.WIDTH.getValue()/7,(int)(FrameSize.HEIGHT.getValue()/5), Image.SCALE_DEFAULT);
     		icon.setImage(scaledImage);
-    		bt.setBounds(FrameSize.HEIGHT.getValue()/20+(FrameSize.WIDTH.getValue()/4*countCol), FrameSize.HEIGHT.getValue()/20+(int)((FrameSize.HEIGHT.getValue()/3.2*countRig)), FrameSize.WIDTH.getValue()/7, FrameSize.HEIGHT.getValue()/5);
-    		jl.setBounds(FrameSize.HEIGHT.getValue()/20+(FrameSize.WIDTH.getValue()/4*countCol),(int)(FrameSize.HEIGHT.getValue()/3.5)+(int)((FrameSize.HEIGHT.getValue()/3.2*countRig)), FrameSize.WIDTH.getValue()/7, FrameSize.HEIGHT.getValue()/40);
+    		bt.setBounds(FrameSize.HEIGHT.getValue()/20+(FrameSize.WIDTH.getValue()/4*countCol), FrameSize.HEIGHT.getValue()/8+(int)((FrameSize.HEIGHT.getValue()/3.2*countRig)), FrameSize.WIDTH.getValue()/7, FrameSize.HEIGHT.getValue()/5);
+    		jl.setBounds(FrameSize.HEIGHT.getValue()/20+(FrameSize.WIDTH.getValue()/4*countCol),(int)(FrameSize.HEIGHT.getValue()/2.8)+(int)((FrameSize.HEIGHT.getValue()/3.2*countRig)), FrameSize.WIDTH.getValue()/7, FrameSize.HEIGHT.getValue()/40);
     		this.jbMap.put(bt, obj);
     		this.add(bt);
     		this.add(jl);

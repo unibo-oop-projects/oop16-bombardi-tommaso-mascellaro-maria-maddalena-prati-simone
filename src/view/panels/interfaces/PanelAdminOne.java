@@ -15,6 +15,5 @@ public interface PanelAdminOne {
 	public JButton getBtnOperationUserType();
 	public JButton getBtnLogout();
     public void setLabel(Pair<String, String> gain);
-
-
+    public void addLabelAmm (String name);
 }

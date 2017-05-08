@@ -81,10 +81,68 @@ public class SkiCenterGUI extends JFrame  {
 		ap.setVisible(true);
 		rp.setVisible(false);
 	}
+	//stampa il carrello
 	private void printCart(){
 		for(Integer i : ci.getCart().keySet()) {
 			panelCartObj.addTableRow(i, ci.getCart().get(i));
+			panelCartObj.addLabelPrice(ci.getCartPrice());
+			panelCartObj.getBtnDeleteCart().setEnabled(true);
+			panelCartObj.getBtnDeleteOperation().setEnabled(true);
+			panelCartObj.getBtnFinishOp().setEnabled(true);
+			panelCartObj.getOp().setEnabled(true);
 		}
+		if(ci.getCart().keySet().isEmpty()){
+			panelCartObj.addLabelPrice("0,00 €");
+			panelCartObj.getBtnDeleteCart().setEnabled(false);
+			panelCartObj.getBtnDeleteOperation().setEnabled(false);
+			panelCartObj.getBtnFinishOp().setEnabled(false);
+			panelCartObj.getOp().setEnabled(false);
+		}
+	}
+	//disabilita
+	private void disableComp(){
+		panelPurchaseObj.getBtnPay().setEnabled(true);
+		panelPurchaseObj.getTextUser().setEnabled(false);
+		panelPurchaseObj.getTextUser2().setEnabled(false);
+		panelPurchaseObj.getTextPass().setEnabled(false);
+		panelPurchaseObj.getTextPass2().setEnabled(false);
+		panelPurchaseObj.getTextName().setEnabled(false);
+		panelPurchaseObj.getTextSurname().setEnabled(false);
+		panelPurchaseObj.getBtnLogin().setEnabled(false);
+		panelPurchaseObj.getBtnReg().setEnabled(false);
+		panelPurchaseObj.getTextCard().setEnabled(true);
+		panelPurchaseObj.getTextOwner().setEnabled(true);
+		panelPurchaseObj.getTextDate().setEnabled(true);
+		panelPurchaseObj.getTextCvc().setEnabled(true);
+	}
+	
+	private void enableComp(){
+		panelPurchaseObj.getBtnPay().setEnabled(false);
+		panelPurchaseObj.getTextUser().setEnabled(true);
+		panelPurchaseObj.getTextUser2().setEnabled(true);
+		panelPurchaseObj.getTextPass().setEnabled(true);
+		panelPurchaseObj.getTextPass2().setEnabled(true);
+		panelPurchaseObj.getTextName().setEnabled(true);
+		panelPurchaseObj.getTextSurname().setEnabled(true);
+		panelPurchaseObj.getBtnLogin().setEnabled(true);
+		panelPurchaseObj.getBtnReg().setEnabled(true);
+		panelPurchaseObj.getTextCard().setEnabled(false);
+		panelPurchaseObj.getTextOwner().setEnabled(false);
+		panelPurchaseObj.getTextDate().setEnabled(false);
+		panelPurchaseObj.getTextCvc().setEnabled(false);
+	}
+	
+	void setTextEmpty(){
+		panelPurchaseObj.getTextUser().setText("");
+		panelPurchaseObj.getTextUser2().setText("");
+		panelPurchaseObj.getTextPass().setText("");
+		panelPurchaseObj.getTextPass2().setText("");
+		panelPurchaseObj.getTextName().setText("");
+		panelPurchaseObj.getTextSurname().setText("");
+		panelPurchaseObj.getTextCard().setText("");
+		panelPurchaseObj.getTextDate().setText("");
+		panelPurchaseObj.getTextCvc().setText("");
+		panelPurchaseObj.getTextOwner().setText("");
 	}
 	 
 	public SkiCenterGUI() throws IOException {
@@ -401,7 +459,7 @@ public class SkiCenterGUI extends JFrame  {
 					ci.addInstructor(ore, panelInstructorObj.getNum(), s);
 	            	JOptionPane.showMessageDialog(null, "Prodotto aggiunto al carrello");
 				} catch(IllegalArgumentException exception) {
-					JOptionPane.showMessageDialog(null, "DATI NON CORRETTI");
+					JOptionPane.showMessageDialog(null, "Inserisci il numero di partecipanti corretto (1-4)");
 				}			
 			}			
 		});
@@ -417,7 +475,7 @@ public class SkiCenterGUI extends JFrame  {
 					ci.addSkipass(d, panelSkipassObj.getNum(), s);
 	            	JOptionPane.showMessageDialog(null, "Prodotto aggiunto al carrello");
 				} catch(IllegalArgumentException exception) {
-					JOptionPane.showMessageDialog(null, "DATI NON CORRETTI");
+					JOptionPane.showMessageDialog(null, "Inserisci il numero di skipass corretto (1-10)");
 				}
 			}
 		});
@@ -430,7 +488,7 @@ public class SkiCenterGUI extends JFrame  {
 					ci.addBuyObject(panelBuyDetailsObj.getObj().get(), panelBuyDetailsObj.getNumObj());
 	            	JOptionPane.showMessageDialog(null, "Prodotto aggiunto al carrello");
 				} catch(IllegalArgumentException exception) {
-					JOptionPane.showMessageDialog(null, "DATI NON CORRETTI");
+					JOptionPane.showMessageDialog(null, "Inserisci il numero di oggetti corretto (1-10)");
 				}
 			}
 		});
@@ -443,7 +501,7 @@ public class SkiCenterGUI extends JFrame  {
 					ci.addRentObject(panelRentDetailsObj.getObj().get(), panelRentDetailsObj.getNumObj(), panelRentDetailsObj.getNumDays(), ci.getSeason(panelRentDetailsObj.getSeason()));
 	            	JOptionPane.showMessageDialog(null, "Prodotto aggiunto al carrello");
 				} catch(IllegalArgumentException exception) {
-					JOptionPane.showMessageDialog(null, "DATI NON CORRETTI");
+					JOptionPane.showMessageDialog(null, "Inserisci i dati corretti");
 				}
 			}
 		});
@@ -456,16 +514,44 @@ public class SkiCenterGUI extends JFrame  {
 					ci.addStorage(panelStorageDetailsObj.getObj().get(), panelStorageDetailsObj.getNumObj(), panelStorageDetailsObj.getNumDays());
 	            	JOptionPane.showMessageDialog(null, "Prodotto aggiunto al carrello");
 				} catch(IllegalArgumentException exception) {
-					JOptionPane.showMessageDialog(null, "DATI NON CORRETTI");
+					JOptionPane.showMessageDialog(null, "Inserisci i dati corretti");
 				}
 			}
 		});
+		
+		//ELIMINA TUTTO IL CARRELLO
+		panelCartObj.getBtnDeleteCart().addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent arg0) {
+				ci.removeAllOperations();
+				panelCartObj.deleteTable();
+				panelCartObj.addLabelPrice("0,00 €");
+			}
+		});
+		//ELIMINA UN'OPERAZIONE
+		panelCartObj.getBtnDeleteOperation().addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent arg0) {
+				
+				try {
+					ci.removeOperation(panelCartObj.getOperationDelete());
+				}catch(IllegalArgumentException e) {
+					JOptionPane.showMessageDialog(null, "L'operazione inserita non è presente nel carrello");
+				}
+				panelCartObj.deleteTable();
+				printCart();
+				panelCartObj.getOp().setText("");
+			}
+		});
+		
 		//VAI ALLA PAGINA DI ACQUISTO CON LOGIN
 		panelCartObj.getBtnFinishOp().addActionListener(new ActionListener() {
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				//ci.completeOperations();
+				enableComp();
 				switchPanel(panelCartObj.getPanelCart(), panelPurchaseObj.getPanelPurchase());
 			}
 		});
@@ -474,6 +560,10 @@ public class SkiCenterGUI extends JFrame  {
 			@Override
 			public void actionPerformed(ActionEvent e) {
 				switchPanel(panelPurchaseObj.getPanelPurchase(), panelCartObj.getPanelCart());
+				enableComp();
+				setTextEmpty();
+				panelPurchaseObj.deleteLabel();
+
 			}
 		});
 		//LOGIN UTENTE REGISTRATO
@@ -494,19 +584,67 @@ public class SkiCenterGUI extends JFrame  {
 	            }
 				if(login) {
 					JOptionPane.showMessageDialog(null, "Login effettuato correttamente");
-					ci.completeOperations();
+					panelPurchaseObj.addLabel(ci.getCurrentUser().get());
+					disableComp();
+
 				}
-				panelLoginAdminObj.getUsername().setText("");
-				panelLoginAdminObj.getPassword().setText("");
 			}
 		});
 		//REGISTRAZIONE NUOVO UTENTE
-		
+		panelPurchaseObj.getBtnReg().addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				boolean login=true;
+				try{
+					ci.registerUser(panelPurchaseObj.getUser2(), panelPurchaseObj.getPass2(), panelPurchaseObj.getName(), panelPurchaseObj.getSurname());
+	            } catch (IllegalArgumentException exc) {
+	            	JOptionPane.showMessageDialog(null, "Le credenziali devono essere stringhe alfanumeriche (5-8 caratteri) e devi inserire un nome esistente");
+	            	login=false;
+	            } catch (IllegalStateException exc) {
+	            	JOptionPane.showMessageDialog(null, "Le credenziali inserite corrispondono a un altro utente già registrato");
+	            	login=false;
+	            } catch (UnsupportedOperationException exc) {
+	    			System.err.println("Utente non memorizzato correttamente su file");
+	    		}
+				
+				if(login) {
+					JOptionPane.showMessageDialog(null, "Registrazione effettuata correttamente");
+					disableComp();
+				}		
+			}
+		});
+		//PAGA
+		panelPurchaseObj.getBtnPay().addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent arg0) {
+				boolean pay = true;
+				try{
+					ci.pay(panelPurchaseObj.getOwner(), panelPurchaseObj.getCard(), panelPurchaseObj.getDate(), panelPurchaseObj.getCvc());
+				}catch(IllegalArgumentException exc){
+					pay=false;
+					JOptionPane.showMessageDialog(null, "Non è stata inserita una carta valida");
+				}
+				if (pay){
+					try {
+						ci.completeOperations();
+					} catch(IllegalArgumentException exc) {
+		    			System.err.println("Operazioni non memorizzate correttamente su file");
+					}
+					JOptionPane.showMessageDialog(null, "Pagamento effettuato con successo");
+					switchPanel(panelPurchaseObj.getPanelPurchase(), panelUserOneObj.getPanelUserOne());
+					panelCartObj.deleteTable();
+					setTextEmpty();
+					panelPurchaseObj.deleteLabel();
+				}
+			}
+		});
 		//////////////////////////////////PANNELLI AMMINISTRATORE////////////////////////////////
 		//VAI AL PANNELLO DI LOGIN AMMINISTRATORE
 		panelBasicObj.getBtnAdminPanel().addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				if (ci.isAdminLogged()){
+				if (ci.getCurrentAdmin().isPresent()){
 					switchPanel(panelBasicObj.getPanelWelcome(), panelAdminOneObj.getPanelAdminOne());
 				}else switchPanel(panelBasicObj.getPanelWelcome(), panelLoginAdminObj.getLoginAdminPanel());
 				
@@ -530,6 +668,7 @@ public class SkiCenterGUI extends JFrame  {
 					JOptionPane.showMessageDialog(null, "Login effettuato correttamente");
 					panelAdminOneObj.setLabel(ci.getTotalGain());
 					switchPanel(panelLoginAdminObj.getLoginAdminPanel(), panelAdminOneObj.getPanelAdminOne());
+					panelAdminOneObj.addLabelAmm(ci.getCurrentAdmin().get());
 				}
 				panelLoginAdminObj.getUsername().setText("");
 				panelLoginAdminObj.getPassword().setText("");
