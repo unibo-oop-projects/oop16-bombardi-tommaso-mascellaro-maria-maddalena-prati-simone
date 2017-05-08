@@ -38,5 +38,5 @@ public interface User {
 	public String getCartTotalPrice();
 	
 	//PAYMENT
-	public boolean checkPayment(String code, String date) throws IllegalArgumentException;
+	public void checkPayment(String code, String date) throws IllegalArgumentException;
 }

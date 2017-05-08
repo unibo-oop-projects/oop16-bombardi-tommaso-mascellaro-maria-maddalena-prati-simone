@@ -174,10 +174,8 @@ public class UserImpl extends DemoImpl implements User{
 	
 	//PAGAMENTO
 	@Override
-	public boolean checkPayment(String code, String date) {
-		if(this.checkDate(date) && this.checkCardCode(code)) {
-			return true;
-		} else {
+	public void checkPayment(String code, String date)  {
+		if(!this.checkDate(date) || !this.checkCardCode(code)) {
 			throw new IllegalArgumentException();
 		}
 	}
