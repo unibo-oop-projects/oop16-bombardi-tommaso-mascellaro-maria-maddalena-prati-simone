@@ -17,7 +17,7 @@ public class DemoImpl implements Demo {
 		Map<Pair<String, String>, Pair<String, String>> admins=new HashMap<>();
 		admins.put(new Pair<String, String>("tommi96", "96tommi"),  new Pair<String, String>("Tommaso", "Bombardi"));
 		admins.put(new Pair<String, String>("meri96", "96meri"),  new Pair<String, String>("Maria Maddalena", "Mascellaro"));
-		admins.put(new Pair<String, String>("simo96", "96simo"),  new Pair<String, String>("Simone", "Prato"));
+		admins.put(new Pair<String, String>("simo96", "96simo"),  new Pair<String, String>("Simone", "Prati"));
 		return admins;
 	}
 	
