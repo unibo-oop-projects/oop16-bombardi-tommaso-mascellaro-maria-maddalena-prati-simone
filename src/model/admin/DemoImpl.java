@@ -1,8 +1,6 @@
 package model.admin;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 import model.admin.enums.Instructor;
@@ -15,11 +13,11 @@ import model.admin.interfaces.Demo;
 
 public class DemoImpl implements Demo {
 	
-	public List<Pair<String, String>> demoAdmins() {
-		List<Pair<String, String>> admins=new ArrayList<>();
-		admins.add(new Pair<String, String>("tommi96", "96tommi"));
-		admins.add(new Pair<String, String>("meri96", "96meri"));
-		admins.add(new Pair<String, String>("simo96", "96simo"));
+	public Map<Pair<String, String>, Pair<String, String>> demoAdmins() {
+		Map<Pair<String, String>, Pair<String, String>> admins=new HashMap<>();
+		admins.put(new Pair<String, String>("tommi96", "96tommi"),  new Pair<String, String>("Tommaso", "Bombardi"));
+		admins.put(new Pair<String, String>("meri96", "96meri"),  new Pair<String, String>("Maria Maddalena", "Mascellaro"));
+		admins.put(new Pair<String, String>("simo96", "96simo"),  new Pair<String, String>("Simone", "Prato"));
 		return admins;
 	}
 	
