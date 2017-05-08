@@ -94,7 +94,7 @@ public class PanelSkipassImpl extends JPanel implements PanelSkipass {
 		this.btnAddCart.setBounds((int)(FrameSize.WIDTH.getValue()/20), (int)(FrameSize.HEIGHT.getValue()/1.3), (int)(FrameSize.WIDTH.getValue()/4.5), FrameSize.HEIGHT.getValue()/10);
 		this.add(btnAddCart);
 		
-		this.btnPrice = new JButton ("Calcola Prezzo");
+		this.btnPrice = new JButton ("Calcola prezzo");
 		this.btnPrice.setBounds((int)(FrameSize.WIDTH.getValue()/3.3), (int)(FrameSize.HEIGHT.getValue()/1.3), (int)(FrameSize.WIDTH.getValue()/4.5), FrameSize.HEIGHT.getValue()/10);
 		this.add(btnPrice);
 		
