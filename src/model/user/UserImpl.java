@@ -24,8 +24,8 @@ public class UserImpl extends DemoImpl implements User{
 	private int count = 1; 
 	//UTENTE
 	private Map<Pair<String, String>, Pair<String, String>> users;
-	private Optional<String> currentUser = Optional.empty();
-	
+	private Optional<Pair<String, String>> currentUser = Optional.empty();
+
 	public UserImpl(){
 		this.users = new HashMap<>(this.demoUsers());
 	}
@@ -49,18 +49,32 @@ public class UserImpl extends DemoImpl implements User{
 		for (Pair<String, String> p : users.keySet()) {
 			if (username.equals(p.getX()) && password.equals(p.getY())) {
 					//LOGIN OK
-					this.currentUser = Optional.of(username);
+					this.currentUser = Optional.of(new Pair<>(username, password));
 					login=true;
 				} 
 		}
 		if(!login) throw new UnsupportedOperationException();
 	}
+	@Override
+	public Optional<String> getLoggedUserName() {
+		if(this.currentUser.isPresent()) {
+			return Optional.of(this.users.get(this.currentUser.get()).getX() + " " + this.users.get(this.currentUser.get()).getY());
+		} 
+		return Optional.empty();
+	}
+	@Override
+    public void logout() {
+    	this.currentUser = Optional.empty();
+    }
+	
 	//MEMORIZZAZIONE UTENTI
+    @Override
 	public void addUsers(Map<Pair<String, String>, Pair<String, String>> users) {
 		for(Pair<String, String> p : users.keySet()) {
 			if(!this.getUsers().containsKey(p)) this.users.put(p, users.get(p));
 		}
 	}
+    @Override
 	public Map<Pair<String, String>, Pair<String, String>> getUsers() {
 		return users;
 	}
@@ -70,7 +84,7 @@ public class UserImpl extends DemoImpl implements User{
 	public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> checkout(int savedOps) {
 		Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> completedOps = new HashMap<>();
 		for (int i : this.cart.keySet()) {
-			completedOps.put(new Pair<>(i+savedOps, this.currentUser.get()), this.cart.get(i));
+			completedOps.put(new Pair<>(i+savedOps, this.currentUser.get().getX()), this.cart.get(i));
 		}
 		this.currentUser = Optional.empty();
 		this.emptyCart();
@@ -135,6 +149,7 @@ public class UserImpl extends DemoImpl implements User{
 	public Map<Integer, Pair<Operation, Pair<Double, Double>>> getCart() {
 		return cart;
 	}
+	@Override
 	public Map<Integer, Pair<String, Pair<String, String>>> getCartDetails() {
 		Map<Integer, Pair<String, Pair<String, String>>> cd = new HashMap<>();
 		for(final int i : this.cartDetails.keySet()) {
@@ -148,6 +163,7 @@ public class UserImpl extends DemoImpl implements User{
 		this.cart.clear();
 		this.cartDetails.clear();
 	}
+	@Override
 	public String getCartTotalPrice() {
 		double totalPrice = 0;
 		for(final int i : this.cartDetails.keySet()) {
