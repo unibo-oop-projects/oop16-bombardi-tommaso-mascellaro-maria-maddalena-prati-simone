@@ -49,7 +49,10 @@ public class UtilitiesImpl implements Check, Save {
 		return this.checkLength(str, 7, 7);
 	}
 	public Optional<Integer> checkCardCvc (String num) {
-		return this.checkNumber(num, 999);
+		if(this.checkLength(num, 3, 3).isPresent()) {
+			return this.checkNumber(num, 999);
+		}
+		else return Optional.empty();		
 	}
  	private Optional<Integer> checkNumber (String num, int max) {
  		if(this.checkNumber(num).isPresent()){
