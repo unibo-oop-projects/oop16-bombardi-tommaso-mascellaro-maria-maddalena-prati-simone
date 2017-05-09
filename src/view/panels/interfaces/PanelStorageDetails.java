@@ -4,6 +4,7 @@ import java.util.Optional;
 
 import javax.swing.JButton;
 import javax.swing.JPanel;
+import javax.swing.JTextField;
 
 import model.admin.enums.Object2;
 
@@ -21,4 +22,7 @@ public interface PanelStorageDetails {
 	public void addDetails();
 	public void removeDetails();
 	public void setPriceLabel(String s);
+	public JTextField getTextDays();
+	public JTextField getTextNum();
+	public void removePriceLabel();
 }

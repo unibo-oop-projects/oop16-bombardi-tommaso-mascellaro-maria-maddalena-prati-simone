@@ -2,6 +2,7 @@ package view.panels.interfaces;
 
 import javax.swing.JButton;
 import javax.swing.JPanel;
+import javax.swing.JTextField;
 
 public interface PanelSkipass {
 	public JPanel getPanelSkipass();
@@ -11,6 +12,8 @@ public interface PanelSkipass {
 	public String getNum();
 	public String getDay();
 	public String getSeason();
+	public JTextField getTextNum();
+	public void removeLabel();
 
 
 }

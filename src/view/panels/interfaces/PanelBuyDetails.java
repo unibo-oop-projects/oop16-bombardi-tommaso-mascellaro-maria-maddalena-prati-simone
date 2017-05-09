@@ -4,7 +4,9 @@ package view.panels.interfaces;
 import java.util.Optional;
 
 import javax.swing.JButton;
+import javax.swing.JComboBox;
 import javax.swing.JPanel;
+import javax.swing.JTextField;
 
 import model.admin.enums.Object1;
 
@@ -21,5 +23,7 @@ public interface PanelBuyDetails {
 	public void addDetails();
 	public void removeDetails();
 	public void setPriceLabel(String s);
-	
+	public JTextField getTextNum();
+	public void removeLabel();
+	public JComboBox<String> getComboSize();
 }
