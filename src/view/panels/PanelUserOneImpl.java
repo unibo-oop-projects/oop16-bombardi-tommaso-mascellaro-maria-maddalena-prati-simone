@@ -26,7 +26,7 @@ public class PanelUserOneImpl extends JPanel implements PanelUserOne {
 	
 	public PanelUserOneImpl(){
 		
-		img = new ImageIcon("pictures/sfondo.jpg");
+		img = new ImageIcon(getClass().getResource("/pictures/sfondo.jpg"));
 		Image scaledImage = img.getImage().getScaledInstance(FrameSize.WIDTH.getValue(), FrameSize.HEIGHT.getValue(), Image.SCALE_DEFAULT);
 		img.setImage(scaledImage);	
 		labelImg = new JLabel(img);
@@ -57,7 +57,7 @@ public class PanelUserOneImpl extends JPanel implements PanelUserOne {
 		this.btnTornaMenu.setBounds((int)(FrameSize.WIDTH.getValue()/1.8), (int)(FrameSize.HEIGHT.getValue()/1.3), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
 		this.labelImg.add(btnTornaMenu);
 		
-		imgCart = new ImageIcon("pictures/carrello.gif");
+		imgCart = new ImageIcon(getClass().getResource("/pictures/carrello.gif"));
     	this.btnCart = new JButton(imgCart);
 		Image scaledImages = imgCart.getImage().getScaledInstance(FrameSize.WIDTH.getValue()/12,(int)(FrameSize.HEIGHT.getValue()/10), Image.SCALE_DEFAULT);
 		

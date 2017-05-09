@@ -2,6 +2,7 @@ package view.panels.interfaces;
 
 import javax.swing.JButton;
 import javax.swing.JPanel;
+import javax.swing.JTextField;
 
 public interface PanelInstructor {
 	
@@ -12,8 +13,7 @@ public interface PanelInstructor {
 	public String getNum();
 	public String getInstructor();
 	public String getSeason();
-
-
-
+	public void removePriceLabel();
+	public JTextField getTextNum();
 
 }

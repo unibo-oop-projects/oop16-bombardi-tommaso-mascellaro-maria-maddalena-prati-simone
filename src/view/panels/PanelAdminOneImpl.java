@@ -13,7 +13,6 @@ import view.panels.interfaces.PanelAdminOne;
 public class PanelAdminOneImpl extends JPanel implements PanelAdminOne{
 
 	private static final long serialVersionUID = 1L;
-	private final JLabel title;
 	private final JLabel labNameAmm;
 	private JLabel labgain;
 	private JLabel labgain1;
@@ -28,32 +27,27 @@ public class PanelAdminOneImpl extends JPanel implements PanelAdminOne{
     public PanelAdminOneImpl() {
     	
     	this.labNameAmm = new JLabel ();
-    	this.labNameAmm.setBounds((int)(FrameSize.WIDTH.getValue()/15), (int)(FrameSize.HEIGHT.getValue()/45), (int)(FrameSize.WIDTH.getValue()/1.5), FrameSize.HEIGHT.getValue()/10);
-		this.labNameAmm.setFont(new Font("Tahoma", Font.PLAIN, FrameSize.WIDTH.getValue()/35));
+    	this.labNameAmm.setBounds((int)(FrameSize.WIDTH.getValue()/15), (int)(FrameSize.HEIGHT.getValue()/30), (int)(FrameSize.WIDTH.getValue()), FrameSize.HEIGHT.getValue()/10);
+		this.labNameAmm.setFont(new Font("Tahoma", Font.PLAIN, FrameSize.WIDTH.getValue()/25));
 		this.add(labNameAmm);
-    	
-    	this.title = new JLabel ("Scegli cosa visualizzare:");
-    	this.title.setBounds((int)(FrameSize.WIDTH.getValue()/15), (int)(FrameSize.HEIGHT.getValue()/15), (int)(FrameSize.WIDTH.getValue()/1.5), FrameSize.HEIGHT.getValue()/10);
-		this.title.setFont(new Font("Tahoma", Font.PLAIN, FrameSize.WIDTH.getValue()/35));
-		this.add(title);
         
-    	this.btnAllOperation = new JButton("Tutte le operazioni");
+    	this.btnAllOperation = new JButton("Visualizza tutte le operazioni");
 		this.btnAllOperation.setBounds((int)(FrameSize.WIDTH.getValue()/15), (int)(FrameSize.HEIGHT.getValue()/6), (int)(FrameSize.WIDTH.getValue()/1.2), (int)(FrameSize.HEIGHT.getValue()/15));
 		this.btnAllOperation.setFont(new Font("Tahoma", Font.PLAIN, FrameSize.WIDTH.getValue()/30));
 		this.btnAllOperation.setOpaque(true);
 		this.add(btnAllOperation);
 		
-		this.btnOperationType = new JButton("Operazioni per tipo");
+		this.btnOperationType = new JButton("Visualizza le operazioni per tipo");
 		this.btnOperationType.setBounds((int)(FrameSize.WIDTH.getValue()/15), (int)(FrameSize.HEIGHT.getValue()/3.6), (int)(FrameSize.WIDTH.getValue()/1.2), (int)(FrameSize.HEIGHT.getValue()/15));
 		this.btnOperationType.setFont(new Font("Tahoma", Font.PLAIN, FrameSize.WIDTH.getValue()/30));
 		this.add(btnOperationType);
 		
-		this.btnOperationUser = new JButton("Operazioni per utente");
+		this.btnOperationUser = new JButton("Visualizza le operazioni per utente");
 		this.btnOperationUser.setBounds((int)(FrameSize.WIDTH.getValue()/15), (int)(FrameSize.HEIGHT.getValue()/2.55), (int)(FrameSize.WIDTH.getValue()/1.2), (int)(FrameSize.HEIGHT.getValue()/15));
 		this.btnOperationUser.setFont(new Font("Tahoma", Font.PLAIN, FrameSize.WIDTH.getValue()/30));
 		this.add(btnOperationUser);
     	
-		this.btnOperationUserType = new JButton("Operazioni per utente e tipo");
+		this.btnOperationUserType = new JButton("Visualizza le operazioni per utente e per tipo");
 		this.btnOperationUserType.setBounds((int)(FrameSize.WIDTH.getValue()/15), (int)(FrameSize.HEIGHT.getValue()/2), (int)(FrameSize.WIDTH.getValue()/1.2), (int)(FrameSize.HEIGHT.getValue()/15));
 		this.btnOperationUserType.setFont(new Font("Tahoma", Font.PLAIN, FrameSize.WIDTH.getValue()/30));
 		this.add(btnOperationUserType);

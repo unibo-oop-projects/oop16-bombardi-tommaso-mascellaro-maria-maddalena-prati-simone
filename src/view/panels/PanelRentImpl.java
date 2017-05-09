@@ -60,7 +60,7 @@ public class PanelRentImpl extends JPanel implements PanelRent{
 		this.btnRetMenu.setBounds((int)(FrameSize.WIDTH.getValue()/1.8), (int)(FrameSize.HEIGHT.getValue()/1.25), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/10);
 		this.add(btnRetMenu);
 		
-		imgCart = new ImageIcon("pictures/carrello.gif");
+		imgCart = new ImageIcon(getClass().getResource("/pictures/carrello.gif"));
     	this.btnCart = new JButton(imgCart);
 		Image scaledImage = imgCart.getImage().getScaledInstance(FrameSize.WIDTH.getValue()/12,(int)(FrameSize.HEIGHT.getValue()/10), Image.SCALE_DEFAULT);
 		

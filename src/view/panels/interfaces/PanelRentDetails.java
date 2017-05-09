@@ -3,7 +3,9 @@ package view.panels.interfaces;
 import java.util.Optional;
 
 import javax.swing.JButton;
+import javax.swing.JComboBox;
 import javax.swing.JPanel;
+import javax.swing.JTextField;
 
 import model.admin.enums.Object2;
 
@@ -22,4 +24,9 @@ public interface PanelRentDetails {
 	public void addDetails();
 	public void removeDetails();
 	public void setPriceLabel(String s);
+	public void removePriceLabel();
+	public JTextField getTextDays();
+	public JTextField getTextNum();
+	public JComboBox<String> getComboSeason();
+	public JComboBox<String> getComboSize();
 }

@@ -120,25 +120,25 @@ public class PanelPurchaseImpl extends JPanel implements PanelPurchase {
 		this.surname.setBounds((int)(FrameSize.WIDTH.getValue()/1.5), (int)(FrameSize.HEIGHT.getValue()/3.6), FrameSize.WIDTH.getValue()/5, FrameSize.HEIGHT.getValue()/20);
 		this.add(surname);
 		
-		this.btnLogin = new JButton("LogIn");
+		this.btnLogin = new JButton("Login");
 		this.btnLogin.setBounds((int)(FrameSize.WIDTH.getValue()/5), (int)(FrameSize.HEIGHT.getValue()/2.9), FrameSize.WIDTH.getValue()/6, FrameSize.HEIGHT.getValue()/15);
 		this.add(btnLogin);
 
-		this.btnReg = new JButton("Registrati");
-		this.btnReg.setBounds((int)(FrameSize.WIDTH.getValue()/1.75), (int)(FrameSize.HEIGHT.getValue()/2.9), FrameSize.WIDTH.getValue()/6, FrameSize.HEIGHT.getValue()/15);
+		this.btnReg = new JButton("Registrati e accedi");
+		this.btnReg.setBounds((int)(FrameSize.WIDTH.getValue()/1.75), (int)(FrameSize.HEIGHT.getValue()/2.9), FrameSize.WIDTH.getValue()/4, FrameSize.HEIGHT.getValue()/15);
 		this.add(btnReg);
 		
 		this.btnRetMenu = new JButton("Pagina precedente");
-		this.btnRetMenu.setBounds((int)(FrameSize.WIDTH.getValue()/1.4), (int)(FrameSize.HEIGHT.getValue()/1.3), (int)(FrameSize.WIDTH.getValue()/4.5), FrameSize.HEIGHT.getValue()/10);
+		this.btnRetMenu.setBounds((int)(FrameSize.WIDTH.getValue()/1.55), (int)(FrameSize.HEIGHT.getValue()/1.25), (int)(FrameSize.WIDTH.getValue()/4.5), FrameSize.HEIGHT.getValue()/15);
 		this.add(btnRetMenu);
 		
 		this.labWelcome = new JLabel ();
-		this.labWelcome.setBounds((int)(FrameSize.WIDTH.getValue()/15), (int)(FrameSize.HEIGHT.getValue()/2.3), FrameSize.WIDTH.getValue()/2, FrameSize.HEIGHT.getValue()/20);
+		this.labWelcome.setBounds((int)(FrameSize.WIDTH.getValue()/15), (int)(FrameSize.HEIGHT.getValue()/2.3), FrameSize.WIDTH.getValue(), FrameSize.HEIGHT.getValue()/20);
 		this.labWelcome.setFont(new Font("Tahoma", Font.PLAIN, FrameSize.WIDTH.getValue()/35));
 		this.add(labWelcome);
 		
-		this.labPurchase = new JLabel ("Inserisci i dati per il pagamento");
-		this.labPurchase.setBounds((int)(FrameSize.WIDTH.getValue()/15), (int)(FrameSize.HEIGHT.getValue()/2), FrameSize.WIDTH.getValue()/2, FrameSize.HEIGHT.getValue()/20);
+		this.labPurchase = new JLabel ("Inserisci i dati della tua carta di credito per il pagamento");
+		this.labPurchase.setBounds((int)(FrameSize.WIDTH.getValue()/15), (int)(FrameSize.HEIGHT.getValue()/2), FrameSize.WIDTH.getValue(), FrameSize.HEIGHT.getValue()/20);
 		this.labPurchase.setFont(new Font("Tahoma", Font.PLAIN, FrameSize.WIDTH.getValue()/35));
 		this.labPurchase.setForeground(Color.RED);
 		this.add(labPurchase);
@@ -191,7 +191,7 @@ public class PanelPurchaseImpl extends JPanel implements PanelPurchase {
 	}
 
 	public void addLabel(String name){
-		this.labWelcome.setText("Benvenuto " + name );
+		this.labWelcome.setText("Benvenuto " + name + ", concludi il tuo acquisto");
 	}
 	public void deleteLabel(){
 		this.labWelcome.setText("");

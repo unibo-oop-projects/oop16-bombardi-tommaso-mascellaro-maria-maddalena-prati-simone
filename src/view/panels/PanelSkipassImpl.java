@@ -112,8 +112,11 @@ public class PanelSkipassImpl extends JPanel implements PanelSkipass {
 					price=ci.getSkipassPrice(sk, num, s);
 				} catch(IllegalArgumentException exception) {
 					exc=true;
-					JOptionPane.showMessageDialog(null, "IL NUMERO DI SKIPASS DEVE ESSERE COMPRESO TRA 1 E 10");
+					JOptionPane.showMessageDialog(null, "Il numero di skipass deve essere compreso tra 1 e 10");
 					labPrice.setText("");
+					quantity.setText("1");
+					listDays.setSelectedIndex(0);
+					listSeason.setSelectedIndex(0);
 				}
 				if(!exc) {
 					labPrice.setText(" Prezzo = "+price);
@@ -136,13 +139,24 @@ public class PanelSkipassImpl extends JPanel implements PanelSkipass {
 			}
 		});
 		
-		imgCart = new ImageIcon("pictures/carrello.gif");
+		imgCart = new ImageIcon(getClass().getResource("/pictures/carrello.gif"));
     	this.btnCart = new JButton(imgCart);
 		Image scaledImage = imgCart.getImage().getScaledInstance(FrameSize.WIDTH.getValue()/12,(int)(FrameSize.HEIGHT.getValue()/10), Image.SCALE_DEFAULT);
 		
 		imgCart.setImage(scaledImage);	
 		this.btnCart.setBounds((int)(FrameSize.WIDTH.getValue()/1.2), (int)(FrameSize.HEIGHT.getValue()/1.3), (int)(FrameSize.WIDTH.getValue()/12), FrameSize.HEIGHT.getValue()/10);
     	this.add(btnCart);
+    	
+    	this.btnCart.addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent arg0) {
+				labPrice.setText("");
+				listDays.setSelectedIndex(0);
+				listSeason.setSelectedIndex(0);
+				quantity.setText("1");				
+			}
+		});
     	
 		this.bluette = new Color (171, 205, 239);
 		this.setBackground(bluette);
@@ -151,6 +165,10 @@ public class PanelSkipassImpl extends JPanel implements PanelSkipass {
 		this.setVisible(false);
 	}
 
+	public void removeLabel(){
+		this.labPrice.setText("");
+	}
+	
 	@Override
 	public JPanel getPanelSkipass() {
 		return this;
@@ -185,6 +203,11 @@ public class PanelSkipassImpl extends JPanel implements PanelSkipass {
 	@Override
 	public String getSeason() {
 		return this.listSeason.getSelectedItem().toString();
+	}
+
+	@Override
+	public JTextField getTextNum() {
+		return this.quantity;
 	}
 
 }

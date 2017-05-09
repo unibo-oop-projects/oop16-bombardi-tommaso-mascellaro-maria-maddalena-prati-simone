@@ -11,9 +11,12 @@ import java.util.Set;
 import java.util.TreeSet;
 
 import javax.swing.JButton;
+import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JTextField;
+
 import controller.ControllerImpl;
 import controller.interfaces.Controller;
 import model.admin.Pair;
@@ -132,7 +135,7 @@ public class SkiCenterGUI extends JFrame  {
 		panelPurchaseObj.getTextCvc().setEnabled(false);
 	}
 	
-	void setTextEmpty(){
+	private void setTextEmpty(){
 		panelPurchaseObj.getTextUser().setText("");
 		panelPurchaseObj.getTextUser2().setText("");
 		panelPurchaseObj.getTextPass().setText("");
@@ -143,6 +146,14 @@ public class SkiCenterGUI extends JFrame  {
 		panelPurchaseObj.getTextDate().setText("");
 		panelPurchaseObj.getTextCvc().setText("");
 		panelPurchaseObj.getTextOwner().setText("");
+	}
+	
+	private void resetComboBox(JComboBox<String> jcb) {
+		jcb.setSelectedIndex(0);
+	}
+	
+	private void resetTextField (JTextField text){
+		text.setText("1");
 	}
 	 
 	public SkiCenterGUI() throws IOException {
@@ -240,7 +251,10 @@ public class SkiCenterGUI extends JFrame  {
 				try{
 					panelBuyDetailsObj.setPriceLabel(ci.getBuyPrice(panelBuyDetailsObj.getObj().get(), panelBuyDetailsObj.getNumObj()));
 				} catch (IllegalArgumentException exc){
-					JOptionPane.showMessageDialog(null, "Il numero di oggetti deve essere da 1-10");
+					JOptionPane.showMessageDialog(null, "Il numero di oggetti deve essere compreso tra 1 e 10");
+					panelBuyDetailsObj.removeLabel();
+					resetTextField(panelBuyDetailsObj.getTextNum());
+					resetComboBox(panelBuyDetailsObj.getComboSize());
 				}
 				
 			}
@@ -277,8 +291,7 @@ public class SkiCenterGUI extends JFrame  {
 			public void actionPerformed(ActionEvent e) {
 				panelRentDetailsObj.resetObject();
 				panelRentDetailsObj.removeDetails();
-				switchPanel(panelRentDetailsObj.getPanelRentDetails(), panelRentObj.getPanelRent());
-						
+				switchPanel(panelRentDetailsObj.getPanelRentDetails(), panelRentObj.getPanelRent());		
 			}
 		});
 		panelRentDetailsObj.getPrice().addActionListener(new ActionListener() {
@@ -288,7 +301,12 @@ public class SkiCenterGUI extends JFrame  {
 				try{
 					panelRentDetailsObj.setPriceLabel(ci.getRentPrice(panelRentDetailsObj.getObj().get(),panelRentDetailsObj.getNumObj(), panelRentDetailsObj.getNumDays(), ci.getSeason(panelRentDetailsObj.getSeason())));
 				} catch (IllegalArgumentException exc){
-					JOptionPane.showMessageDialog(null, "Il numero di oggetti deve essere da 1-10");
+					JOptionPane.showMessageDialog(null, "Il numero di oggetti deve essere compreso tra 1 e 10 e il numero di giorni tra 1 e 20");
+					resetTextField(panelRentDetailsObj.getTextNum());
+					resetTextField(panelRentDetailsObj.getTextDays());
+					resetComboBox(panelRentDetailsObj.getComboSeason());
+					resetComboBox(panelRentDetailsObj.getComboSize());
+					panelRentDetailsObj.removePriceLabel();
 				}
 					
 			}
@@ -351,7 +369,10 @@ public class SkiCenterGUI extends JFrame  {
 				try{
 					panelStorageDetailsObj.setPriceLabel(ci.getStoragePrice(panelStorageDetailsObj.getObj().get(), panelStorageDetailsObj.getNumObj(), panelStorageDetailsObj.getNumDays()));
 				} catch (IllegalArgumentException exc){
-					JOptionPane.showMessageDialog(null, "Il numero di oggetti deve essere da 1-10");
+					JOptionPane.showMessageDialog(null, "Il numero di oggetti deve essere compreso tra 1 e 10 e il numero di giorni tra 1 e 20");
+					resetTextField(panelStorageDetailsObj.getTextNum());
+					resetTextField(panelStorageDetailsObj.getTextDays());
+					panelStorageDetailsObj.removePriceLabel();
 				}
 				
 			}
@@ -390,6 +411,7 @@ public class SkiCenterGUI extends JFrame  {
 			@Override
 			public void actionPerformed(ActionEvent e) {
 				printCart();
+				panelRentDetailsObj.removeDetails();
 				switchPanel(panelRentDetailsObj.getPanelRentDetails(), panelCartObj.getPanelCart());
 				
 			}
@@ -408,6 +430,7 @@ public class SkiCenterGUI extends JFrame  {
 			@Override
 			public void actionPerformed(ActionEvent e) {
 				printCart();
+				panelBuyDetailsObj.removeDetails();
 				switchPanel(panelBuyDetailsObj.getPanelBuyDetails(), panelCartObj.getPanelCart());
 				
 			}
@@ -435,6 +458,7 @@ public class SkiCenterGUI extends JFrame  {
 			@Override
 			public void actionPerformed(ActionEvent e) {
 				printCart();
+				panelStorageDetailsObj.removeDetails();
 				switchPanel(panelStorageDetailsObj.getPanelStorageDetails(), panelCartObj.getPanelCart());
 				
 			}
@@ -459,8 +483,10 @@ public class SkiCenterGUI extends JFrame  {
 					ci.addInstructor(ore, panelInstructorObj.getNum(), s);
 	            	JOptionPane.showMessageDialog(null, "Prodotto aggiunto al carrello");
 				} catch(IllegalArgumentException exception) {
-					JOptionPane.showMessageDialog(null, "Inserisci il numero di partecipanti corretto (1-4)");
-				}			
+					JOptionPane.showMessageDialog(null, "Il numero di allievi deve essere compreso tra 1 e 4");
+				}	
+				resetTextField(panelInstructorObj.getTextNum());
+				panelInstructorObj.removePriceLabel();
 			}			
 		});
 		
@@ -475,8 +501,10 @@ public class SkiCenterGUI extends JFrame  {
 					ci.addSkipass(d, panelSkipassObj.getNum(), s);
 	            	JOptionPane.showMessageDialog(null, "Prodotto aggiunto al carrello");
 				} catch(IllegalArgumentException exception) {
-					JOptionPane.showMessageDialog(null, "Inserisci il numero di skipass corretto (1-10)");
+					JOptionPane.showMessageDialog(null, "Il numero di skipass deve essere compreso tra 1 e 10");
 				}
+				resetTextField(panelSkipassObj.getTextNum());
+				panelSkipassObj.removeLabel();
 			}
 		});
 		//AGGIUNGI AL CARRELLO UN ACQUISTO OGGETTO
@@ -488,8 +516,11 @@ public class SkiCenterGUI extends JFrame  {
 					ci.addBuyObject(panelBuyDetailsObj.getObj().get(), panelBuyDetailsObj.getNumObj());
 	            	JOptionPane.showMessageDialog(null, "Prodotto aggiunto al carrello");
 				} catch(IllegalArgumentException exception) {
-					JOptionPane.showMessageDialog(null, "Inserisci il numero di oggetti corretto (1-10)");
+					JOptionPane.showMessageDialog(null, "Il numero di oggetti deve essere compreso tra 1 e 10");
 				}
+				panelBuyDetailsObj.removeLabel();
+				resetTextField(panelBuyDetailsObj.getTextNum());
+				resetComboBox(panelBuyDetailsObj.getComboSize());
 			}
 		});
 		//AGGIUNGI AL CARRELLO UN NOLEGGIO
@@ -501,8 +532,13 @@ public class SkiCenterGUI extends JFrame  {
 					ci.addRentObject(panelRentDetailsObj.getObj().get(), panelRentDetailsObj.getNumObj(), panelRentDetailsObj.getNumDays(), ci.getSeason(panelRentDetailsObj.getSeason()));
 	            	JOptionPane.showMessageDialog(null, "Prodotto aggiunto al carrello");
 				} catch(IllegalArgumentException exception) {
-					JOptionPane.showMessageDialog(null, "Inserisci i dati corretti");
+					JOptionPane.showMessageDialog(null, "Il numero di oggetti deve essere compreso tra 1 e 10 e il numero di giorni tra 1 e 20");
 				}
+				resetTextField(panelRentDetailsObj.getTextDays());
+				resetTextField(panelRentDetailsObj.getTextNum());
+				resetComboBox(panelRentDetailsObj.getComboSeason());
+				resetComboBox(panelRentDetailsObj.getComboSize());
+				panelRentDetailsObj.removePriceLabel();
 			}
 		});
 		//AGGIUNGI AL CARRELLO UN DEPOSITO
@@ -514,8 +550,11 @@ public class SkiCenterGUI extends JFrame  {
 					ci.addStorage(panelStorageDetailsObj.getObj().get(), panelStorageDetailsObj.getNumObj(), panelStorageDetailsObj.getNumDays());
 	            	JOptionPane.showMessageDialog(null, "Prodotto aggiunto al carrello");
 				} catch(IllegalArgumentException exception) {
-					JOptionPane.showMessageDialog(null, "Inserisci i dati corretti");
+					JOptionPane.showMessageDialog(null, "Il numero di oggetti deve essere compreso tra 1 e 10 e il numero di giorni tra 1 e 20");
 				}
+				resetTextField(panelStorageDetailsObj.getTextDays());
+				resetTextField(panelStorageDetailsObj.getTextNum());
+				panelStorageDetailsObj.removePriceLabel();
 			}
 		});
 		
