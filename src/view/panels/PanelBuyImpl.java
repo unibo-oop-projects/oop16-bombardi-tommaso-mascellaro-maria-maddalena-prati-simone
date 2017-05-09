@@ -53,7 +53,7 @@ public class PanelBuyImpl extends JPanel implements PanelBuy {
     		}
     	}
     	
-    	imgCart = new ImageIcon("pictures/carrello.gif");
+    	imgCart = new ImageIcon(getClass().getResource("/pictures/carrello.gif"));
     	this.btnCart = new JButton(imgCart);
 		Image scaledImage = imgCart.getImage().getScaledInstance(FrameSize.WIDTH.getValue()/12,(int)(FrameSize.HEIGHT.getValue()/10), Image.SCALE_DEFAULT);
 		

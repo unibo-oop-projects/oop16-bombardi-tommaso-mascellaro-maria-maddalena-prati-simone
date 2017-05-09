@@ -55,7 +55,7 @@ public class PanelBuyDetailsImpl extends JPanel implements PanelBuyDetails {
 		this.btnRetMenu.setBounds((int)(FrameSize.WIDTH.getValue()/1.8), (int)(FrameSize.HEIGHT.getValue()/1.3), (int)(FrameSize.WIDTH.getValue()/4.5), FrameSize.HEIGHT.getValue()/10);
 		this.add(btnRetMenu);
 		
-		imgCart = new ImageIcon("pictures/carrello.gif");
+		imgCart = new ImageIcon(getClass().getResource("/pictures/carrello.gif"));
     	this.btnCart = new JButton(imgCart);
 		Image scaledImage = imgCart.getImage().getScaledInstance(FrameSize.WIDTH.getValue()/12,(int)(FrameSize.HEIGHT.getValue()/10), Image.SCALE_DEFAULT);
 		
@@ -129,6 +129,9 @@ public class PanelBuyDetailsImpl extends JPanel implements PanelBuyDetails {
 		this.labPrice.setText("Prezzo = "+s);
 	}
 
+	public void removeLabel(){
+		this.labPrice.setText("");
+	}
 	@Override
 	public JPanel getPanelBuyDetails() {
 		return this;
@@ -163,6 +166,18 @@ public class PanelBuyDetailsImpl extends JPanel implements PanelBuyDetails {
 	public Optional<Object1> getObj() {
 		return this.obj;
 	}
+
+	@Override
+	public JTextField getTextNum() {
+		return this.quantity;
+	}
+
+	@Override
+	public JComboBox<String> getComboSize() {
+		return this.comboSize;
+	}
+
+	
 
 
 

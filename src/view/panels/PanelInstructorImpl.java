@@ -86,6 +86,7 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
 		this.btnAddCart.setBounds((int)(FrameSize.WIDTH.getValue()/20), (int)(FrameSize.HEIGHT.getValue()/1.3), (int)(FrameSize.WIDTH.getValue()/4.5), FrameSize.HEIGHT.getValue()/10);
 		this.add(btnAddCart);
 		
+		
 		this.labPrice = new JLabel();
 		this.labPrice.setBounds((int)(FrameSize.WIDTH.getValue()/2), (int)(FrameSize.HEIGHT.getValue()/1.8), FrameSize.WIDTH.getValue()/2, FrameSize.HEIGHT.getValue()/10);
 		this.labPrice.setFont(new Font("Tahoma",Font.PLAIN, FrameSize.WIDTH.getValue()/25));
@@ -109,8 +110,10 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
 					price=ci.getInstructorPrice(ore, per, s);
 				} catch(IllegalArgumentException exception) {
 					exc=true;
-					JOptionPane.showMessageDialog(null, "IL NUMERO DI PERSONE DEVE ESSERE DA 1 A 4");
+					JOptionPane.showMessageDialog(null, "Il numero di allievi deve essere compreso tra 1 e 4");
+					numPerson.setText("1");
 					labPrice.setText("");
+					listSeason.setSelectedIndex(0);
 				}
 				if(!exc) {
 					labPrice.setText(" Prezzo = "+price);
@@ -132,19 +135,34 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
 			}
 		});
 		
-		imgCart = new ImageIcon("pictures/carrello.gif");
+		imgCart = new ImageIcon(getClass().getResource("/pictures/carrello.gif"));
     	this.btnCart = new JButton(imgCart);
 		Image scaledImage = imgCart.getImage().getScaledInstance(FrameSize.WIDTH.getValue()/12,(int)(FrameSize.HEIGHT.getValue()/10), Image.SCALE_DEFAULT);
 		
 		imgCart.setImage(scaledImage);	
 		this.btnCart.setBounds((int)(FrameSize.WIDTH.getValue()/1.2), (int)(FrameSize.HEIGHT.getValue()/1.3), (int)(FrameSize.WIDTH.getValue()/12), FrameSize.HEIGHT.getValue()/10);
     	this.add(btnCart);
+    	
+    	this.btnCart.addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent arg0) {
+				listSeason.setSelectedIndex(0);
+				numPerson.setText("1");
+				listHours.setSelectedIndex(0);
+				labPrice.setText("");
+			}
+		});
 		
 		this.bluette = new Color (171, 205, 239);
 		this.setBackground(bluette);
 		
 		this.setLayout(null);
 		this.setVisible(false);
+	}
+	
+	public void removePriceLabel(){
+		this.labPrice.setText("");
 	}
 
 	@Override
@@ -181,6 +199,11 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
 	@Override
 	public String getSeason() {
 		return listSeason.getSelectedItem().toString();
+	}
+
+	@Override
+	public JTextField getTextNum() {
+		return this.numPerson;
 	}
 
 }

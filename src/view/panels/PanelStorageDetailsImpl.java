@@ -51,7 +51,7 @@ public class PanelStorageDetailsImpl extends JPanel implements PanelStorageDetai
 		this.btnRetMenu.setBounds((int)(FrameSize.WIDTH.getValue()/1.8), (int)(FrameSize.HEIGHT.getValue()/1.3), (int)(FrameSize.WIDTH.getValue()/4.5), FrameSize.HEIGHT.getValue()/10);
 		this.add(btnRetMenu);
 		
-		imgCart = new ImageIcon("pictures/carrello.gif");
+		imgCart = new ImageIcon(getClass().getResource("/pictures/carrello.gif"));
     	this.btnCart = new JButton(imgCart);
 		Image scaledImage = imgCart.getImage().getScaledInstance(FrameSize.WIDTH.getValue()/12,(int)(FrameSize.HEIGHT.getValue()/10), Image.SCALE_DEFAULT);
 		
@@ -125,6 +125,10 @@ public class PanelStorageDetailsImpl extends JPanel implements PanelStorageDetai
 	public void setPriceLabel(String s) {
 		this.labPrice.setText("Prezzo = "+ s);
 	}
+	
+	public void removePriceLabel(){
+		this.labPrice.setText("");
+	}
 
 	@Override
 	public JButton getBtnRetMenu() {
@@ -164,6 +168,16 @@ public class PanelStorageDetailsImpl extends JPanel implements PanelStorageDetai
 	@Override
 	public JPanel getPanelStorageDetails() {
 		return this;
+	}
+
+	@Override
+	public JTextField getTextDays() {
+		return this.days;
+	}
+
+	@Override
+	public JTextField getTextNum() {
+		return this.quantity;
 	}
 
 }

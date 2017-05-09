@@ -62,7 +62,7 @@ public class PanelRentDetailsImpl extends JPanel implements PanelRentDetails {
 		this.btnRetMenu.setBounds((int)(FrameSize.WIDTH.getValue()/1.8), (int)(FrameSize.HEIGHT.getValue()/1.3), (int)(FrameSize.WIDTH.getValue()/4.5), FrameSize.HEIGHT.getValue()/10);
 		this.add(btnRetMenu);
 		
-		imgCart = new ImageIcon("pictures/carrello.gif");
+		imgCart = new ImageIcon(getClass().getResource("/pictures/carrello.gif"));
     	this.btnCart = new JButton(imgCart);
 		Image scaledImage = imgCart.getImage().getScaledInstance(FrameSize.WIDTH.getValue()/12,(int)(FrameSize.HEIGHT.getValue()/10), Image.SCALE_DEFAULT);
 		
@@ -158,6 +158,9 @@ public class PanelRentDetailsImpl extends JPanel implements PanelRentDetails {
 	public void setPriceLabel(String s) {
 		this.labPrice.setText("Prezzo = "+ s);
 	}
+	public void removePriceLabel() {
+		this.labPrice.setText("");
+	}
 
 	@Override
 	public JPanel getPanelRentDetails() {
@@ -202,6 +205,26 @@ public class PanelRentDetailsImpl extends JPanel implements PanelRentDetails {
 	@Override
 	public String getSeason() {
 		return this.comboSeason.getSelectedItem().toString();
+	}
+
+	@Override
+	public JTextField getTextDays() {
+		return this.days;
+	}
+
+	@Override
+	public JTextField getTextNum() {
+		return this.quantity;
+	}
+
+	@Override
+	public JComboBox<String> getComboSeason() {
+		return this.comboSeason;
+	}
+
+	@Override
+	public JComboBox<String> getComboSize() {
+		return this.comboSize;
 	}
 
 }
