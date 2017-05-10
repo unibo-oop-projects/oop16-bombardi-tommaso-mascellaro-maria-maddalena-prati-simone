@@ -650,6 +650,7 @@ public class SkiCenterGUI extends JFrame  {
 				if(login) {
 					JOptionPane.showMessageDialog(null, "Registrazione effettuata correttamente");
 					disableComp();
+					panelPurchaseObj.addLabel(ci.getCurrentUser().get());
 				}		
 			}
 		});
