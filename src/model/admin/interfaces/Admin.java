@@ -26,11 +26,9 @@ public interface Admin {
 	public Set<Skipass> getSkipass();
 	public Set<Season> getSeasons();
 	public Set<Operation> getOperationTypes();
-	public Object1 getBuyObject(String image);
-	public Object2 getRentAndStorageObject(String image);
 	public Instructor getInstructor(String description);
 	public Skipass getSkipass(String description);
-	public Season getSeason(String detail);
+	public Season getSeason(String description);
 	public Operation getOperationType(String description);
 	
 	//CALCOLO PREZZO

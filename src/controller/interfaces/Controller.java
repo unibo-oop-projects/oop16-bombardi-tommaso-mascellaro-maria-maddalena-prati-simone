@@ -22,17 +22,13 @@ public interface Controller {
 	public void logoutUser();
 	public Optional<String> getCurrentUser();
 	
-	//VISUALIZZAZIONE DI TUTTI I TIPI
+	//VISUALIZZAZIONE ARTICOLI DISPONIBILI
 	public Set<Object1> getBuyObjects();
 	public Set<Object2> getRentAndStorageObjects();
 	public Set<Instructor> getInstructors();
 	public Set<Skipass> getSkipass();
 	public Set<Season> getSeasons();
 	public Set<Operation> getOperationTypes();
-	
-	//RITORNO DEL TIPO SELEZIONATO
-	public Object1 getBuyObject(String image);
-	public Object2 getRentAndStorageObject(String image);
 	public Instructor getInstructor(String description);
 	public Skipass getSkipass(String description);
 	public Season getSeason(String detail);
