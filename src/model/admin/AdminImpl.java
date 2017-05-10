@@ -107,20 +107,6 @@ public class AdminImpl extends DemoImpl implements Admin {
 		set.addAll(Arrays.asList(Operation.values()));
 		return set;
 	}
-	public Object1 getBuyObject(String image) {
-		Object1 obj=null;
-		for(Object1 elem : this.getBuyObjects()) {
-			if(elem.getObjectImage().equals(admins)) obj=elem;
-		}
-		return obj;
-	}
-	public Object2 getRentAndStorageObject(String image) {
-		Object2 obj=null;
-		for(Object2 elem : this.getRentAndStorageObjects()) {
-			if(elem.getObjectImage().equals(image)) obj=elem;
-		}
-		return obj;
-	}
 	public Instructor getInstructor(String description) {
 		Instructor inst=null;
 		for(Instructor elem : this.getInstructors()) {
