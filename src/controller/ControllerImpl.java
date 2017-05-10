@@ -103,7 +103,7 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 		return this.mu.getLoggedUserName();
 	}
 	
-	//VISUALIZZAZIONE DI TUTTI I TIPI
+	//VISUALIZZAZIONE ARTICOLI DISPONIBILI
 	public Set<Object1> getBuyObjects() {	
 		return ma.getBuyObjects();
 	}
@@ -121,14 +121,6 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 	}
 	public Set<Operation> getOperationTypes() {
 		return ma.getOperationTypes();
-	}
-	
-	//RITORNO DEL TIPO SELEZIONATO
-	public Object1 getBuyObject(String image) {
-		return ma.getBuyObject(image);
-	}
-	public Object2 getRentAndStorageObject(String image) {
-		return ma.getRentAndStorageObject(image);
 	}
 	public Instructor getInstructor(String description) {
 		return ma.getInstructor(description);
@@ -183,7 +175,7 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 		else throw new IllegalArgumentException();
 	}
 	public void addRentObject (Object2 obj, String numObj, String numDays, Season season) {
-		if(this.checkObjects(numObj).isPresent()&&this.checkDays(numObj).isPresent()) {
+		if(this.checkObjects(numObj).isPresent()&&this.checkDays(numDays).isPresent()) {
 			this.mu.rentProduct(this.checkObjects(numObj).get(), obj, this.checkDays(numDays).get(), season);
 		}
 		else throw new IllegalArgumentException();
@@ -201,7 +193,7 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
 		else throw new IllegalArgumentException();
 	}
 	public void addStorage (Object2 obj, String numObj, String numDays) {
-		if(this.checkObjects(numObj).isPresent()&&this.checkDays(numObj).isPresent()) {
+		if(this.checkObjects(numObj).isPresent()&&this.checkDays(numDays).isPresent()) {
 			this.mu.depositProduct(this.checkObjects(numObj).get(), this.checkDays(numDays).get(), obj);
 		}
 		else throw new IllegalArgumentException();
