@@ -68,7 +68,7 @@ public class PanelStorageDetailsImpl extends JPanel implements PanelStorageDetai
 	}
 	
 	public void addDetails(){
-		this.img = new ImageIcon(obj.get().getObjectImage());	
+		this.img = new ImageIcon(getClass().getResource(obj.get().getObjectImage()));	
 		Image scaledImage = img.getImage().getScaledInstance(FrameSize.WIDTH.getValue()/3, FrameSize.HEIGHT.getValue()/2, Image.SCALE_DEFAULT);
 		img.setImage(scaledImage);	
 		this.labImg = new JLabel(img);
