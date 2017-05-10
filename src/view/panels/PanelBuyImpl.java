@@ -36,7 +36,7 @@ public class PanelBuyImpl extends JPanel implements PanelBuy {
     	int countCol = 0;
     	int countRig = 0;
     	for(Object1 obj : ci.getBuyObjects()) {
-    		ImageIcon icon = new ImageIcon(obj.getObjectImage());
+    		ImageIcon icon = new ImageIcon(getClass().getResource(obj.getObjectImage()));
     		JButton bt = new JButton(icon);
     		JLabel jl = new JLabel (obj.getObjectDescription());
     		Image scaledImage = icon.getImage().getScaledInstance(FrameSize.WIDTH.getValue()/7,(int)(FrameSize.HEIGHT.getValue()/5), Image.SCALE_DEFAULT);

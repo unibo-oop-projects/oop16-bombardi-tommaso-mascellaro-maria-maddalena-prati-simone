@@ -42,7 +42,7 @@ public class PanelStorageImpl extends JPanel implements PanelStorage {
 		this.add(title);
 		
     	for(Object2 obj : ci.getRentAndStorageObjects()) {
-    		ImageIcon icon = new ImageIcon(obj.getObjectImage());
+    		ImageIcon icon = new ImageIcon(getClass().getResource(obj.getObjectImage()));
     		JButton bt = new JButton(icon);
     		JLabel jl = new JLabel (obj.getObjectDescription());
     		Image scaledImage = icon.getImage().getScaledInstance(FrameSize.WIDTH.getValue()/7,(int)(FrameSize.HEIGHT.getValue()/5), Image.SCALE_DEFAULT);
