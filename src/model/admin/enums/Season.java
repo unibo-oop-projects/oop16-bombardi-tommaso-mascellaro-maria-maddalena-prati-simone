@@ -14,6 +14,7 @@ public enum Season {
 			default:				return "Bassa Stagione";
 		}
 	}
+	
 	//DETTAGLI STAGIONE
 	public String getSeasonDetail() {
 		switch (this) {
@@ -22,6 +23,7 @@ public enum Season {
 			default:				return "Altro Periodo";
 		}
 	}
+	
 	//PERCENTUALE STAGIONE
 	public double getSeasonRate() {
 		switch (this) {
@@ -30,9 +32,5 @@ public enum Season {
 			default:				return 0.75;
 		}
 	}
-	
-    public String toString() {
-        return this.toString();
-    }
 
 }

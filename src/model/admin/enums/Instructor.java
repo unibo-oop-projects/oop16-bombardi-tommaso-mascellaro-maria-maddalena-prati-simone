@@ -20,6 +20,7 @@ public enum Instructor {
 			default:				return "Maestro Di Snowboard (3 Ore)";
 		}
 	}
+	
 	//PREZZO MAESTRO
 	public double getInstructorPrice(int numSkiers, Season season) {
 		double price=0.00, rate=1.00;
@@ -42,6 +43,7 @@ public enum Instructor {
 			default:				return 75.00;
 		}
 	}
+	
 	//DURATA MAESTRO
 	public double getDuration () {
 		switch (this) {
@@ -53,9 +55,5 @@ public enum Instructor {
 			default:				return 3.00;
 		}
 	}
-	
-    public String toString() {
-        return this.toString();
-    }	
 
 }

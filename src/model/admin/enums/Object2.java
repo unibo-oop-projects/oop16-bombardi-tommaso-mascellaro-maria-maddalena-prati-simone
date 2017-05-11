@@ -22,6 +22,7 @@ public enum Object2 {
 			default:	 			return Object1.SNOW_MASK.getObjectDescription();
 		}
 	}
+	
 	//PERCORSO IMMAGINE ARTICOLO
 	public String getObjectImage() {
 		switch (this) {
@@ -34,6 +35,7 @@ public enum Object2 {
 			default:	 			return Object1.SNOW_MASK.getObjectImage();
 		}
 	}
+	
 	//PREZZO NOLEGGIO ARTICOLO
 	public double getObjectRentPrice(int numObj, int numDays, Season season) {
 		return this.getSingleObjectRentPrice(numDays, season)*numObj;		
@@ -60,6 +62,7 @@ public enum Object2 {
 			default:	 			return 3.00;
 		}
 	}
+	
 	//PREZZO DEPOSITO ARTICOLO
 	public double getObjectStoragePrice(int numObj, int numDays) {
 		return this.getSingleObjectStoragePrice(numDays)*numObj;		
@@ -83,9 +86,5 @@ public enum Object2 {
 			default:	 			return 0.50;
 		}
 	}
-	
-    public String toString() {
-        return this.toString();
-    }
 
 }

@@ -24,6 +24,7 @@ public enum Skipass {
 			default:				return "Due Settimane";
 		}
 	}
+	
 	//PREZZO SKIPASS
 	public double getSkipassPrice(int numObj, Season season) {
 		return this.getSingleSkipassPrice(season)*numObj;
@@ -43,6 +44,7 @@ public enum Skipass {
 			default:				return 370.00;
 		}
 	}
+	
 	//DURATA SKIPASS
 	public double getDuration() {
 		switch (this) {
@@ -56,9 +58,5 @@ public enum Skipass {
 			default:				return 14.00;
 		}
 	}
-
-    public String toString() {
-        return this.toString();
-    }
 	
 }

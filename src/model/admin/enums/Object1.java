@@ -32,6 +32,7 @@ public enum Object1 {
 			default:				return "Scarponi Neve";
 		}
 	}
+	
 	//PERCORSO IMMAGINE ARTICOLO
 	public String getObjectImage() {
 		switch (this) {
@@ -49,6 +50,7 @@ public enum Object1 {
 			default:				return "/pictures/scarponi_neve.jpg";
 		}
 	}
+	
 	//PREZZO VENDITA ARTICOLO
 	public double getObjectBuyPrice(int numObj) {
 		return this.getSingleObjectBuyPrice()*numObj;
@@ -69,9 +71,5 @@ public enum Object1 {
 			default:				return 84.90;
 		}
 	}
-	
-    public String toString() {
-        return this.toString();
-    }
 
 }

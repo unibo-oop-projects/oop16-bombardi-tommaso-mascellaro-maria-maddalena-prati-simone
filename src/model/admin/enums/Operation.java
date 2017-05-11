@@ -4,7 +4,7 @@ import model.admin.Pair;
 
 public enum Operation {
 
-		BUY,
+	    BUY,
 		RENT,
 	    INSTRUCTOR,
 	    SKIPASS,
@@ -20,6 +20,7 @@ public enum Operation {
 				default:			return "Prenotazione Deposito";
 			}
 		}
+		
 		//DESCRIZIONE VALORE OPERAZIONE
 		public String getValueDescription() {
 			switch (this) {
@@ -30,6 +31,7 @@ public enum Operation {
 				default:			return "Durata Deposit(Giorni)";
 			}
 		}
+		
 		//GUADAGNO OPERAZIONE
 		public Pair<Double, Double> getOperationGain(Pair<Double, Double> info) {
 			switch (this) {
@@ -52,9 +54,5 @@ public enum Operation {
 			double instructorHourPay=15.00;
 			return info.getX()-(instructorHourPay*info.getY());
 		}
-		
-	    public String toString() {
-	        return this.toString();
-	    }
 
 }
