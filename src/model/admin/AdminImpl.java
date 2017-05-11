@@ -68,9 +68,7 @@ public class AdminImpl extends DemoImpl implements Admin {
 	public Set<Instructor> getInstructors() {
 		Set<Instructor> set = new TreeSet<>(new Comparator<Instructor>() {
 			public int compare(Instructor i1, Instructor i2) {
-				if(i1.getDuration()>i2.getDuration()) return 1;
-				else if(i1.getDuration()<i2.getDuration()) return -1;				
-				else return i1.getInstructorDescription().compareTo(i2.getInstructorDescription());
+			    return Double.compare(i1.getDuration(), i2.getDuration());
 			}			
 		});
 		set.addAll(Arrays.asList(Instructor.values()));
@@ -79,9 +77,7 @@ public class AdminImpl extends DemoImpl implements Admin {
 	public Set<Skipass> getSkipass() {
 		Set<Skipass> set = new TreeSet<>(new Comparator<Skipass>() {
 			public int compare(Skipass sk1, Skipass sk2) {
-				if(sk1.getDuration()>sk2.getDuration()) return 1;
-				else if(sk1.getDuration()<sk2.getDuration()) return -1;
-				else return 0;
+			    return Double.compare(sk1.getDuration(), sk2.getDuration());
 			}			
 		});
 		set.addAll(Arrays.asList(Skipass.values()));
@@ -90,9 +86,7 @@ public class AdminImpl extends DemoImpl implements Admin {
 	public Set<Season> getSeasons() {
 		Set<Season> set = new TreeSet<>(new Comparator<Season>() {
 			public int compare (Season s1, Season s2) {
-				if(s1.getSeasonRate()<s2.getSeasonRate()) return 1;
-				else if(s1.getSeasonRate()>s2.getSeasonRate()) return -1;
-				else return 0;
+			    return Double.compare(s1.getSeasonRate(), s2.getSeasonRate());
 			}
 		});
 		set.addAll(Arrays.asList(Season.values()));
