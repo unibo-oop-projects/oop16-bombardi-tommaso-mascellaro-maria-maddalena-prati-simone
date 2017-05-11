@@ -99,8 +99,8 @@ public class UtilitiesImpl implements Check, Save {
         else {
         	if(!f.isFile()) {
             	try {
-            		f.delete();
-                    f.createNewFile();
+            		if(!f.delete()) throw new IllegalStateException();
+                    if(!f.createNewFile()) throw new IllegalStateException();
             	} catch (SecurityException se) {
             		throw new IllegalStateException();
 	        	} catch (IOException e) {
@@ -121,8 +121,8 @@ public class UtilitiesImpl implements Check, Save {
         else {
         	if(!d.isDirectory()) {
             	try {
-            		d.delete();
-            		d.mkdir();
+            		if(!d.delete()) throw new IllegalStateException();
+            		if(!d.mkdir()) throw new IllegalStateException();
             	} catch (SecurityException se) {
             		throw new IllegalStateException();
                 }
