@@ -1,7 +1,7 @@
 package model.admin.enums;
 
 /**
- * Enumeration with all available instructors.
+ * Enumeration with all available instructor's lessons.
  */
 public enum Instructor {
 
