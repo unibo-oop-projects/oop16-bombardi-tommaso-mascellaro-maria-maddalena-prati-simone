@@ -13,46 +13,46 @@ import model.admin.enums.Season;
 import model.admin.enums.Skipass;
 
 public interface Admin {
-		
-	//AUTENTICAZIONE PROPRIETARI
-	public void loginAdmin (String username, String password) throws UnsupportedOperationException;
-	public void logoutAdmin();
-	public Optional<String> getCurrentAdmin();
-	
-	//VISUALIZZAZIONE ARTICOLI DISPONIBILI
-	public Set<Object1> getBuyObjects();
-	public Set<Object2> getRentAndStorageObjects();
-	public Set<Instructor> getInstructors();
-	public Set<Skipass> getSkipass();
-	public Set<Season> getSeasons();
-	public Set<Operation> getOperationTypes();
-	public Instructor getInstructor(String description);
-	public Skipass getSkipass(String description);
-	public Season getSeason(String description);
-	public Operation getOperationType(String description);
-	
-	//CALCOLO PREZZO
-	public double getBuyPrice(Object1 obj, int numObj);
-	public double getRentPrice(Object2 obj, int numObj, int numDays, Season season);
-	public double getInstructorPrice(Instructor inst, int numSkiers, Season season);
-	public double getSkipassPrice(Skipass skip, int numObj, Season season);
-	public double getStoragePrice(Object2 obj, int numObj, int numDays);
-	
-	//MEMORIZZAZIONE OPERAZIONI
-	public void addOperations(Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> operations);
-	public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> getOperations();
-	
-	//GESTIONE OPERAZIONI
-	public Set<Pair<Integer, String>> getAllOperations();
-	public Set<Pair<Integer, String>> getUserOperations(String user);
-	public Set<Pair<Integer, String>> getTypeOperations(Operation type);
-	public Set<Pair<Integer, String>> getUserAndTypeOperations(String user, Operation type);
-	public String getOperationDescription(Pair<Integer, String> operation);
-	public String getOperationDetail(Pair<Integer, String> operation);
-	
-	//CALCOLO INCASSI E GUADAGNI
-	public String round (double num);
-	public Pair<String, String> getTotalRoundedGain();
-	public Pair<String, String> getOperationRoundedGain(Pair<Integer, String> operation);
-	
+
+    //AUTENTICAZIONE PROPRIETARI
+    void loginAdmin(String username, String password) throws UnsupportedOperationException;
+    void logoutAdmin();
+    Optional<String> getCurrentAdmin();
+
+    //VISUALIZZAZIONE ARTICOLI DISPONIBILI
+    Set<Object1> getBuyObjects();
+    Set<Object2> getRentAndStorageObjects();
+    Set<Instructor> getInstructors();
+    Set<Skipass> getSkipass();
+    Set<Season> getSeasons();
+    Set<Operation> getOperationTypes();
+    Instructor getInstructor(String description);
+    Skipass getSkipass(String description);
+    Season getSeason(String description);
+    Operation getOperationType(String description);
+
+    //CALCOLO PREZZO
+    double getBuyPrice(Object1 obj, int numObj);
+    double getRentPrice(Object2 obj, int numObj, int numDays, Season season);
+    double getInstructorPrice(Instructor inst, int numSkiers, Season season);
+    double getSkipassPrice(Skipass skip, int numObj, Season season);
+    double getStoragePrice(Object2 obj, int numObj, int numDays);
+
+    //MEMORIZZAZIONE OPERAZIONI
+    void addOperations(Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> operations);
+    Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> getOperations();
+
+    //GESTIONE OPERAZIONI
+    Set<Pair<Integer, String>> getAllOperations();
+    Set<Pair<Integer, String>> getUserOperations(String user);
+    Set<Pair<Integer, String>> getTypeOperations(Operation type);
+    Set<Pair<Integer, String>> getUserAndTypeOperations(String user, Operation type);
+    String getOperationDescription(Pair<Integer, String> operation);
+    String getOperationDetail(Pair<Integer, String> operation);
+
+    //CALCOLO INCASSI E GUADAGNI
+    String round(double num);
+    Pair<String, String> getTotalRoundedGain();
+    Pair<String, String> getOperationRoundedGain(Pair<Integer, String> operation);
+
 }

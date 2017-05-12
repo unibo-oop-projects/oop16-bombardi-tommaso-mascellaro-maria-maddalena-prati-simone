@@ -6,9 +6,21 @@ import model.admin.Pair;
 import model.admin.enums.Operation;
 
 public interface Demo {
-	
-	public Map<Pair<String, String>, Pair<String, String>> demoAdmins();
-	public Map<Pair<String, String>, Pair<String, String>> demoUsers();
-	public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> demoOperations();
+
+    /**
+     * 
+     * @return
+     */
+    Map<Pair<String, String>, Pair<String, String>> demoAdmins();
+    /**
+     * 
+     * @return
+     */
+    Map<Pair<String, String>, Pair<String, String>> demoUsers();
+    /**
+     * 
+     * @return
+     */
+    Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> demoOperations();
 
 }
