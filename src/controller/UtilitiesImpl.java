@@ -19,10 +19,11 @@ public class UtilitiesImpl implements Check, Save {
     private static final int MAX_OBJECTS = 10;
     private static final int MAX_DAYS = 20;
     private static final int MAX_STUDENTS = 4;
-    private static final int MIN_NUMBER = 1;
+
     private static final int MIN_NAME_LETTERS = 3;
-    private static final int MIN_USER_LENGTH = 5;
-    private static final int MAX_USER_LENGTH = 8;
+    private static final int MIN_USER_LETTERS = 5;
+    private static final int MAX_USER_LETTERS = 8;
+
     private static final int CARD_NUMBER_LENGTH = 16;
     private static final int CARD_DATE_LENGTH = 7;
     private static final int CARD_CVC_LENGTH = 3;
@@ -66,7 +67,7 @@ public class UtilitiesImpl implements Check, Save {
     }
     @Override
     public Optional<String> checkUsers(final String str) {
-        return this.checkString(str, MIN_USER_LENGTH, MAX_USER_LENGTH);
+        return this.checkString(str, MIN_USER_LETTERS, MAX_USER_LETTERS);
     }
     @Override
     public Optional<String> checkCardNumber(final String str) {
@@ -96,7 +97,7 @@ public class UtilitiesImpl implements Check, Save {
         Optional<Integer> op = Optional.empty();
         if (this.checkInteger(num)) {
             Integer val = new Integer(num);
-            if (val >= MIN_NUMBER) {
+            if (val >= 1) {
                 op = Optional.of(val);
             }
         }
@@ -126,76 +127,89 @@ public class UtilitiesImpl implements Check, Save {
     }
 
     //SAVE FUNCTIONS
-    public File createFile(File f) {
+    @Override
+    public File createFile(final File f) {
         if (!f.exists()) {
             try {
                 f.createNewFile();
             } catch (IOException e) {
                 throw new IllegalStateException();
             }
-        }
-        else {
-        	if(!f.isFile()) {
-            	try {
-            		if(!f.delete()) throw new IllegalStateException();
-                    if(!f.createNewFile()) throw new IllegalStateException();
-            	} catch (SecurityException se) {
-            		throw new IllegalStateException();
-	        	} catch (IOException e) {
-	        		throw new IllegalStateException();
-	            }
-        	}
+        } else {
+            if (!f.isFile()) {
+                try {
+                    if (!f.delete()) {
+                        throw new IllegalStateException();
+                    }
+                    if (!f.createNewFile()) {
+                        throw new IllegalStateException();
+                    }
+                } catch (SecurityException se) {
+                    throw new IllegalStateException();
+                } catch (IOException e) {
+                    throw new IllegalStateException();
+                }
+            }
         }
         return f;
     }
-    public File createDir(File d) {
+    @Override
+    public File createDir(final File d) {
         if (!d.exists()) {
-        	try {
-        		d.mkdir();
-        	} catch (SecurityException se) {
-        		throw new IllegalStateException();
-            }   
-        }
-        else {
-        	if(!d.isDirectory()) {
-            	try {
-            		if(!d.delete()) throw new IllegalStateException();
-            		if(!d.mkdir()) throw new IllegalStateException();
-            	} catch (SecurityException se) {
-            		throw new IllegalStateException();
+            try {
+                d.mkdir();
+            } catch (SecurityException se) {
+                throw new IllegalStateException();
+            }
+        } else {
+            if (!d.isDirectory()) {
+                try {
+                    if (!d.delete()) {
+                        throw new IllegalStateException();
+                    }
+                    if (!d.mkdir()) {
+                        throw new IllegalStateException();
+                    }
+                } catch (SecurityException se) {
+                    throw new IllegalStateException();
                 }
-        	}
+            }
         }
         return d;
     }
-    public Optional<File> writeFile(Object obj, File f) {
-    	Optional<File> file;
+    @Override
+    public Optional<File> writeFile(final Object obj, final File f) {
+        Optional<File> file;
         if (!f.exists()) {
-            f=this.createFile(f);
+            try {
+                this.createFile(f);
+            } catch (IllegalStateException e) {
+                return Optional.empty();
+            }
         }
         try {
-            ObjectOutputStream fileWriter=new ObjectOutputStream(new FileOutputStream(f));
+            ObjectOutputStream fileWriter = new ObjectOutputStream(new FileOutputStream(f));
             fileWriter.writeObject(obj);
-            file=Optional.of(f);
+            file = Optional.of(f);
             fileWriter.close();
         } catch (IOException e) {
-            file=Optional.empty();
+            file = Optional.empty();
         }
         return file;
     }
-    public Optional<Object> readFile(File f) {
+    @Override
+    public Optional<Object> readFile(final File f) {
         Optional<Object> obj;
         try {
-            ObjectInputStream fileReader=new ObjectInputStream(new FileInputStream(f));
-            obj=Optional.of(fileReader.readObject());
+            ObjectInputStream fileReader = new ObjectInputStream(new FileInputStream(f));
+            obj = Optional.of(fileReader.readObject());
             fileReader.close();
         } catch (IOException e1) {
-            obj=Optional.empty();
+            obj = Optional.empty();
         } catch (ClassNotFoundException e) {
-            obj=Optional.empty();
+            obj = Optional.empty();
         }
         return obj;
     }
-	
-	
+
 }
