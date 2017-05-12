@@ -1,7 +1,7 @@
 package model.admin.enums;
 
 /**
- * Enumeration with all products available for a buy operation.
+ * Enumeration with all products available for buy operations.
  */
 public enum Object1 {
 
@@ -54,18 +54,18 @@ public enum Object1 {
      */
     SNOW_BOOTS;
 
-    private static final double SKIS_PRICE = 349.90;
-    private static final double SKI_BOOTS_PRICE = 149.90;
-    private static final double SKI_POLES_PRICE = 24.90;
-    private static final double SNOWBOARD_PRICE = 249.90;
-    private static final double SNOWBOARD_BOOTS_PRICE = 109.90;
-    private static final double HELMET_PRICE = 69.90;
-    private static final double SNOW_MASK_PRICE = 29.90;
-    private static final double GLOVES_PRICE = 19.90;
-    private static final double SCARF_PRICE = 14.90;
-    private static final double SNOW_COAT_PRICE = 99.90;
-    private static final double SNOW_PANTS_PRICE = 49.90;
-    private static final double SNOW_BOOTS_PRICE = 84.90;
+    private static final double SKIS_B_PRICE = 349.90;
+    private static final double SKI_BOOTS_B_PRICE = 149.90;
+    private static final double SKI_POLES_B_PRICE = 24.90;
+    private static final double SNOWBOARD_B_PRICE = 249.90;
+    private static final double SNOWBOARD_BOOTS_B_PRICE = 109.90;
+    private static final double HELMET_B_PRICE = 69.90;
+    private static final double SNOW_MASK_B_PRICE = 29.90;
+    private static final double GLOVES_B_PRICE = 19.90;
+    private static final double SCARF_B_PRICE = 14.90;
+    private static final double SNOW_COAT_B_PRICE = 99.90;
+    private static final double SNOW_PANTS_B_PRICE = 49.90;
+    private static final double SNOW_BOOTS_B_PRICE = 84.90;
 
     /**
      * 
@@ -120,18 +120,18 @@ public enum Object1 {
     }
     private double getSingleBuyPrice() {
         switch (this) {
-            case SKIS:              return SKIS_PRICE;
-            case SKI_BOOTS:         return SKI_BOOTS_PRICE;
-            case SKI_POLES:         return SKI_POLES_PRICE;
-            case SNOWBOARD:         return SNOWBOARD_PRICE;
-            case SNOWBOARD_BOOTS:   return SNOWBOARD_BOOTS_PRICE;
-            case HELMET:            return HELMET_PRICE;
-            case SNOW_MASK:         return SNOW_MASK_PRICE;
-            case GLOVES:            return GLOVES_PRICE;
-            case SCARF:             return SCARF_PRICE;
-            case SNOW_COAT:         return SNOW_COAT_PRICE;
-            case SNOW_PANTS:        return SNOW_PANTS_PRICE;
-            default:                return SNOW_BOOTS_PRICE;
+            case SKIS:              return SKIS_B_PRICE;
+            case SKI_BOOTS:         return SKI_BOOTS_B_PRICE;
+            case SKI_POLES:         return SKI_POLES_B_PRICE;
+            case SNOWBOARD:         return SNOWBOARD_B_PRICE;
+            case SNOWBOARD_BOOTS:   return SNOWBOARD_BOOTS_B_PRICE;
+            case HELMET:            return HELMET_B_PRICE;
+            case SNOW_MASK:         return SNOW_MASK_B_PRICE;
+            case GLOVES:            return GLOVES_B_PRICE;
+            case SCARF:             return SCARF_B_PRICE;
+            case SNOW_COAT:         return SNOW_COAT_B_PRICE;
+            case SNOW_PANTS:        return SNOW_PANTS_B_PRICE;
+            default:                return SNOW_BOOTS_B_PRICE;
         }
     }
 
