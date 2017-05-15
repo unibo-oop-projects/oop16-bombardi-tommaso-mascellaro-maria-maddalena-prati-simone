@@ -17,13 +17,13 @@ public class Pair<X, Y> implements Serializable {
     /**
      * Pair constructor.
      * 
-     * @param first element x of pair
-     * @param second element y of pair
+     * @param el1 element x of pair
+     * @param el2 element y of pair
      */
-    public Pair(final X first, final Y second) {
+    public Pair(final X el1, final Y el2) {
         super();
-        this.x = first;
-        this.y = second;
+        this.x = el1;
+        this.y = el2;
     }
  
     /**
