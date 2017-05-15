@@ -2,6 +2,7 @@ package model.admin.enums;
 
 import model.admin.Pair;
 
+
 /**
  * Enumeration with all types of operation.
  */

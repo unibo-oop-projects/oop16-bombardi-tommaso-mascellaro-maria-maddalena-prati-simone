@@ -1,62 +1,120 @@
 package model.admin.enums;
 
+/**
+ * Enumeration with all available skipass.
+ */
 public enum Skipass {
-	
-	HALF_DAY,
-	ONE_DAY,
-	TWO_DAYS,
-	THREE_DAYS,
-	FIVE_DAYS,
-	ONE_WEEK,
-	TEN_DAYS,
-	TWO_WEEKS;
-	
-	//DESCRIZIONE SKIPASS
-	public String getSkipassDescription() {
-		switch (this) {
-			case HALF_DAY:			return "Mezzagiornata";
-			case ONE_DAY:			return "Un Giorno";
-			case TWO_DAYS:			return "Due Giorni";
-			case THREE_DAYS:		return "Tre Giorni";
-			case FIVE_DAYS:			return "Cinque Giorni";
-			case ONE_WEEK:			return "Una Settimana";
-			case TEN_DAYS:			return "Dieci Giorni";
-			default:				return "Due Settimane";
-		}
-	}
-	
-	//PREZZO SKIPASS
-	public double getSkipassPrice(int numObj, Season season) {
-		return this.getSingleSkipassPrice(season)*numObj;
-	}
-	private double getSingleSkipassPrice(Season season) {
-		return season.getSeasonRate()*this.getSinglePrice();
-	}
-	private double getSinglePrice() {
-		switch (this) {
-			case HALF_DAY:			return 28.00;
-			case ONE_DAY:			return 40.00;
-			case TWO_DAYS:			return 75.00;
-			case THREE_DAYS:		return 106.00;
-			case FIVE_DAYS:			return 165.00;
-			case ONE_WEEK:			return 200.00;
-			case TEN_DAYS:			return 280.00;
-			default:				return 370.00;
-		}
-	}
-	
-	//DURATA SKIPASS
-	public double getDuration() {
-		switch (this) {
-			case HALF_DAY:			return 0.50;
-			case ONE_DAY:			return 1.00;
-			case TWO_DAYS:			return 2.00;
-			case THREE_DAYS:		return 3.00;
-			case FIVE_DAYS:			return 5.00;
-			case ONE_WEEK:			return 7.00;
-			case TEN_DAYS:			return 10.00;
-			default:				return 14.00;
-		}
-	}
-	
+
+    /**
+     * Half day skipass.
+     */
+    HALF_DAY,
+    /**
+     * One day skipass.
+     */
+    ONE_DAY,
+    /**
+     * Two days skipass.
+     */
+    TWO_DAYS,
+    /**
+     * Three days skipass.
+     */
+    THREE_DAYS,
+    /**
+     * Five days skipass.
+     */
+    FIVE_DAYS,
+    /**
+     * One week skipass.
+     */
+    ONE_WEEK,
+    /**
+     * Ten days skipass.
+     */
+    TEN_DAYS,
+    /**
+     * Two weeks skipass.
+     */
+    TWO_WEEKS;
+
+    private static final double HALF_DAY_DURATION = 0.50;
+    private static final double ONE_DAY_DURATION = 1.00;
+    private static final double TWO_DAYS_DURATION = 2.00;
+    private static final double THREE_DAYS_DURATION = 3.00;
+    private static final double FIVE_DAYS_DURATION = 5.00;
+    private static final double ONE_WEEK_DURATION = 7.00;
+    private static final double TEN_DAYS_DURATION = 10.00;
+    private static final double TWO_WEEKS_DURATION = 14.00;
+
+    private static final double HALF_DAY_PRICE = 28.00;
+    private static final double ONE_DAY_PRICE = 40.00;
+    private static final double TWO_DAYS_PRICE = 75.00;
+    private static final double THREE_DAYS_PRICE = 106.00;
+    private static final double FIVE_DAYS_PRICE = 165.00;
+    private static final double ONE_WEEK_PRICE = 200.00;
+    private static final double TEN_DAYS_PRICE = 280.00;
+    private static final double TWO_WEEKS_PRICE = 370.00;
+
+    /**
+     * 
+     * @return description of the skipass duration
+     */
+    public String getDescription() {
+        switch (this) {
+            case HALF_DAY:          return "Mezzagiornata";
+            case ONE_DAY:           return "Un Giorno";
+            case TWO_DAYS:          return "Due Giorni";
+            case THREE_DAYS:        return "Tre Giorni";
+            case FIVE_DAYS:         return "Cinque Giorni";
+            case ONE_WEEK:          return "Una Settimana";
+            case TEN_DAYS:          return "Dieci Giorni";
+            default:                return "Due Settimane";
+        }
+    }
+
+    /**
+     * 
+     * @param numObj
+     *          number of skipass to buy
+     * @param season
+     *          season of the skipass buy
+     * @return skipass price
+     */
+    public double getPrice(final int numObj, final Season season) {
+        return this.getSinglePrice(season) * numObj;
+    }
+    private double getSinglePrice(final Season season) {
+        return season.getSeasonRate() * this.getSinglePrice();
+    }
+    private double getSinglePrice() {
+        switch (this) {
+            case HALF_DAY:          return HALF_DAY_PRICE;
+            case ONE_DAY:           return ONE_DAY_PRICE;
+            case TWO_DAYS:          return TWO_DAYS_PRICE;
+            case THREE_DAYS:        return THREE_DAYS_PRICE;
+            case FIVE_DAYS:         return FIVE_DAYS_PRICE;
+            case ONE_WEEK:          return ONE_WEEK_PRICE;
+            case TEN_DAYS:          return TEN_DAYS_PRICE;
+            default:                return TWO_WEEKS_PRICE;
+        }
+    }
+
+    /**
+     * 
+     * @return duration of the skipass
+     */
+    public double getDuration() {
+        switch (this) {
+            case HALF_DAY:          return HALF_DAY_DURATION;
+            case ONE_DAY:           return ONE_DAY_DURATION;
+            case TWO_DAYS:          return TWO_DAYS_DURATION;
+            case THREE_DAYS:        return THREE_DAYS_DURATION;
+            case FIVE_DAYS:         return FIVE_DAYS_DURATION;
+            case ONE_WEEK:          return ONE_WEEK_DURATION;
+            case TEN_DAYS:          return TEN_DAYS_DURATION;
+            default:                return TWO_WEEKS_DURATION;
+        }
+    }
+
 }

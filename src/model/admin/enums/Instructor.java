@@ -66,15 +66,15 @@ public enum Instructor {
     public double getPrice(final int numSkiers, final Season season) {
         double price = 0.00, rate = 1.00;
         for (int count = 1; count <= numSkiers; count++) {
-            price = price + (this.getSinglePersonPrice(season) * rate);
+            price = price + (this.getSinglePrice(season) * rate);
             rate = rate - REBATE_RATE;
         }
         return price;
     }
-    private double getSinglePersonPrice(final Season season) {
-        return season.getSeasonRate() * this.getSinglePersonPrice();
+    private double getSinglePrice(final Season season) {
+        return season.getSeasonRate() * this.getSinglePrice();
     }
-    private double getSinglePersonPrice() {
+    private double getSinglePrice() {
         switch (this) {
             case SKI_1HOUR:         return PRICE_1;
             case SKI_2HOURS:        return PRICE_2;
