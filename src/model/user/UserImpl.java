@@ -27,11 +27,15 @@ public class UserImpl extends DemoImpl implements User {
     //UTENTE
     private final Map<Pair<String, String>, Pair<String, String>> users;
     private Optional<Pair<String, String>> currentUser = Optional.empty();
-    //MAGIC NUMBERS
+    //MAGIC NUMBERS AND REPS
     /**
      * months in a year.
      */
-    public static final int MONTH = 12;
+    public static final int MONTHS = 12;
+    /**
+     * String that repeats. 
+     */
+    public static final String QUANTITY = "Quantita' : ";
 
     /**
      * initialize users map with demo users.
@@ -43,16 +47,16 @@ public class UserImpl extends DemoImpl implements User {
 
     //LOGIN UTENTE
     @Override
-    public void register(final String username, final String password, final String name, final String surname) {
+    public void register(final Pair<String, String> userPass, final Pair<String, String> nameSurname) {
         for (final Pair<String, String> p : users.keySet()) {
-            if (username.equals(p.getX())) {
+            if (userPass.getX().equals(p.getX())) {
                 //USERNAME ALREADY EXIST
                 throw new IllegalStateException();
             }
         }
         //CREATE NEW USER
-        users.put(new Pair<>(username, password), new Pair<>(name, surname));
-        this.checkLogin(username, password);
+        users.put(userPass, nameSurname);
+        this.checkLogin(userPass.getX(), userPass.getY());
     }
     @Override
     public void checkLogin(final String username, final String password) {
@@ -112,7 +116,7 @@ public class UserImpl extends DemoImpl implements User {
         cart.put(this.count, new Pair<>(Operation.BUY, 
                 new Pair<>(obj.getObjectBuyPrice(quantity), obj.getObjectBuyPrice(1))));
         cartDetails.put(this.count, new Pair<>(obj.getObjectBuyPrice(quantity), 
-                new Pair<>("Acquisto " + obj.getObjectDescription(), "Quantita' : " + quantity)));
+                new Pair<>("Acquisto " + obj.getObjectDescription(), QUANTITY + quantity)));
         this.count++;
     }
     @Override
@@ -120,7 +124,7 @@ public class UserImpl extends DemoImpl implements User {
         cart.put(this.count, new Pair<>(Operation.RENT, 
                 new Pair<>(obj.getObjectRentPrice(quantity, duration, season), obj.getObjectRentPrice(quantity, 1, season))));
         cartDetails.put(this.count, new Pair<>(obj.getObjectRentPrice(quantity, duration, season), 
-                new Pair<>("Noleggio " + obj.getObjectDescription(), "Quantita' : " + quantity + "  //  Numero Giorni : " + duration)));
+                new Pair<>("Noleggio " + obj.getObjectDescription(), QUANTITY + quantity + "  //  Numero Giorni : " + duration)));
         this.count++;
     }
     @Override
@@ -128,7 +132,7 @@ public class UserImpl extends DemoImpl implements User {
         cart.put(this.count, new Pair<>(Operation.STORAGE, 
                 new Pair<>(obj.getObjectStoragePrice(numObj, duration), (double) duration)));
         cartDetails.put(this.count, new Pair<>(obj.getObjectStoragePrice(numObj, duration), 
-                new Pair<>("Deposito " + obj.getObjectDescription(), "Quantita' : " + numObj + "  //  Numero Giorni : " + duration)));
+                new Pair<>("Deposito " + obj.getObjectDescription(), QUANTITY + numObj + "  //  Numero Giorni : " + duration)));
         this.count++;
     }
     @Override
@@ -144,7 +148,7 @@ public class UserImpl extends DemoImpl implements User {
         cart.put(this.count, new Pair<>(Operation.SKIPASS, 
                 new Pair<>(skipass.getSkipassPrice(quantity, season), skipass.getDuration())));
         cartDetails.put(this.count, new Pair<>(skipass.getSkipassPrice(quantity, season), 
-                new Pair<>("Acquisto Skipass per " + skipass.getSkipassDescription(), "Quantita' : " + quantity)));
+                new Pair<>("Acquisto Skipass per " + skipass.getSkipassDescription(), QUANTITY + quantity)));
         this.count++;
     }
     @Override
@@ -217,7 +221,7 @@ public class UserImpl extends DemoImpl implements User {
             } catch (NumberFormatException e) { 
                 return false;
             }
-            if ((month <= MONTH) && (month > 0)) {
+            if ((month <= MONTHS) && (month > 0)) {
                 if (year > today.get(Calendar.YEAR)) {
                     return true;
                 } else if (year == today.get(Calendar.YEAR) && month >= today.get(Calendar.MONTH)) {
