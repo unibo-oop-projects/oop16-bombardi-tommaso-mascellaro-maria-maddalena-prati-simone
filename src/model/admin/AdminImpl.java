@@ -50,7 +50,7 @@ public class AdminImpl extends DemoImpl implements Admin {
 	public Set<Object1> getBuyObjects() {	
 		Set<Object1> set = new TreeSet<>(new Comparator<Object1>() {
 			public int compare(Object1 o1, Object1 o2) {
-				return o1.getObjectDescription().compareTo(o2.getObjectDescription());
+				return o1.getDescription().compareTo(o2.getDescription());
 			}			
 		});
 		set.addAll(Arrays.asList(Object1.values()));
@@ -59,7 +59,7 @@ public class AdminImpl extends DemoImpl implements Admin {
 	public Set<Object2> getRentAndStorageObjects() {
 		Set<Object2> set = new TreeSet<>(new Comparator<Object2>() {
 			public int compare(Object2 o1, Object2 o2) {
-				return o1.getObjectDescription().compareTo(o2.getObjectDescription());
+				return o1.getDescription().compareTo(o2.getDescription());
 			}			
 		});
 		set.addAll(Arrays.asList(Object2.values()));
@@ -95,7 +95,7 @@ public class AdminImpl extends DemoImpl implements Admin {
 	public Set<Operation> getOperationTypes() {
 		Set<Operation> set = new TreeSet<>(new Comparator<Operation>() {
 			public int compare (Operation t1, Operation t2) {
-				return t1.getOperationDescription().compareTo(t2.getOperationDescription());
+				return t1.getDescription().compareTo(t2.getDescription());
 			}
 		});
 		set.addAll(Arrays.asList(Operation.values()));
@@ -104,47 +104,47 @@ public class AdminImpl extends DemoImpl implements Admin {
 	public Instructor getInstructor(String description) {
 		Instructor inst=null;
 		for(Instructor elem : this.getInstructors()) {
-			if(elem.getInstructorDescription().equals(description)) inst=elem;
+			if(elem.getDescription().equals(description)) inst=elem;
 		}
 		return inst;
 	}
 	public Skipass getSkipass(String description) {
 		Skipass sk=null;
 		for(Skipass elem : this.getSkipass()) {
-			if(elem.getSkipassDescription().equals(description)) sk=elem;
+			if(elem.getDescription().equals(description)) sk=elem;
 		}
 		return sk;
 	}
-	public Season getSeason(String detail) {
+	public Season getSeason(String period) {
 		Season seas=null;
 		for(Season elem : this.getSeasons()) {
-			if(elem.getSeasonDetail().equals(detail)) seas=elem;
+			if(elem.getPeriod().equals(period)) seas=elem;
 		}
 		return seas;
 	}
 	public Operation getOperationType(String description) {
 		Operation type=null;
 		for(Operation elem : this.getOperationTypes()) {
-			if(elem.getOperationDescription().equals(description)) type=elem;
+			if(elem.getDescription().equals(description)) type=elem;
 		}
 		return type;
 	}
 	
 	//CALCOLO PREZZO
 	public double getBuyPrice(Object1 obj, int numObj) {
-		return obj.getObjectBuyPrice(numObj);
+		return obj.getBuyPrice(numObj);
 	}
 	public double getRentPrice(Object2 obj, int numObj, int numDays, Season season) {
-		return obj.getObjectRentPrice(numObj, numDays, season);
+		return obj.getRentPrice(numObj, numDays, season);
 	}
 	public double getInstructorPrice(Instructor inst, int numSkiers, Season season) {
-		return inst.getInstructorPrice(numSkiers, season);
+		return inst.getPrice(numSkiers, season);
 	}
 	public double getSkipassPrice(Skipass skip, int numObj, Season season) {
-		return skip.getSkipassPrice(numObj, season);
+		return skip.getPrice(numObj, season);
 	}
 	public double getStoragePrice(Object2 obj, int numObj, int numDays) {
-		return obj.getObjectStoragePrice(numObj, numDays);
+		return obj.getStoragePrice(numObj, numDays);
 	}
 	
 	//MEMORIZZAZIONE OPERAZIONI
@@ -185,7 +185,7 @@ public class AdminImpl extends DemoImpl implements Admin {
 		return set;
 	}
 	public String getOperationDescription(Pair<Integer, String> operation) {
-		return this.getOperations().get(operation).getX().getOperationDescription();
+		return this.getOperations().get(operation).getX().getDescription();
 	}
 	public String getOperationDetail(Pair<Integer, String> operation) {
 		return this.getOperations().get(operation).getX().getValueDescription()+"= "+this.getOperations().get(operation).getY().getY();
@@ -222,9 +222,7 @@ public class AdminImpl extends DemoImpl implements Admin {
 		return new Pair<Double, Double>(gain1, gain2);
 	}
 	private Pair<Double, Double> getOperationGain(Pair<Integer, String> operation) {
-		return this.getOperations().get(operation).getX().getOperationGain(this.getOperations().get(operation).getY());
+		return this.getOperations().get(operation).getX().getGain(this.getOperations().get(operation).getY());
 	}
-
-
 
 }

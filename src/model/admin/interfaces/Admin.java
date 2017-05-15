@@ -28,7 +28,7 @@ public interface Admin {
     Set<Operation> getOperationTypes();
     Instructor getInstructor(String description);
     Skipass getSkipass(String description);
-    Season getSeason(String description);
+    Season getSeason(String period);
     Operation getOperationType(String description);
 
     //CALCOLO PREZZO
