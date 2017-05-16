@@ -26,13 +26,11 @@ public interface User {
     //USER LOGIN
     /**
      * register a new user.
-     * @param username username chosen by user who want to register
-     * @param password password chosen by user who want to register
-     * @param name name of user who want to register
-     * @param surname surname of user who want to register
+     * @param userPass pair with username and password chosen by user who want to register
+     * @param nameSurname pair with name and surname of the user who want to register
      * @throws IllegalStateException if the username chosen already exists
      */
-    void register(String username, String password, String name, String surname) throws IllegalStateException;
+    void register(Pair<String, String> userPass, Pair<String, String> nameSurname) throws IllegalStateException;
     /**
      * @param username user input in login panel
      * @param password password input in login panel
