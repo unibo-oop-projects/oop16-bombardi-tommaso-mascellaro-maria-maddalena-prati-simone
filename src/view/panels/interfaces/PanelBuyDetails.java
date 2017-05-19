@@ -9,21 +9,78 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import model.admin.enums.Object1;
-
+/**
+ * 
+ * panel by details interface.
+ *
+ */
 public interface PanelBuyDetails {
-	public JPanel getPanelBuyDetails();
-	public JButton getBtnRetMenu();
-	public JButton getBtnCart();
-	public JButton getBtnAddCart();
-	public JButton getPrice();
-	public String getNumObj();
-	public Optional<Object1> getObj();
-	public void setObject(Object1 ob);
-	public void resetObject();
-	public void addDetails();
-	public void removeDetails();
-	public void setPriceLabel(String s);
-	public JTextField getTextNum();
-	public void removeLabel();
-	public JComboBox<String> getComboSize();
+    /**
+     * 
+     * @return panel whit details
+     */
+    JPanel getPanelBuyDetails();
+    /**
+     * 
+     * @return button for the previous panel
+     */
+    JButton getBtnRetMenu();
+    /**
+     * 
+     * @return button for the panel cart
+     */
+    JButton getBtnCart();
+    /**
+     * 
+     * @return button for add object to cart
+     */
+    JButton getBtnAddCart();
+    /**
+     * 
+     * @return button for add label price to the panel
+     */
+    JButton getPrice();
+    /**
+     * 
+     * @return object
+     */
+    Optional<Object1> getObj();
+    /**
+     * 
+     * @return number object textField 
+     */
+    JTextField getTextNum();
+    /**
+     * 
+     * @return comboBox size
+     */
+    JComboBox<String> getComboSize();
+    /**
+     * 
+     * @param ob
+     *          object to buy
+     */
+    void setObject(Object1 ob);
+    /**
+     * reset object.
+     */
+    void resetObject();
+    /**
+     *  add details to the panel.
+     */
+    void addDetails();
+    /**
+     *  remove detail in the panel.
+     */
+    void removeDetails();
+    /**
+     * 
+     * @param s
+     *          object price
+     */
+    void setPriceLabel(String s);
+    /**
+     * remove label in the panel.
+     */
+    void removeLabel();
 }
