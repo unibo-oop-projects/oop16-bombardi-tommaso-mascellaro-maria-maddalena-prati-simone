@@ -5,19 +5,71 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import model.admin.Pair;
-
+/**
+ * 
+ * panel cart interface.
+ *
+ */
 public interface PanelCart {
-	
-	public JPanel getPanelCart();
-	public JButton getBtnRetMenu();
-	public JButton getBtnFinishOp();
-	public JButton getBtnDeleteCart();
-	public JButton getBtnDeleteOperation();
-	public JTextField getOp();
-	public void addTableRow(Integer num,  Pair<String, Pair<String, String>> price);
-	public void deleteOp(Integer i);
-	public void deleteTable();
-	public String getOperationDelete();
-	public void addLabelPrice(String price);
+
+    /**
+     * 
+     * @return panel cart
+     */
+    JPanel getPanelCart();
+    /**
+     * 
+     * @return button for the previous panel
+     */
+    JButton getBtnRetMenu();
+    /**
+     * 
+     * @return button for finish operation
+     */
+    JButton getBtnFinishOp();
+    /**
+     * 
+     * @return button to empty the cart
+     */
+    JButton getBtnDeleteCart();
+    /**
+     * 
+     * @return button to delete operation
+     */
+    JButton getBtnDeleteOperation();
+    /**
+     * 
+     * @return operation number
+     */
+    JTextField getOp();
+    /**
+     * 
+     * @param num
+     *          operation number
+     * @param price
+     *          description, information, price
+     */
+    void addTableRow(Integer num,  Pair<String, Pair<String, String>> price);
+    /**
+     * 
+     * @param i
+     *          operation
+     */
+    void deleteOp(Integer i);
+    /**
+     * empty table.
+     */
+    void deleteTable();
+    /**
+     * 
+     * @return operation to delete
+     */
+    String getOperationDelete();
+    /**
+     * 
+     * @param price
+     *          label with total price
+     */
+    void addLabelPrice(String price);
 
 }
