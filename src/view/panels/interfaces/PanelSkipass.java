@@ -3,17 +3,50 @@ package view.panels.interfaces;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-
+/**
+ * 
+ * panel skipass interface.
+ *
+ */
 public interface PanelSkipass {
-	public JPanel getPanelSkipass();
-	public JButton getBtnReturnMenu();
-	public JButton getBtnCart();
-	public JButton getBtnAddCart();
-	public String getNum();
-	public String getDay();
-	public String getSeason();
-	public JTextField getTextNum();
-	public void removeLabel();
-
+    /**
+     * 
+     * @return panel skipass
+     */
+    JPanel getPanelSkipass();
+    /**
+     * 
+     * @return button for previous panel
+     */
+    JButton getBtnReturnMenu();
+    /**
+     * 
+     * @return button for panel cart
+     */
+    JButton getBtnCart();
+    /**
+     * 
+     * @return button for add skipass to cart
+     */
+    JButton getBtnAddCart();
+    /**
+     * 
+     * @return days
+     */
+    String getDay();
+    /**
+     * 
+     * @return season
+     */
+    String getSeason();
+    /**
+     * 
+     * @return quantity
+     */
+    JTextField getTextNum();
+    /**
+     * remove label price.
+     */
+    void removeLabel();
 
 }
