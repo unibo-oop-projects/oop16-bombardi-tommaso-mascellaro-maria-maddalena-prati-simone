@@ -12,7 +12,7 @@ import model.admin.enums.Skipass;
 import model.admin.interfaces.Demo;
 
 /**
- *
+ * Demo implementation.
  */
 public class DemoImpl implements Demo {
 
@@ -37,27 +37,28 @@ public class DemoImpl implements Demo {
 
     @Override
     public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> demoOperations() {
+        int numOp = 0;
         Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> operations = new HashMap<>();
-        operations.put(new Pair<Integer, String>(1, "anto63"), new Pair<Operation, Pair<Double, Double>>(Operation.BUY,
+        operations.put(new Pair<Integer, String>(numOp++, "anto63"), new Pair<Operation, Pair<Double, Double>>(Operation.BUY,
                 new Pair<Double, Double>(Object1.SKI_BOOTS.getBuyPrice(2), Object1.SKI_BOOTS.getBuyPrice(1))));
-        operations.put(new Pair<Integer, String>(2, "laura90"), new Pair<Operation, Pair<Double, Double>>(Operation.RENT,
-                new Pair<Double, Double>(Object2.SKIS.getRentPrice(1, 5, Season.MID_SEASON), Object2.SKIS.getRentPrice(1, 1, Season.MID_SEASON))));
-        operations.put(new Pair<Integer, String>(3, "mario78"), new Pair<Operation, Pair<Double, Double>>(Operation.SKIPASS,
-                new Pair<Double, Double>(Skipass.FIVE_DAYS.getPrice(2, Season.HIGH_SEASON), 5.0)));
-        operations.put(new Pair<Integer, String>(4, "robi85"), new Pair<Operation, Pair<Double, Double>>(Operation.STORAGE, 
-                new Pair<Double, Double>(Object2.SNOWBOARD.getStoragePrice(3, 7), 7.0)));
-        operations.put(new Pair<Integer, String>(5, "anto63"), new Pair<Operation, Pair<Double, Double>>(Operation.INSTRUCTOR,
+        operations.put(new Pair<Integer, String>(numOp++, "laura90"), new Pair<Operation, Pair<Double, Double>>(Operation.RENT,
+                new Pair<Double, Double>(Object2.SKIS.getRentPrice(1, 3, Season.MID_SEASON), Object2.SKIS.getRentPrice(1, 1, Season.MID_SEASON))));
+        operations.put(new Pair<Integer, String>(numOp++, "mario78"), new Pair<Operation, Pair<Double, Double>>(Operation.SKIPASS,
+                new Pair<Double, Double>(Skipass.TWO_DAYS.getPrice(2, Season.HIGH_SEASON), 2.00)));
+        operations.put(new Pair<Integer, String>(numOp++, "robi85"), new Pair<Operation, Pair<Double, Double>>(Operation.STORAGE, 
+                new Pair<Double, Double>(Object2.SNOWBOARD.getStoragePrice(3, 4), 4.0)));
+        operations.put(new Pair<Integer, String>(numOp++, "anto63"), new Pair<Operation, Pair<Double, Double>>(Operation.INSTRUCTOR,
                 new Pair<Double, Double>(Instructor.SKI_2HOURS.getPrice(1, Season.OFF_SEASON), 2.00)));
-        operations.put(new Pair<Integer, String>(6, "laura90"), new Pair<Operation, Pair<Double, Double>>(Operation.RENT,
+        operations.put(new Pair<Integer, String>(numOp++, "laura90"), new Pair<Operation, Pair<Double, Double>>(Operation.RENT,
                 new Pair<Double, Double>(Object2.SKI_POLES.getRentPrice(2, 10, Season.HIGH_SEASON), Object2.SKI_POLES.getRentPrice(2, 1, Season.HIGH_SEASON))));
-        operations.put(new Pair<Integer, String>(7, "mario78"), new Pair<Operation, Pair<Double, Double>>(Operation.BUY, 
+        operations.put(new Pair<Integer, String>(numOp++, "mario78"), new Pair<Operation, Pair<Double, Double>>(Operation.BUY, 
                 new Pair<Double, Double>(Object1.HELMET.getBuyPrice(4), Object1.HELMET.getBuyPrice(1))));
-        operations.put(new Pair<Integer, String>(8, "robi85"), new Pair<Operation, Pair<Double, Double>>(Operation.SKIPASS,
+        operations.put(new Pair<Integer, String>(numOp++, "robi85"), new Pair<Operation, Pair<Double, Double>>(Operation.SKIPASS,
                 new Pair<Double, Double>(Skipass.HALF_DAY.getPrice(3, Season.OFF_SEASON), 0.5)));
-        operations.put(new Pair<Integer, String>(9, "anto63"), new Pair<Operation, Pair<Double, Double>>(Operation.INSTRUCTOR,
+        operations.put(new Pair<Integer, String>(numOp++, "anto63"), new Pair<Operation, Pair<Double, Double>>(Operation.INSTRUCTOR,
                 new Pair<Double, Double>(Instructor.SNOWBOARD_1HOUR.getPrice(2, Season.MID_SEASON), 1.00)));
-        operations.put(new Pair<Integer, String>(10, "robi85"), new Pair<Operation, Pair<Double, Double>>(Operation.STORAGE, 
-                new Pair<Double, Double>(Object2.SKIS.getStoragePrice(1, 13), 13.0)));
+        operations.put(new Pair<Integer, String>(numOp++, "robi85"), new Pair<Operation, Pair<Double, Double>>(Operation.STORAGE, 
+                new Pair<Double, Double>(Object2.SKIS.getStoragePrice(1, 3), 3.0)));
         return operations;
     }
 
