@@ -1,13 +1,33 @@
 package view.panels.interfaces;
 
 import javax.swing.JButton;
-import javax.swing.JPanel;
 
+import javax.swing.JPanel;
+/**
+ * 
+ * panel base interface.
+ *
+ */
 public interface PanelBase {
 
-	public JPanel getPanelBase();
-	public JPanel getPanelWelcome();
-	public JButton getBtnUserPanel();
-	public JButton getBtnAdminPanel();
-	
+    /**
+     * 
+     * @return panelBase
+     */
+    JPanel getPanelBase();
+    /**
+     * 
+     * @return the panelWelcome
+     */
+    JPanel getPanelWelcome();
+    /**
+     * 
+     * @return button for the panel User
+     */
+    JButton getBtnUserPanel();
+    /**
+     * 
+     * @return button for panel administrator
+     */
+    JButton getBtnAdminPanel();
 }

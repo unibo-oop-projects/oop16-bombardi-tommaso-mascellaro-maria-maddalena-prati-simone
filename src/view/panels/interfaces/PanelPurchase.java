@@ -3,38 +3,95 @@ package view.panels.interfaces;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-
+/**
+ * 
+ * panel purchase interface.
+ *
+ */
 public interface PanelPurchase {
-	
-	public JPanel getPanelPurchase();
-	public JButton getBtnRetMenu();
-	public JButton getBtnLogin();
-	public JButton getBtnReg();
-	public String getUser();
-	public String getPass();
-	public String getUser2();
-	public String getPass2();
-	public String getSurname();
-	public String getName();
-	
-	public void addLabel(String name);
-	public void deleteLabel();
-	public String getOwner();
-	public String getCard();
-	public String getDate();
-	public String getCvc();
-	public JButton getBtnPay();
-	
-	public JTextField getTextUser();
-	public JTextField getTextPass();
-	public JTextField getTextUser2();
-	public JTextField getTextPass2();
-	public JTextField getTextName();
-	public JTextField getTextSurname();
-	public JTextField getTextCard();
-	public JTextField getTextOwner();
-	public JTextField getTextDate();
-	public JTextField getTextCvc();
-
-
+    /**
+     * 
+     * @return panel purchase
+     */
+    JPanel getPanelPurchase();
+    /**
+     * 
+     * @return button for the previous panel
+     */
+    JButton getBtnRetMenu();
+    /**
+     * 
+     * @return button login
+     */
+    JButton getBtnLogin();
+    /**
+     * 
+     * @return button registration
+     */
+    JButton getBtnReg();
+    /**
+     * 
+     * @param n
+     *          name user
+     */
+    void addLabel(String n);
+    /**
+     * delete label name.
+     */
+    void deleteLabel();
+    /**
+     * 
+     * @return button payment
+     */
+    JButton getBtnPay();
+    /**
+     * 
+     * @return textField user name
+     */
+    JTextField getTextUser();
+    /**
+     * 
+     * @return textFielf password
+     */
+    JTextField getTextPass();
+    /**
+     * 
+     * @return textField user name new user
+     */
+    JTextField getTextUser2();
+    /**
+     * 
+     * @return textField password new user
+     */
+    JTextField getTextPass2();
+    /**
+     * 
+     * @return textField name user
+     */
+    JTextField getTextName();
+    /**
+     * 
+     * @return textField surname user
+     */
+    JTextField getTextSurname();
+    /**
+     * 
+     * @return textField Card
+     */
+    JTextField getTextCard();
+    /**
+     * 
+     * @return textField Owner
+     */
+    JTextField getTextOwner();
+    /**
+     * 
+     * @return textField date
+     */
+    JTextField getTextDate();
+    /**
+     * 
+     * @return textField CVC
+     */
+    JTextField getTextCvc();
 }

@@ -6,10 +6,30 @@ import javax.swing.JButton;
 import javax.swing.JPanel;
 
 import model.admin.enums.Object1;
-
+/**
+ * 
+ * panel buy interface.
+ *
+ */
 public interface PanelBuy {
-	public JPanel getPanelBuy();
-	public JButton getBtnRetMenu();
-	public JButton getBtnCart();
-	public Map<JButton, Object1> getBtnObj();
+    /**
+     * 
+     * @return panelBuy
+     */
+    JPanel getPanelBuy();
+    /**
+     * 
+     * @return button for the previous panel
+     */
+    JButton getBtnRetMenu();
+    /**
+     * 
+     * @return button for the panel cart
+     */
+    JButton getBtnCart();
+    /**
+     * 
+     * @return map with buttons of the items to buy
+     */
+    Map<JButton, Object1> getBtnObj();
 }

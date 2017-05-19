@@ -6,10 +6,30 @@ import javax.swing.JButton;
 import javax.swing.JPanel;
 
 import model.admin.enums.Object2;
-
+/**
+ * 
+ *panel rent interface.
+ *
+ */
 public interface PanelRent {
-	public JPanel getPanelRent();
-	public JButton getBtnReturnMenu();
-	public JButton getBtnCart();
-	public Map<JButton, Object2> getBtnObj();
+    /**
+     * 
+     * @return panel rent
+     */
+    JPanel getPanelRent();
+    /**
+     * 
+     * @return button for the previous panel
+     */
+    JButton getBtnReturnMenu();
+    /**
+     * 
+     * @return button for panel cart
+     */
+    JButton getBtnCart();
+    /**
+     * 
+     * @return map with buttons of the items to rent
+     */
+    Map<JButton, Object2> getBtnObj();
 }

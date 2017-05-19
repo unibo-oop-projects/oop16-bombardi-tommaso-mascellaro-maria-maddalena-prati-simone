@@ -6,10 +6,30 @@ import javax.swing.JButton;
 import javax.swing.JPanel;
 
 import model.admin.enums.Object2;
-
+/**
+ * 
+ * panel storage interface.
+ *
+ */
 public interface PanelStorage {
-	public JPanel getPanelStorage();
-	public JButton getBtnReturnMenu();
-	public JButton getBtnCart();
-	public Map<JButton, Object2> getBtnObj();
+    /**
+     * 
+     * @return panel storage
+     */
+    JPanel getPanelStorage();
+    /**
+     * 
+     * @return button for previous panel
+     */
+    JButton getBtnReturnMenu();
+    /**
+     * 
+     * @return button for panel cart
+     */
+    JButton getBtnCart();
+    /**
+     * 
+     * @return map with buttons of the items to storage
+     */
+    Map<JButton, Object2> getBtnObj();
 }
