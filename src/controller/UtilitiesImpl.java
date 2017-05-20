@@ -178,6 +178,16 @@ public class UtilitiesImpl implements Check, Save {
         return d;
     }
     @Override
+    public void deleteFile(final File f) {
+        try {
+            if (!f.delete()) {
+                throw new IllegalStateException();
+            }
+        } catch (SecurityException se) {
+            throw new IllegalStateException();
+        }
+    }
+    @Override
     public Optional<File> writeFile(final Object obj, final File f) {
         Optional<File> file;
         if (!f.exists()) {
