@@ -81,13 +81,13 @@ public class PanelRentDetailsImpl extends JPanel implements PanelRentDetails {
     }
     @Override
     public void addDetails() {
-        final ImageIcon img = new ImageIcon(getClass().getResource(obj.get().getObjectImage()));
+        final ImageIcon img = new ImageIcon(getClass().getResource(obj.get().getImage()));
         final Image scaledImage = img.getImage().getScaledInstance(FrameSize.WIDTH.getValue() / 3, FrameSize.HEIGHT.getValue() / 2, Image.SCALE_DEFAULT);
         img.setImage(scaledImage);
         this.labImg = new JLabel(img);
         this.labImg.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C20.getDimension()), (int) (FrameSize.HEIGHT.getValue() /  Dimension.H_C22.getDimension()), (int) (FrameSize.WIDTH.getValue() / 3), FrameSize.HEIGHT.getValue() / 2);
         this.add(labImg);
-        this.labTitle = new JLabel(obj.get().getObjectDescription());
+        this.labTitle = new JLabel(obj.get().getDescription());
         this.labTitle.setBounds((int) (FrameSize.WIDTH.getValue() / 2), (int) (FrameSize.HEIGHT.getValue() /  Dimension.H_C22.getDimension()), FrameSize.WIDTH.getValue() / 2, (int) (FrameSize.HEIGHT.getValue() /  Dimension.H_C22.getDimension()));
         this.labTitle.setFont(new Font("Tahoma", Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB.getDimension())));
         this.labTitle.setForeground(Color.RED);
@@ -103,7 +103,7 @@ public class PanelRentDetailsImpl extends JPanel implements PanelRentDetails {
         this.add(labSeason);
         this.comboSeason = new JComboBox<String>();
         for (final Season elem : ci.getSeasons()) {
-            this.comboSeason.addItem(elem.getSeasonDetail());
+            this.comboSeason.addItem(elem.getPeriod());
         }
         this.comboSeason.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C3.getDimension()), (int) (FrameSize.HEIGHT.getValue() /  Dimension.H_C16.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
         this.add(comboSeason);

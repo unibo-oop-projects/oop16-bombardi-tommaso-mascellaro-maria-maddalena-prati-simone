@@ -43,9 +43,9 @@ public class PanelRentImpl extends JPanel implements PanelRent {
         int countCol = 0;
         int countRig = 0;
         for (final Object2 obj : ci.getRentAndStorageObjects()) {
-            final ImageIcon icon = new ImageIcon(getClass().getResource(obj.getObjectImage()));
+            final ImageIcon icon = new ImageIcon(getClass().getResource(obj.getImage()));
             final JButton bt = new JButton(icon);
-            final JLabel jl = new JLabel(obj.getObjectDescription());
+            final JLabel jl = new JLabel(obj.getDescription());
             final Image scaledImage = icon.getImage().getScaledInstance((int) (FrameSize.WIDTH.getValue() / Dimension.W_C17.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C18.getDimension()), Image.SCALE_DEFAULT);
             icon.setImage(scaledImage);
             bt.setBounds((int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()) + (FrameSize.WIDTH.getValue() / 4 * countCol), (int) (FrameSize.HEIGHT.getValue() / Dimension.W_C18.getDimension()) + (int) ((FrameSize.HEIGHT.getValue() / Dimension.H_C14.getDimension() * countRig)), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C17.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C18.getDimension()));

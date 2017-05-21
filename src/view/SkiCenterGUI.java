@@ -583,8 +583,10 @@ public class SkiCenterGUI extends JFrame  {
             @Override
             public void actionPerformed(final ActionEvent e) {
                 boolean login = true;
+                final Pair<String, String> up = new Pair<String, String>(panelPurchaseObj.getTextUser2().getText(), panelPurchaseObj.getTextPass2().getText());
+                final Pair<String, String> ns = new Pair<String, String>(panelPurchaseObj.getTextName().getText(), panelPurchaseObj.getTextSurname().getText());
                 try {
-                    ci.registerUser(panelPurchaseObj.getTextUser2().getText(), panelPurchaseObj.getTextPass2().getText(), panelPurchaseObj.getTextName().getText(), panelPurchaseObj.getTextSurname().getText());
+                    ci.registerUser(up, ns);
                 } catch (IllegalArgumentException exc) {
                     JOptionPane.showMessageDialog(null, "Le credenziali devono essere stringhe alfanumeriche (5-8 caratteri) e devi inserire un nome esistente");
                     login = false;
@@ -724,7 +726,7 @@ public class SkiCenterGUI extends JFrame  {
             public void actionPerformed(final ActionEvent arg0) {
                 final List<Object> values = new ArrayList<>();
                 for (final Operation op : ci.getOperationTypes()) {
-                    values.add(op.getOperationDescription());
+                    values.add(op.getDescription());
                 }
                 final Object input = JOptionPane.showInputDialog(null, "Scegli l'operazione da visualizzare", "Operazioni", JOptionPane.INFORMATION_MESSAGE, null, values.toArray(), values.get(0));
                 if (input != null) {
