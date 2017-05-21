@@ -65,7 +65,7 @@ public class PanelLoginAdminImpl extends JPanel implements PanelLoginAdmin {
         this.login.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C15.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
         labelImg.add(login);
         //BOTTONE MENU
-        this.btnReturnMenu = new JButton("Torna al men�");
+        this.btnReturnMenu = new JButton("Torna al menu'");
         this.btnReturnMenu.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C3.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
         labelImg.add(btnReturnMenu);
         this.add(labelImg);
@@ -92,4 +92,5 @@ public class PanelLoginAdminImpl extends JPanel implements PanelLoginAdmin {
     public JButton getBtnReturnMenu() {
         return this.btnReturnMenu;
     }
+
 }

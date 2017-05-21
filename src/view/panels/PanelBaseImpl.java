@@ -60,6 +60,12 @@ public class PanelBaseImpl extends JPanel implements PanelBase {
     public JPanel getPanelBase() {
         return this;
     }
+
+    @Override
+    public JPanel getPanelWelcome() {
+        return this.panelWelcome;
+    }
+
     @Override
     public JButton getBtnUserPanel() {
         return this.btnUser;
@@ -68,9 +74,5 @@ public class PanelBaseImpl extends JPanel implements PanelBase {
     @Override
     public JButton getBtnAdminPanel() {
         return this.btnAdmin;
-    }
-    @Override
-    public JPanel getPanelWelcome() {
-        return this.panelWelcome;
     }
 }

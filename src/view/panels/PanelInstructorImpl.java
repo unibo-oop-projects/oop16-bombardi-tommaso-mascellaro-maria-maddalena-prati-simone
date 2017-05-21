@@ -54,7 +54,7 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
         this.add(hours);
         this.listHours = new JComboBox<String>();
         for (final Instructor elem : ci.getInstructors()) {
-            this.listHours.addItem(elem.getInstructorDescription());
+            this.listHours.addItem(elem.getDescription());
         }
         this.listHours.setBounds((int) (FrameSize.WIDTH.getValue() / 2), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C18.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
         this.add(listHours);
@@ -64,7 +64,7 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
         this.add(season);
         this.listSeason = new JComboBox<String>();
         for (final Season elem : ci.getSeasons()) {
-            this.listSeason.addItem(elem.getSeasonDetail());
+            this.listSeason.addItem(elem.getPeriod());
         }
         this.listSeason.setBounds((int) (FrameSize.WIDTH.getValue() / 2), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C13.getDimension()), FrameSize.WIDTH.getValue() / 4, (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
         this.add(listSeason);

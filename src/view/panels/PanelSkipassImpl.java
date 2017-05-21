@@ -52,11 +52,11 @@ public class PanelSkipassImpl extends JPanel implements PanelSkipass {
         //GIORNI
         this.listDays = new JComboBox<String>();
         for (final Skipass elem : ci.getSkipass()) {
-            this.listDays.addItem(elem.getSkipassDescription());
+            this.listDays.addItem(elem.getDescription());
         }
         this.listSeason = new JComboBox<String>();
         for (final Season elem : ci.getSeasons()) {
-            this.listSeason.addItem(elem.getSeasonDetail());
+            this.listSeason.addItem(elem.getPeriod());
         }
         final JLabel days = new JLabel("Scegli la durata");
         days.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C16.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C18.getDimension()), FrameSize.WIDTH.getValue() / 4, (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
