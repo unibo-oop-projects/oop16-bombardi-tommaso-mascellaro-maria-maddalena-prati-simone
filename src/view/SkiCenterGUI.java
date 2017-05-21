@@ -1,4 +1,4 @@
-package view;
+﻿package view;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -583,10 +583,8 @@ public class SkiCenterGUI extends JFrame  {
             @Override
             public void actionPerformed(final ActionEvent e) {
                 boolean login = true;
-                final Pair<String, String> up = new Pair<String, String>(panelPurchaseObj.getTextUser2().getText(), panelPurchaseObj.getTextPass2().getText());
-                final Pair<String, String> ns = new Pair<String, String>(panelPurchaseObj.getTextName().getText(), panelPurchaseObj.getTextSurname().getText());
                 try {
-                    ci.registerUser(up, ns);
+                    ci.registerUser(panelPurchaseObj.getTextUser2().getText(), panelPurchaseObj.getTextPass2().getText(), panelPurchaseObj.getTextName().getText(), panelPurchaseObj.getTextSurname().getText());
                 } catch (IllegalArgumentException exc) {
                     JOptionPane.showMessageDialog(null, "Le credenziali devono essere stringhe alfanumeriche (5-8 caratteri) e devi inserire un nome esistente");
                     login = false;
