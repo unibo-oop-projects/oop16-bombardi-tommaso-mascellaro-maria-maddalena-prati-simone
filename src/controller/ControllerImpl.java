@@ -307,7 +307,7 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
     public void registerUser(final String username, final String password, final String name, final String surname) {
         if (this.checkName(name).isPresent() && this.checkName(surname).isPresent()
                 && this.checkUsers(username).isPresent() && this.checkUsers(password).isPresent()) {
-            this.mu.register(username, password, name, surname);
+            this.mu.register(new Pair<String, String>(username, password), new Pair<String, String>(name, surname));
             if (!this.writeFile(this.mu.getUsers(), this.fileUsers).isPresent()) {
                 throw new UnsupportedOperationException();
             }
