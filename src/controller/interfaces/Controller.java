@@ -361,7 +361,7 @@ public interface Controller {
      * Reset application.
      * 
      * @throws UnsupportedOperationException
-     *              if an error occurs while deleting database files
+     *              if an error occurs while writing demo operations or users on database file
      */
     void resetApplication() throws UnsupportedOperationException;
 
