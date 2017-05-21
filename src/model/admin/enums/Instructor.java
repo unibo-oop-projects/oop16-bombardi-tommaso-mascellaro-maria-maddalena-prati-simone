@@ -41,8 +41,9 @@ public enum Instructor {
     private static final double REBATE_RATE = 0.25;
 
     /**
+     * Get description.
      * 
-     * @return description of the lesson
+     * @return a string which represents the description of the lesson
      */
     public String getDescription() {
         switch (this) {
@@ -56,12 +57,13 @@ public enum Instructor {
     }
 
     /**
+     * Get price.
      * 
      * @param numSkiers
-     *          number of skiers at the lesson
+     *          integer which represents the number of skiers at the lesson
      * @param season
-     *          season of the lesson
-     * @return price of the lesson
+     *          enum value which represents the season of the lesson
+     * @return a double which represents the price of the lesson
      */
     public double getPrice(final int numSkiers, final Season season) {
         double price = 0.00, rate = 1.00;
@@ -72,7 +74,7 @@ public enum Instructor {
         return price;
     }
     private double getSinglePrice(final Season season) {
-        return season.getSeasonRate() * this.getSinglePrice();
+        return season.getRate() * this.getSinglePrice();
     }
     private double getSinglePrice() {
         switch (this) {
@@ -86,8 +88,9 @@ public enum Instructor {
     }
 
     /**
+     * Get duration.
      * 
-     * @return duration of the lesson
+     * @return a double which represents the duration of the lesson
      */
     public double getDuration() {
         switch (this) {
