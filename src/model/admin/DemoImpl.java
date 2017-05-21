@@ -37,7 +37,7 @@ public class DemoImpl implements Demo {
 
     @Override
     public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> demoOperations() {
-        int numOp = 0;
+        int numOp = 1;
         Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> operations = new HashMap<>();
         operations.put(new Pair<Integer, String>(numOp++, "anto63"), new Pair<Operation, Pair<Double, Double>>(Operation.BUY,
                 new Pair<Double, Double>(Object1.SKI_BOOTS.getBuyPrice(2), Object1.SKI_BOOTS.getBuyPrice(1))));
