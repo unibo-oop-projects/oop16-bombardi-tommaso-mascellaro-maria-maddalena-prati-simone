@@ -57,8 +57,9 @@ public enum Skipass {
     private static final double TWO_WEEKS_PRICE = 370.00;
 
     /**
+     * Get description.
      * 
-     * @return description of the skipass duration
+     * @return a string which represents the description of the skipass duration
      */
     public String getDescription() {
         switch (this) {
@@ -74,18 +75,19 @@ public enum Skipass {
     }
 
     /**
+     * Get price.
      * 
      * @param numObj
-     *          number of skipass to buy
+     *          integer which represents the number of skipass to buy
      * @param season
-     *          season of the skipass buy
-     * @return skipass price
+     *          enum value which represents the season of the skipass buy
+     * @return a double which represents the skipass price
      */
     public double getPrice(final int numObj, final Season season) {
         return this.getSinglePrice(season) * numObj;
     }
     private double getSinglePrice(final Season season) {
-        return season.getSeasonRate() * this.getSinglePrice();
+        return season.getRate() * this.getSinglePrice();
     }
     private double getSinglePrice() {
         switch (this) {
@@ -101,8 +103,9 @@ public enum Skipass {
     }
 
     /**
+     * Get duration.
      * 
-     * @return duration of the skipass
+     * @return a double which represents the duration of the skipass
      */
     public double getDuration() {
         switch (this) {
