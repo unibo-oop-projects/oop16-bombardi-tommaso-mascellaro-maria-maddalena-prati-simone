@@ -8,6 +8,7 @@ import java.util.Set;
 
 import controller.interfaces.Controller;
 import model.admin.AdminImpl;
+import model.admin.DemoImpl;
 import model.admin.Pair;
 import model.admin.enums.Instructor;
 import model.admin.enums.Object1;
@@ -16,6 +17,7 @@ import model.admin.enums.Operation;
 import model.admin.enums.Season;
 import model.admin.enums.Skipass;
 import model.admin.interfaces.Admin;
+import model.admin.interfaces.Demo;
 import model.user.UserImpl;
 import model.user.interfaces.User;
 
@@ -24,6 +26,7 @@ import model.user.interfaces.User;
  */
 public class ControllerImpl extends UtilitiesImpl implements Controller {
 
+    private final Demo dm;
     private final Admin ma;
     private final User mu;
     private final String dir;
@@ -35,6 +38,7 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
      * Constructor for controller implementation.
      */
     public ControllerImpl() {
+        this.dm = new DemoImpl();
         this.ma = new AdminImpl();
         this.mu = new UserImpl();
         this.dir = System.getProperty("user.home") + System.getProperty("file.separator") + "SkiCenter DB";
@@ -46,7 +50,6 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
         this.addFileUsers();
     }
 
-    //APERTURA APPLICAZIONE
     private void createFolderAndFiles() {
         try {
             this.createDir(this.directory);
@@ -83,7 +86,7 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
         this.mu.addUsers(us);
     }
 
-    //AUTENTICAZIONE UTENTI E PROPRIETARI
+
     @Override
     public void loginAdmin(final String username, final String password) {
         if (this.checkUsers(username).isPresent() && this.checkUsers(password).isPresent()) {
@@ -117,7 +120,7 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
         return this.mu.getLoggedUserName();
     }
 
-    //VISUALIZZAZIONE ARTICOLI DISPONIBILI
+
     @Override
     public Set<Object1> getBuyObjects() {
         return this.ma.getBuyObjects();
@@ -161,7 +164,7 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
         return this.ma.getOperationType(description);
     }
 
-    //CALCOLO PREZZO OPERAZIONE
+
     @Override
     public String getBuyPrice(final Object1 obj, final String numObj) {
         if (this.checkObjects(numObj).isPresent()) {
@@ -203,7 +206,7 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
         }
     }
 
-    //AGGIUNTA ARTICOLI E SERVIZI AL CARRELLO
+
     @Override
     public void addBuyObject(final Object1 obj, final String numObj) {
         if (this.checkObjects(numObj).isPresent()) {
@@ -245,7 +248,7 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
         }
     }
 
-    //GESTIONE E VISUALIZZAZIONE DEL CARRELLO
+
     @Override
     public Map<Integer, Pair<String, Pair<String, String>>> getCart() {
         return this.mu.getCartDetails();
@@ -276,7 +279,7 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
         }
     }
 
-    //MEMORIZZAZIONE OPERAZIONI E UTENTI
+
     @SuppressWarnings("unchecked")
     private Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> readOperations() {
         if (this.readFile(this.fileOperations).isPresent()) {
@@ -314,11 +317,10 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
     }
     @Override
     public void resetApplication() {
-        try {
-            this.deleteFile(this.fileOperations);
-            this.deleteFile(this.fileOperations);
-            this.deleteFile(this.directory);
-        } catch (IllegalStateException exc) {
+        if (!this.writeFile(this.dm.demoOperations(), this.fileOperations).isPresent()) {
+            throw new UnsupportedOperationException();
+        }
+        if (!this.writeFile(this.dm.demoUsers(), this.fileUsers).isPresent()) {
             throw new UnsupportedOperationException();
         }
     }
