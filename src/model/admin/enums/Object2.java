@@ -53,8 +53,9 @@ public enum Object2 {
     private static final double REBATE_RATE = 0.05;
 
     /**
+     * Get description.
      * 
-     * @return description of the product
+     * @return a string which represents the description of the product
      */
     public String getDescription() {
         switch (this) {
@@ -69,8 +70,9 @@ public enum Object2 {
     }
 
     /**
+     * Get image.
      * 
-     * @return path of the product's image
+     * @return a string which represents the path of product's image
      */
     public String getImage() {
         switch (this) {
@@ -85,14 +87,15 @@ public enum Object2 {
     }
 
     /**
+     * Get rent price.
      * 
      * @param numObj
-     *          number of objects to rent
+     *          integer which represents the number of products to rent
      * @param numDays
-     *          rent duration (number of days)
+     *          integer which represents the rent duration (number of days)
      * @param season
-     *          season of the rent
-     * @return rent price
+     *          enum value which represents the season of the rent
+     * @return a double which represents the rent price
      */
     public double getRentPrice(final int numObj, final int numDays, final Season season) {
         return this.getSingleRentPrice(numDays, season) * numObj;
@@ -106,7 +109,7 @@ public enum Object2 {
         return price;
     }
     private double getSingleDayRentPrice(final Season season) {
-        return season.getSeasonRate() * this.getSingleDayRentPrice();
+        return season.getRate() * this.getSingleDayRentPrice();
     }
     private double getSingleDayRentPrice() {
         switch (this) {
@@ -121,12 +124,13 @@ public enum Object2 {
     }
 
     /**
+     * Get storage price.
      * 
      * @param numObj
-     *          number of objects to storage
+     *          integer which represents the number of products to storage
      * @param numDays
-     *          storage duration (number of days)
-     * @return storage price
+     *          integer which represents the storage duration (number of days)
+     * @return a double which represents the storage price
      */
     public double getStoragePrice(final int numObj, final int numDays) {
         return this.getSingleStoragePrice(numDays) * numObj;
