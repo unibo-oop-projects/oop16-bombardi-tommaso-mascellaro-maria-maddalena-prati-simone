@@ -2,7 +2,6 @@ package model.admin.enums;
 
 import model.admin.Pair;
 
-
 /**
  * Enumeration with all types of operation.
  */
@@ -34,8 +33,9 @@ public enum Operation {
     private static final double INSTRUCTOR_HOUR_PAY = 15.00;
 
     /**
+     * Get description.
      * 
-     * @return description of the operation
+     * @return a string which represents the description of the operation
      */
     public String getDescription() {
         switch (this) {
@@ -48,8 +48,9 @@ public enum Operation {
     }
 
     /**
+     * Get value description.
      * 
-     * @return description of the operation's add value
+     * @return a string which represents the description of the operation's add value
      */
     public String getValueDescription() {
         switch (this) {
@@ -62,9 +63,11 @@ public enum Operation {
     }
 
     /**
+     * Get gain.
      * 
-     * @param info pair with operation's price and operation's add value
-     * @return pair with operation's proceeds and operation's gain
+     * @param info
+     *              pair with operation's price and operation's add value
+     * @return a pair with operation's proceeds and operation's gain
      */
     public Pair<Double, Double> getGain(final Pair<Double, Double> info) {
         switch (this) {
