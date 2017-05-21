@@ -5,8 +5,10 @@ import java.io.Serializable;
 /**
  * A standard generic Pair<X,Y>, with getters, hashCode, equals, and toString. 
  *
- * @param <X> first element of pair
- * @param <Y> second element of pair
+ * @param <X>
+ *          first element of pair
+ * @param <Y>
+ *          second element of pair
  */
 public class Pair<X, Y> implements Serializable {
 
@@ -17,8 +19,10 @@ public class Pair<X, Y> implements Serializable {
     /**
      * Pair constructor.
      * 
-     * @param el1 element x of pair
-     * @param el2 element y of pair
+     * @param el1
+     *          element x of pair
+     * @param el2
+     *          element y of pair
      */
     public Pair(final X el1, final Y el2) {
         super();
@@ -27,24 +31,27 @@ public class Pair<X, Y> implements Serializable {
     }
  
     /**
+     * Get X.
      * 
-     * @return element x of pair
+     * @return the element x of pair
      */
     public X getX() {
         return x;
     }
 
     /**
+     * Get Y.
      * 
-     * @return element y of pair
+     * @return the element y of pair
      */
     public Y getY() {
         return y;
     }
 
     /**
+     * Hash code.
      * 
-     * @return hashcode of the pair
+     * @return an integer which is the hashcode of the pair
      */
     public int hashCode() {
         final int prime = 31;
@@ -55,9 +62,11 @@ public class Pair<X, Y> implements Serializable {
     }
 
     /**
-     * @param obj an object, which will be compare to the pair
+     * Equals.
      * 
-     * @return true if the pair object and the argument are equals
+     * @param obj
+     *              object which will be compared to the pair
+     * @return true if the pair and the object are equals, false otherwise
      */
     @SuppressWarnings("rawtypes")
     public boolean equals(final Object obj) {
@@ -89,6 +98,7 @@ public class Pair<X, Y> implements Serializable {
     }
 
     /**
+     * To string.
      * 
      * @return a string that describes the pair
      */
