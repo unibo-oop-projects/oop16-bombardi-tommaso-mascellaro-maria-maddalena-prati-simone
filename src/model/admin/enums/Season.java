@@ -23,8 +23,9 @@ public enum Season {
     private static final double OFF_SEASON_RATE = 0.75;
 
     /**
+     * Get description.
      * 
-     * @return description of the season
+     * @return a string which represents the description of the season
      */
     public String getDescription() {
         switch (this) {
@@ -35,8 +36,9 @@ public enum Season {
     }
 
     /**
+     * Get period.
      * 
-     * @return description of the season's period
+     * @return a string which represents the description of the season's period
      */
     public String getPeriod() {
         switch (this) {
@@ -47,10 +49,11 @@ public enum Season {
     }
 
     /**
+     * Get rate.
      * 
-     * @return rate of the season
+     * @return a double which represents the rate of the season
      */
-    public double getSeasonRate() {
+    public double getRate() {
         switch (this) {
             case HIGH_SEASON:       return HIGH_SEASON_RATE;
             case MID_SEASON:        return MID_SEASON_RATE;
