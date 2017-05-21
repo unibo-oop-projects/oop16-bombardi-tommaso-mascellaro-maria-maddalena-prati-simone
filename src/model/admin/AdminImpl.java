@@ -103,7 +103,7 @@ public class AdminImpl extends DemoImpl implements Admin {
     public Set<Season> getSeasons() {
         Set<Season> set = new TreeSet<>(new Comparator<Season>() {
             public int compare(final Season s1, final Season s2) {
-                return Double.compare(s1.getSeasonRate(), s2.getSeasonRate());
+                return Double.compare(s1.getRate(), s2.getRate());
             }
         });
         set.addAll(Arrays.asList(Season.values()));
@@ -242,19 +242,31 @@ public class AdminImpl extends DemoImpl implements Admin {
 
     @Override
     public String getOperationDescription(final Pair<Integer, String> operation) {
-        return this.getOperations().get(operation).getX().getDescription();
+        if (this.getOperations().containsKey(operation)) {
+            return this.getOperations().get(operation).getX().getDescription();
+        } else {
+            throw new IllegalArgumentException();
+        }
     }
     @Override
     public String getOperationDetail(final Pair<Integer, String> operation) {
-        return this.getOperations().get(operation).getX().getValueDescription() 
-                + "= " + this.getOperations().get(operation).getY().getY();
+        if (this.getOperations().containsKey(operation)) {
+            return this.getOperations().get(operation).getX().getValueDescription() 
+                    + "= " + this.getOperations().get(operation).getY().getY();
+        } else {
+            throw new IllegalArgumentException();
+        }
     }
     @Override
     public Pair<String, String> getOperationRoundedGain(final Pair<Integer, String> operation) {
         return this.round(this.getOperationGain(operation));
     }
     private Pair<Double, Double> getOperationGain(final Pair<Integer, String> operation) {
-        return this.getOperations().get(operation).getX().getGain(this.getOperations().get(operation).getY());
+        if (this.getOperations().containsKey(operation)) {
+            return this.getOperations().get(operation).getX().getGain(this.getOperations().get(operation).getY());
+        } else {
+            throw new IllegalArgumentException();
+        }
     }
     @Override
     public Pair<String, String> getTotalGain() {
@@ -265,8 +277,7 @@ public class AdminImpl extends DemoImpl implements Admin {
         }
         return this.round(new Pair<Double, Double>(gain1, gain2));
     }
-
-   private String round(final double value) {
+    private String round(final double value) {
         NumberFormat numForm = NumberFormat.getInstance();
         numForm.setMaximumFractionDigits(2);
         numForm.setMinimumFractionDigits(2);
