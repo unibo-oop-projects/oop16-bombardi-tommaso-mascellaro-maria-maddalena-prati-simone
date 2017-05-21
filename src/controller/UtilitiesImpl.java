@@ -12,7 +12,7 @@ import controller.interfaces.Check;
 import controller.interfaces.Save;
 
 /**
- * Utilities implementation.
+ * Utilities (check and save) implementation.
  */
 public class UtilitiesImpl implements Check, Save {
 
@@ -28,7 +28,7 @@ public class UtilitiesImpl implements Check, Save {
     private static final int CARD_DATE_LENGTH = 7;
     private static final int CARD_CVC_LENGTH = 3;
 
-    //CHECK FUNCTIONS
+
     @Override
     public Optional<Integer> checkObjects(final String num) {
         return this.checkNumber(num, MAX_OBJECTS);
@@ -126,7 +126,7 @@ public class UtilitiesImpl implements Check, Save {
         }
     }
 
-    //SAVE FUNCTIONS
+
     @Override
     public File createFile(final File f) {
         if (!f.exists()) {
@@ -176,16 +176,6 @@ public class UtilitiesImpl implements Check, Save {
             }
         }
         return d;
-    }
-    @Override
-    public void deleteFile(final File f) {
-        try {
-            if (!f.delete()) {
-                throw new IllegalStateException();
-            }
-        } catch (SecurityException se) {
-            throw new IllegalStateException();
-        }
     }
     @Override
     public Optional<File> writeFile(final Object obj, final File f) {
