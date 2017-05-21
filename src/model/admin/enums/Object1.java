@@ -68,8 +68,9 @@ public enum Object1 {
     private static final double SNOW_BOOTS_B_PRICE = 84.90;
 
     /**
+     * Get description.
      * 
-     * @return description of the product
+     * @return a string which represents the description of the product
      */
     public String getDescription() {
         switch (this) {
@@ -89,8 +90,9 @@ public enum Object1 {
     }
 
     /**
+     * Get image.
      * 
-     * @return path of the product's image
+     * @return a string which represents the path of product's image
      */
     public String getImage() {
         switch (this) {
@@ -110,10 +112,11 @@ public enum Object1 {
     }
 
     /**
+     * Get buy price.
      * 
      * @param numObj
-     *          number of products to buy
-     * @return buy price
+     *          integer which represents the number of products to buy
+     * @return a double which represents the buy price
      */
     public double getBuyPrice(final int numObj) {
         return this.getSingleBuyPrice() * numObj;
