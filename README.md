@@ -8,9 +8,10 @@ Nel software, oltre alla modalità utente, sarà presente anche una modalità pr
 ### How do I get set up? ###
 
 _Per accedere alla modalità proprietariodevi usare una di queste credenziali:_
-* A) Username: tommi96, Password: 96tommi  [Amministratore= Tommaso Bombardi]
-* B) Username: meri96,  Password: 96meri  [Amministratore= Maria Mascellaro]
-* C) Username: simo96,  Password: 96simo  [Amministratore= Simone Prati]
+
+* 1) Username: tommi96, Password: 96tommi  [Amministratore= Tommaso Bombardi]   
+* 2) Username: meri96,  Password: 96meri  [Amministratore= Maria Mascellaro]  
+* 3) Username: simo96,  Password: 96simo  [Amministratore= Simone Prati]
 
 ### Who do I talk to? ###
 
