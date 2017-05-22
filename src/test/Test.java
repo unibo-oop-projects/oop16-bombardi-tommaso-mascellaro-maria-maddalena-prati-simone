@@ -71,6 +71,7 @@ public class Test {
             fail("should throw an UnsupportedOperationException, not a " + e.getClass());
         }
         assertEquals(ci.getCurrentUser(), Optional.empty());
+        ci.resetApplication();
     }
 
     /**
@@ -93,7 +94,7 @@ public class Test {
         }
         assertEquals(ci.getCart().keySet().size(), 1);
         //test if total price is correct
-        assertEquals(ci.getCartPrice(), "99,50 �");
+        assertEquals(ci.getCartPrice(), "99,50");
 
         //rent an object
         ci.addRentObject(Object2.SKIS, "3", "1", Season.MID_SEASON);
@@ -109,7 +110,7 @@ public class Test {
         }
         assertEquals(ci.getCart().keySet().size(), 2);
         //test if total price is correct
-        assertEquals(ci.getCartPrice(), "174,50 �");
+        assertEquals(ci.getCartPrice(), "174,50");
 
         //deposit an object
         ci.addStorage(Object2.HELMET, "3", "1");
@@ -125,7 +126,7 @@ public class Test {
         }
         assertEquals(ci.getCart().keySet().size(), 3);
         //test if total price is correct
-        assertEquals(ci.getCartPrice(), "177,50 �");
+        assertEquals(ci.getCartPrice(), "177,50");
 
         //buying a skipass
         ci.addSkipass(Skipass.ONE_DAY, "2", Season.MID_SEASON);
@@ -139,7 +140,7 @@ public class Test {
         }
         assertEquals(ci.getCart().keySet().size(), 4);
         //test if total price is correct
-        assertEquals(ci.getCartPrice(), "257,50 �");
+        assertEquals(ci.getCartPrice(), "257,50");
 
         //book a lesson with an instructor
         ci.addInstructor(Instructor.SKI_1HOUR, "1", Season.MID_SEASON);
@@ -153,7 +154,7 @@ public class Test {
         }
         assertEquals(ci.getCart().keySet().size(), 5);
         //test if total price is correct
-        assertEquals(ci.getCartPrice(), "287,50 �");
+        assertEquals(ci.getCartPrice(), "287,50");
 
         //test remove operation
         ci.removeOperation("2");
