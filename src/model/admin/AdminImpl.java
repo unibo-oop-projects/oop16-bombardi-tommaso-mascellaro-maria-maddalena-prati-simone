@@ -183,9 +183,9 @@ public class AdminImpl extends DemoImpl implements Admin {
 
     @Override
     public void addOperations(final Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> oper) {
-        for (Pair<Integer, String> elem : operations.keySet()) {
+        for (Pair<Integer, String> elem : oper.keySet()) {
             if (!this.getAllOperations().contains(elem)) {
-                this.operations.put(elem, operations.get(elem));
+                this.operations.put(elem, oper.get(elem));
             }
         }
     }
