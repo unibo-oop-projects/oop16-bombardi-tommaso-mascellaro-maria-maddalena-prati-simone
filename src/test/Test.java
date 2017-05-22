@@ -20,7 +20,7 @@ public class Test {
     /**
      * test login methods.
      */
-    @org.junit.Test
+    @org.junit.Test //NOPMD
     public void testLogin() {
         // Istanzio la classe user
         final Controller ci = new ControllerImpl();
@@ -36,15 +36,14 @@ public class Test {
         try {
             ci.loginAdmin("Triss", "redhead");
             fail("cannot login with a admin that is not present in demo");
-        } catch (UnsupportedOperationException e) {}
-        catch (Exception e) {
-            fail("should throw an UnsupportedOperationException, not a " + e.getClass());
+        } catch (UnsupportedOperationException e) {
+            assertTrue(e.getClass().equals(UnsupportedOperationException.class));
         }
 
         //----------LOGIN USER----------
         //register a correct new user
         ci.registerUser("witcher", "killuall", "Geralt", "of Rivia");
-        assertEquals(ci.getCurrentUser(), Optional.of("Geralt of Rivia"));
+        assertEquals(ci.getCurrentUser(), Optional.of("Geralt of Rivia")); //NOPMD
         //test logout user
         ci.logoutUser();
         assertEquals(ci.getCurrentUser(), Optional.empty());
@@ -52,9 +51,8 @@ public class Test {
         try {
             ci.registerUser("witcher", "killuall", "Geralt", "of Rivia");
             fail("cannot use an olready existing username");
-        } catch (IllegalStateException e) {}
-        catch (Exception e) {
-            fail("should throw an IllegalStateException, not a " + e.getClass());
+        } catch (IllegalStateException e) {
+            assertTrue(e.getClass().equals(IllegalStateException.class));
         }
         assertEquals(ci.getCurrentUser(), Optional.empty());
         //login with a correct user
@@ -66,9 +64,8 @@ public class Test {
         try {
             ci.loginUser("Yennefer", "magic");
             fail("this user is not registered");
-        } catch (UnsupportedOperationException e) {}
-        catch (Exception e) {
-            fail("should throw an UnsupportedOperationException, not a " + e.getClass());
+        } catch (UnsupportedOperationException e) {
+            assertTrue(e.getClass().equals(UnsupportedOperationException.class));
         }
         assertEquals(ci.getCurrentUser(), Optional.empty());
         ci.resetApplication();
@@ -77,7 +74,7 @@ public class Test {
     /**
      * test cart methods.
      */
-    @org.junit.Test
+    @org.junit.Test //NOPMD
     public void testCart() {
         // Istanzio la classe user
         final Controller ci = new ControllerImpl();
@@ -87,10 +84,9 @@ public class Test {
         //test buyObject checks
         try {
             ci.addBuyObject(Object1.GLOVES, "11");
-            fail("cannot add more then 10 objects");
-        } catch (IllegalArgumentException e) {}
-        catch (Exception e) {
-            fail("should throw an IllegalArgumentException, not a " + e.getClass());
+            fail("cannot buy more then 10 objects together");
+        } catch (IllegalArgumentException e) {
+            assertTrue(e.getClass().equals(IllegalArgumentException.class));
         }
         assertEquals(ci.getCart().keySet().size(), 1);
         //test if total price is correct
@@ -101,12 +97,11 @@ public class Test {
         //test rentObject checks
         try {
             ci.addRentObject(Object2.SKIS, "11", "4", Season.MID_SEASON);
-            fail("cannot add more then 10 objects");
+            fail("cannot rent more then 10 objects together");
             ci.addRentObject(Object2.SKIS, "3", "21", Season.MID_SEASON);
-            fail("cannot rent for more then 20 days");
-        } catch (IllegalArgumentException e) {}
-        catch (Exception e) {
-            fail("should throw an IllegalArgumentException, not a " + e.getClass());
+            fail("cannot rent for more than 20 days");
+        } catch (IllegalArgumentException e) {
+            assertTrue(e.getClass().equals(IllegalArgumentException.class));
         }
         assertEquals(ci.getCart().keySet().size(), 2);
         //test if total price is correct
@@ -117,12 +112,11 @@ public class Test {
         //test storage checks
         try {
             ci.addStorage(Object2.HELMET, "11", "4");
-            fail("cannot add more then 10 objects");
+            fail("cannot deposit more then 10 objects together");
             ci.addStorage(Object2.HELMET, "3", "21");
-            fail("cannot rent for more then 20 days");
-        } catch (IllegalArgumentException e) {}
-        catch (Exception e) {
-            fail("should throw an IllegalArgumentException, not a " + e.getClass());
+            fail("cannot deposit for more then 20 days");
+        } catch (IllegalArgumentException e) {
+            assertTrue(e.getClass().equals(IllegalArgumentException.class));
         }
         assertEquals(ci.getCart().keySet().size(), 3);
         //test if total price is correct
@@ -133,10 +127,9 @@ public class Test {
         //test buy skipass checks
         try {
             ci.addSkipass(Skipass.ONE_DAY, "11", Season.MID_SEASON);
-            fail("cannot add more then 10 objects");
-        } catch (IllegalArgumentException e) {}
-        catch (Exception e) {
-            fail("should throw an IllegalArgumentException, not a " + e.getClass());
+            fail("cannot buy more then 10 skipass together");
+        } catch (IllegalArgumentException e) {
+            assertTrue(e.getClass().equals(IllegalArgumentException.class));
         }
         assertEquals(ci.getCart().keySet().size(), 4);
         //test if total price is correct
@@ -148,9 +141,8 @@ public class Test {
         try {
             ci.addInstructor(Instructor.SKI_1HOUR, "5", Season.MID_SEASON);
             fail("cannot book a lesson for more than 4 students");
-        } catch (IllegalArgumentException e) {}
-        catch (Exception e) {
-            fail("should throw an IllegalArgumentException, not a " + e.getClass());
+        } catch (IllegalArgumentException e) {
+            assertTrue(e.getClass().equals(IllegalArgumentException.class));
         }
         assertEquals(ci.getCart().keySet().size(), 5);
         //test if total price is correct
@@ -165,14 +157,60 @@ public class Test {
         try {
             ci.removeOperation("4");
             fail("cannot remove the fourth operation, it does not exist");
-        } catch (IllegalArgumentException e) {}
-        catch (Exception e) {
-            fail("should throw an IllegalArgumentException, not a " + e.getClass());
+        } catch (IllegalArgumentException e) {
+            assertTrue(e.getClass().equals(IllegalArgumentException.class));
         }
  
         //test emptyCart
         ci.removeAllOperations();
         assertEquals(ci.getCart().keySet().size(), 0);
+    }
+    
+    @org.junit.Test //NOPMD
+    public void testPayment() {
+        // Istanzio la classe user
+        final Controller ci = new ControllerImpl();
+        //test correct credit card details
+        ci.pay("Geralt of Rivia", "1234567891234567", "12/2020", "123"); //NOPMD
+        //test wrong owner name
+        try {
+            ci.pay("GR", "1234567891234567", "12/2020", "123");
+            fail("owner name must contain 3 or more characters");
+        } catch (IllegalArgumentException e) {
+            assertTrue(e.getClass().equals(IllegalArgumentException.class));
+        }
+        //test wrong credit card code
+        try {
+            ci.pay("Geralt of Rivia", "12345678912345678", "12/2020", "123");
+            fail("code cannot be longer then 16 numbers");
+            ci.pay("Geralt of Rivia", "123456789123456", "12/2020", "123");
+            fail("code cannot be shorter then 16 numbers");
+            ci.pay("Geralt of Rivia", "12345t7891234t67", "12/2020", "123");
+            fail("code cannot be contain non-numeric characters");
+        } catch (IllegalArgumentException e) {
+            assertTrue(e.getClass().equals(IllegalArgumentException.class));
+        }
+        //test wrong expire date
+        try {
+            ci.pay("Geralt of Rivia", "1234567891234567", "1/2020", "123");
+            fail("cannot inser month with one character");
+            ci.pay("Geralt of Rivia", "1234567891234567", "12/2000", "123");
+            fail("cannot insert a date in the past");
+            ci.pay("Geralt of Rivia", "1234567891234567", "1/22020", "123");
+            fail("correct format mm/yyyy");
+        } catch (IllegalArgumentException e) {
+            assertTrue(e.getClass().equals(IllegalArgumentException.class));
+        }
+        //test wrong cvc
+        try {
+            
+            ci.pay("Geralt of Rivia", "1234567891234567", "12/2020", "12");
+            fail("cvc cannot be shorter then 3 numbers");
+            ci.pay("Geralt of Rivia", "1234567891234567", "12/2020", "1234");
+            fail("cvc cannot be shorter then 3 numbers");
+        } catch (IllegalArgumentException e) {
+            assertTrue(e.getClass().equals(IllegalArgumentException.class));
+        }
     }
 }
 //CHECKSTYLE:ON
