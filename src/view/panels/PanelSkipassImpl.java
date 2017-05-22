@@ -124,7 +124,7 @@ public class PanelSkipassImpl extends JPanel implements PanelSkipass {
                 quantity.setText("1");
             }
         });
-        final ImageIcon imgCart = new ImageIcon(getClass().getResource("/pictures/carrello.gif"));
+        final ImageIcon imgCart = new ImageIcon(getClass().getResource("/carrello.gif"));
         this.btnCart = new JButton(imgCart);
         final Image scaledImage = imgCart.getImage().getScaledInstance((int) (FrameSize.WIDTH.getValue() / Dimension.W_C19.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()), Image.SCALE_DEFAULT);
 

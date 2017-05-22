@@ -31,7 +31,7 @@ public class PanelLoginAdminImpl extends JPanel implements PanelLoginAdmin {
     public PanelLoginAdminImpl() {
         super();
         //SFONDO
-        final ImageIcon img = new ImageIcon(getClass().getResource("/pictures/sfondo.jpg"));
+        final ImageIcon img = new ImageIcon(getClass().getResource("/sfondo.jpg"));
         final Image scaledImage = img.getImage().getScaledInstance(FrameSize.WIDTH.getValue(), FrameSize.HEIGHT.getValue(), Image.SCALE_DEFAULT);
         img.setImage(scaledImage);
         final JLabel labelImg = new JLabel(img);
