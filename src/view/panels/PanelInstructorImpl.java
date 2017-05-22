@@ -104,6 +104,7 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
                     numPerson.setText("1");
                     labPrice.setText("");
                     listSeason.setSelectedIndex(0);
+                    listHours.setSelectedIndex(0);
                 }
                 if (!exc) {
                     labPrice.setText(" Prezzo = " + price + " Euro");
@@ -180,5 +181,13 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
     @Override
     public JTextField getTextNum() {
         return this.numPerson;
+    }
+    @Override
+    public JComboBox<String> getComboSeason() {
+        return this.listSeason;
+    }
+    @Override
+    public JComboBox<String> getComboInstructor() {
+        return this.listHours;
     }
 }
