@@ -177,5 +177,14 @@ public class PanelSkipassImpl extends JPanel implements PanelSkipass {
     public JTextField getTextNum() {
         return this.quantity;
     }
+    @Override
+    public JComboBox<String> getComboDays() {
+        return this.listDays;
+    }
+    @Override
+    public JComboBox<String> getComboSeason() {
+        return this.listSeason;
+    }
+    
 
 }

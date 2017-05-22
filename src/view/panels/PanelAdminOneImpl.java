@@ -89,8 +89,8 @@ public class PanelAdminOneImpl extends JPanel implements PanelAdminOne {
     }
     @Override
     public void setLabel(final Pair<String, String> gain) {
-        this.labgain.setText("Incasso totale del negozio:" + gain.getX());
-        this.labgain1.setText("Guadagno totale del negozio:" + gain.getY());
+        this.labgain.setText("Incasso totale del negozio: " + gain.getX() + " Euro");
+        this.labgain1.setText("Guadagno totale del negozio: " + gain.getY() + " Euro");
     }
     @Override
     public void addLabelAmm(final String name) {

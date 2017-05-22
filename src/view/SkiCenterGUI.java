@@ -139,17 +139,8 @@ public class SkiCenterGUI extends JFrame  {
         panelPurchaseObj.getTextCvc().setEnabled(false);
     }
 
-    private void setTextEmpty() {
-        panelPurchaseObj.getTextUser().setText("");
-        panelPurchaseObj.getTextUser2().setText("");
-        panelPurchaseObj.getTextPass().setText("");
-        panelPurchaseObj.getTextPass2().setText("");
-        panelPurchaseObj.getTextName().setText("");
-        panelPurchaseObj.getTextSurname().setText("");
-        panelPurchaseObj.getTextCard().setText("");
-        panelPurchaseObj.getTextDate().setText("");
-        panelPurchaseObj.getTextCvc().setText("");
-        panelPurchaseObj.getTextOwner().setText("");
+    private void setTextEmpty(final JTextField text) {
+        text.setText("");
     }
 
     private void resetComboBox(final JComboBox<String> jcb) {
@@ -449,6 +440,8 @@ public class SkiCenterGUI extends JFrame  {
                     JOptionPane.showMessageDialog(null, "Il numero di allievi deve essere compreso tra 1 e 4");
                 }
                 resetTextField(panelInstructorObj.getTextNum());
+                resetComboBox(panelInstructorObj.getComboInstructor());
+                resetComboBox(panelInstructorObj.getComboSeason());
                 panelInstructorObj.removePriceLabel();
             }
         });
@@ -466,6 +459,8 @@ public class SkiCenterGUI extends JFrame  {
                     JOptionPane.showMessageDialog(null, "Il numero di skipass deve essere compreso tra 1 e 10");
                 }
                 resetTextField(panelSkipassObj.getTextNum());
+                resetComboBox(panelSkipassObj.getComboSeason());
+                resetComboBox(panelSkipassObj.getComboDays());
                 panelSkipassObj.removeLabel();
             }
         });
@@ -553,7 +548,16 @@ public class SkiCenterGUI extends JFrame  {
             public void actionPerformed(final ActionEvent e) {
                 switchPanel(panelPurchaseObj.getPanelPurchase(), panelCartObj.getPanelCart());
                 enableComp();
-                setTextEmpty();
+                setTextEmpty(panelPurchaseObj.getTextUser());
+                setTextEmpty(panelPurchaseObj.getTextPass());
+                setTextEmpty(panelPurchaseObj.getTextUser2());
+                setTextEmpty(panelPurchaseObj.getTextPass2());
+                setTextEmpty(panelPurchaseObj.getTextName());
+                setTextEmpty(panelPurchaseObj.getTextSurname());
+                setTextEmpty(panelPurchaseObj.getTextCard());
+                setTextEmpty(panelPurchaseObj.getTextOwner());
+                setTextEmpty(panelPurchaseObj.getTextDate());
+                setTextEmpty(panelPurchaseObj.getTextCvc());
                 panelPurchaseObj.deleteLabel();
             }
         });
@@ -575,6 +579,9 @@ public class SkiCenterGUI extends JFrame  {
                     JOptionPane.showMessageDialog(null, "Login effettuato correttamente");
                     panelPurchaseObj.addLabel(ci.getCurrentUser().get());
                     disableComp();
+                } else {
+                    setTextEmpty(panelPurchaseObj.getTextUser());
+                    setTextEmpty(panelPurchaseObj.getTextPass());    
                 }
             }
         });
@@ -621,7 +628,16 @@ public class SkiCenterGUI extends JFrame  {
                     JOptionPane.showMessageDialog(null, "Pagamento effettuato con successo");
                     switchPanel(panelPurchaseObj.getPanelPurchase(), panelUserOneObj.getPanelUserOne());
                     panelCartObj.deleteTable();
-                    setTextEmpty();
+                    setTextEmpty(panelPurchaseObj.getTextUser());
+                    setTextEmpty(panelPurchaseObj.getTextPass());
+                    setTextEmpty(panelPurchaseObj.getTextUser2());
+                    setTextEmpty(panelPurchaseObj.getTextPass2());
+                    setTextEmpty(panelPurchaseObj.getTextName());
+                    setTextEmpty(panelPurchaseObj.getTextSurname());
+                    setTextEmpty(panelPurchaseObj.getTextCard());
+                    setTextEmpty(panelPurchaseObj.getTextOwner());
+                    setTextEmpty(panelPurchaseObj.getTextDate());
+                    setTextEmpty(panelPurchaseObj.getTextCvc());
                     panelPurchaseObj.deleteLabel();
                 }
             }
