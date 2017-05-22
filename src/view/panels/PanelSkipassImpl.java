@@ -185,6 +185,4 @@ public class PanelSkipassImpl extends JPanel implements PanelSkipass {
     public JComboBox<String> getComboSeason() {
         return this.listSeason;
     }
-    
-
 }
