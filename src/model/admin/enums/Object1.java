@@ -96,18 +96,18 @@ public enum Object1 {
      */
     public String getImage() {
         switch (this) {
-            case SKIS:              return "/pictures/sci.jpg";
-            case SKI_BOOTS:         return "/pictures/scarponi_sci.jpg";
-            case SKI_POLES:         return "/pictures/racchette_sci.jpg";
-            case SNOWBOARD:         return "/pictures/snowboard.jpg";
-            case SNOWBOARD_BOOTS:   return "/pictures/scarponi_snowboard.jpg";
-            case HELMET:            return "/pictures/casco.jpg";
-            case SNOW_MASK:         return "/pictures/maschera.jpg";
-            case GLOVES:            return "/pictures/guanti.jpg";
-            case SCARF:             return "/pictures/sciarpa.jpg";
-            case SNOW_COAT:         return "/pictures/giacca_vento.jpg";
-            case SNOW_PANTS:        return "/pictures/pantaloni_neve.jpg";
-            default:                return "/pictures/scarponi_neve.jpg";
+            case SKIS:              return "/sci.jpg";
+            case SKI_BOOTS:         return "/scarponi_sci.jpg";
+            case SKI_POLES:         return "/racchette_sci.jpg";
+            case SNOWBOARD:         return "/snowboard.jpg";
+            case SNOWBOARD_BOOTS:   return "/scarponi_snowboard.jpg";
+            case HELMET:            return "/casco.jpg";
+            case SNOW_MASK:         return "/maschera.jpg";
+            case GLOVES:            return "/guanti.jpg";
+            case SCARF:             return "/sciarpa.jpg";
+            case SNOW_COAT:         return "/giacca_vento.jpg";
+            case SNOW_PANTS:        return "/pantaloni_neve.jpg";
+            default:                return "/scarponi_neve.jpg";
         }
     }
 
