@@ -87,9 +87,9 @@ public class UserImpl extends DemoImpl implements User {
     //MEMORIZZAZIONE UTENTI
     @Override
     public void addUsers(final Map<Pair<String, String>, Pair<String, String>> usersMap) {
-        for (final Pair<String, String> p : users.keySet()) {
+        for (final Pair<String, String> p : usersMap.keySet()) {
             if (!this.getUsers().containsKey(p)) {
-                this.users.put(p, users.get(p));
+                this.users.put(p, usersMap.get(p));
             }
         }
     }
@@ -114,41 +114,41 @@ public class UserImpl extends DemoImpl implements User {
     @Override
     public void buyProduct(final int quantity, final Object1 obj) {
         cart.put(this.count, new Pair<>(Operation.BUY, 
-                new Pair<>(obj.getObjectBuyPrice(quantity), obj.getObjectBuyPrice(1))));
-        cartDetails.put(this.count, new Pair<>(obj.getObjectBuyPrice(quantity), 
-                new Pair<>("Acquisto " + obj.getObjectDescription(), QUANTITY + quantity)));
+                new Pair<>(obj.getBuyPrice(quantity), obj.getBuyPrice(1))));
+        cartDetails.put(this.count, new Pair<>(obj.getBuyPrice(quantity), 
+                new Pair<>("Acquisto " + obj.getDescription(), QUANTITY + quantity)));
         this.count++;
     }
     @Override
     public void rentProduct(final int quantity, final Object2 obj, final int duration, final Season season) {
         cart.put(this.count, new Pair<>(Operation.RENT, 
-                new Pair<>(obj.getObjectRentPrice(quantity, duration, season), obj.getObjectRentPrice(quantity, 1, season))));
-        cartDetails.put(this.count, new Pair<>(obj.getObjectRentPrice(quantity, duration, season), 
-                new Pair<>("Noleggio " + obj.getObjectDescription(), QUANTITY + quantity + "  //  Numero Giorni : " + duration)));
+                new Pair<>(obj.getRentPrice(quantity, duration, season), obj.getRentPrice(quantity, 1, season))));
+        cartDetails.put(this.count, new Pair<>(obj.getRentPrice(quantity, duration, season), 
+                new Pair<>("Noleggio " + obj.getDescription(), QUANTITY + quantity + "  //  Numero Giorni : " + duration)));
         this.count++;
     }
     @Override
     public void depositProduct(final int numObj, final int duration, final Object2 obj) {
         cart.put(this.count, new Pair<>(Operation.STORAGE, 
-                new Pair<>(obj.getObjectStoragePrice(numObj, duration), (double) duration)));
-        cartDetails.put(this.count, new Pair<>(obj.getObjectStoragePrice(numObj, duration), 
-                new Pair<>("Deposito " + obj.getObjectDescription(), QUANTITY + numObj + "  //  Numero Giorni : " + duration)));
+                new Pair<>(obj.getStoragePrice(numObj, duration), (double) duration)));
+        cartDetails.put(this.count, new Pair<>(obj.getStoragePrice(numObj, duration), 
+                new Pair<>("Deposito " + obj.getDescription(), QUANTITY + numObj + "  //  Numero Giorni : " + duration)));
         this.count++;
     }
     @Override
     public void bookLesson(final int numStudents, final Season season, final Instructor instructor) {
         cart.put(this.count, new Pair<>(Operation.INSTRUCTOR, 
-                new Pair<>(instructor.getInstructorPrice(numStudents, season), instructor.getDuration())));
-        cartDetails.put(this.count, new Pair<>(instructor.getInstructorPrice(numStudents, season), 
-                new Pair<>("Lezione con " + instructor.getInstructorDescription(), "Numero studenti : " + numStudents)));
+                new Pair<>(instructor.getPrice(numStudents, season), instructor.getDuration())));
+        cartDetails.put(this.count, new Pair<>(instructor.getPrice(numStudents, season), 
+                new Pair<>("Lezione con " + instructor.getDescription(), "Numero studenti : " + numStudents)));
         this.count++;
     }
     @Override
     public void buySkiPass(final int quantity, final Skipass skipass, final Season season) {
         cart.put(this.count, new Pair<>(Operation.SKIPASS, 
-                new Pair<>(skipass.getSkipassPrice(quantity, season), skipass.getDuration())));
-        cartDetails.put(this.count, new Pair<>(skipass.getSkipassPrice(quantity, season), 
-                new Pair<>("Acquisto Skipass per " + skipass.getSkipassDescription(), QUANTITY + quantity)));
+                new Pair<>(skipass.getPrice(quantity, season), skipass.getDuration())));
+        cartDetails.put(this.count, new Pair<>(skipass.getPrice(quantity, season), 
+                new Pair<>("Acquisto Skipass per " + skipass.getDescription(), QUANTITY + quantity)));
         this.count++;
     }
     @Override
