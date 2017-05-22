@@ -103,7 +103,7 @@ public class AdminImpl extends DemoImpl implements Admin {
     public Set<Season> getSeasons() {
         Set<Season> set = new TreeSet<>(new Comparator<Season>() {
             public int compare(final Season s1, final Season s2) {
-                return Double.compare(s1.getRate(), s2.getRate());
+                return Double.compare(s2.getRate(), s1.getRate());
             }
         });
         set.addAll(Arrays.asList(Season.values()));
