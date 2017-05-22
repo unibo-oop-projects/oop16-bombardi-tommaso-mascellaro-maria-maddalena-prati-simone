@@ -1,6 +1,7 @@
 package view.panels.interfaces;
 
 import javax.swing.JButton;
+import javax.swing.JComboBox;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 /**
@@ -45,8 +46,19 @@ public interface PanelSkipass {
      */
     JTextField getTextNum();
     /**
+     * 
+     * @return comboBox days
+     */
+    JComboBox<String> getComboDays();
+    /**
+     * 
+     * @return comboBox season
+     */
+    JComboBox<String> getComboSeason();
+    /**
      * remove label price.
      */
+
     void removeLabel();
 
 }
