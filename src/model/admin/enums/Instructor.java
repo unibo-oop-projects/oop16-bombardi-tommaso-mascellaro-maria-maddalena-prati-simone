@@ -103,9 +103,4 @@ public enum Instructor {
         }
     }
 
-    @Override
-    public String toString() {
-        return super.toString();
-    }
-
 }

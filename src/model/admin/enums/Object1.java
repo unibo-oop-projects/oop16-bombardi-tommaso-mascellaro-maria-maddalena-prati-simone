@@ -138,9 +138,4 @@ public enum Object1 {
         }
     }
 
-    @Override
-    public String toString() {
-        return super.toString();
-    }
-
 }
