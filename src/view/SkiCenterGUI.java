@@ -591,7 +591,9 @@ public class SkiCenterGUI extends JFrame  {
             public void actionPerformed(final ActionEvent e) {
                 boolean login = true;
                 try {
-                    ci.registerUser(panelPurchaseObj.getTextUser2().getText(), panelPurchaseObj.getTextPass2().getText(), panelPurchaseObj.getTextName().getText(), panelPurchaseObj.getTextSurname().getText());
+                    ci.registerUser(new Pair<String, String>(panelPurchaseObj.getTextUser2().getText(), panelPurchaseObj.getTextPass2().getText()), 
+                            new Pair<String, String>(panelPurchaseObj.getTextName().getText(), panelPurchaseObj.getTextSurname().getText()));
+
                 } catch (IllegalArgumentException exc) {
                     JOptionPane.showMessageDialog(null, "Le credenziali devono essere stringhe alfanumeriche (5-8 caratteri) e devi inserire un nome esistente");
                     login = false;
@@ -614,7 +616,8 @@ public class SkiCenterGUI extends JFrame  {
             public void actionPerformed(final ActionEvent arg0) {
                 boolean pay = true;
                 try {
-                    ci.pay(panelPurchaseObj.getTextOwner().getText(), panelPurchaseObj.getTextCard().getText(), panelPurchaseObj.getTextDate().getText(), panelPurchaseObj.getTextCvc().getText());
+                    ci.pay(new Pair<String, String>(panelPurchaseObj.getTextOwner().getText(), panelPurchaseObj.getTextCard().getText()),
+                            new Pair<String, String>(panelPurchaseObj.getTextDate().getText(), panelPurchaseObj.getTextCvc().getText()));
                 } catch (IllegalArgumentException exc) {
                     pay = false;
                     JOptionPane.showMessageDialog(null, "Non e' stata inserita una carta valida");
