@@ -13,6 +13,7 @@ import java.io.Serializable;
 public class Pair<X, Y> implements Serializable {
 
     private static final long serialVersionUID = 1L;
+    private static final int PRIME = 31;
     private final X x;
     private final Y y;
 
@@ -54,10 +55,9 @@ public class Pair<X, Y> implements Serializable {
      * @return an integer which is the hashcode of the pair
      */
     public int hashCode() {
-        final int prime = 31;
         int result = 1;
-        result = prime * result + ((x == null) ? 0 : x.hashCode());
-        result = prime * result + ((y == null) ? 0 : y.hashCode());
+        result = PRIME * result + ((x == null) ? 0 : x.hashCode());
+        result = PRIME * result + ((y == null) ? 0 : y.hashCode());
         return result;
     }
 
@@ -79,7 +79,7 @@ public class Pair<X, Y> implements Serializable {
         if (getClass() != obj.getClass()) {
             return false;
         }
-        Pair other = (Pair) obj;
+        final Pair other = (Pair) obj;
         if (x == null) {
             if (other.x != null) {
                 return false;

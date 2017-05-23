@@ -25,14 +25,21 @@ public class AdminImpl extends DemoImpl implements Admin {
     private Optional<Pair<String, String>> currentAdmin;
     private final Map<Pair<String, String>, Pair<String, String>> admins;
     private final Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> operations;
+    private final Comparator<Pair<Integer, String>> opComp;
 
     /**
      * Constructor for administrator model implementation.
      */
     public AdminImpl() {
+        super();
         this.currentAdmin = Optional.empty();
         this.admins = new HashMap<>(this.demoAdmins());
         this.operations = new HashMap<>(this.demoOperations());
+        this.opComp =  new Comparator<Pair<Integer, String>>() {
+            public int compare(final Pair<Integer, String> p1, final Pair<Integer, String> p2) {
+                return Integer.compare(p1.getX(), p2.getX());
+            }
+        };
     }
 
 
@@ -61,7 +68,7 @@ public class AdminImpl extends DemoImpl implements Admin {
 
     @Override
     public Set<Object1> getBuyObjects() {
-        Set<Object1> set = new TreeSet<>(new Comparator<Object1>() {
+        final Set<Object1> set = new TreeSet<>(new Comparator<Object1>() {
             public int compare(final Object1 o1, final Object1 o2) {
                 return o1.getDescription().compareTo(o2.getDescription());
             }
@@ -71,7 +78,7 @@ public class AdminImpl extends DemoImpl implements Admin {
     }
     @Override
     public Set<Object2> getRentAndStorageObjects() {
-        Set<Object2> set = new TreeSet<>(new Comparator<Object2>() {
+        final Set<Object2> set = new TreeSet<>(new Comparator<Object2>() {
             public int compare(final Object2 o1, final Object2 o2) {
                 return o1.getDescription().compareTo(o2.getDescription());
             }
@@ -81,7 +88,7 @@ public class AdminImpl extends DemoImpl implements Admin {
     }
     @Override
     public Set<Instructor> getInstructors() {
-        Set<Instructor> set = new TreeSet<>(new Comparator<Instructor>() {
+        final Set<Instructor> set = new TreeSet<>(new Comparator<Instructor>() {
             public int compare(final Instructor i1, final Instructor i2) {
                 return Double.compare(i1.getDuration(), i2.getDuration());
             }
@@ -91,7 +98,7 @@ public class AdminImpl extends DemoImpl implements Admin {
     }
     @Override
     public Set<Skipass> getSkipass() {
-        Set<Skipass> set = new TreeSet<>(new Comparator<Skipass>() {
+        final Set<Skipass> set = new TreeSet<>(new Comparator<Skipass>() {
             public int compare(final Skipass sk1, final Skipass sk2) {
                 return Double.compare(sk1.getDuration(), sk2.getDuration());
             }
@@ -101,7 +108,7 @@ public class AdminImpl extends DemoImpl implements Admin {
     }
     @Override
     public Set<Season> getSeasons() {
-        Set<Season> set = new TreeSet<>(new Comparator<Season>() {
+        final Set<Season> set = new TreeSet<>(new Comparator<Season>() {
             public int compare(final Season s1, final Season s2) {
                 return Double.compare(s2.getRate(), s1.getRate());
             }
@@ -111,7 +118,7 @@ public class AdminImpl extends DemoImpl implements Admin {
     }
     @Override
     public Set<Operation> getOperationTypes() {
-        Set<Operation> set = new TreeSet<>(new Comparator<Operation>() {
+        final Set<Operation> set = new TreeSet<>(new Comparator<Operation>() {
             public int compare(final Operation t1, final Operation t2) {
                 return t1.getDescription().compareTo(t2.getDescription());
             }
@@ -123,7 +130,7 @@ public class AdminImpl extends DemoImpl implements Admin {
 
     @Override
     public Instructor getInstructor(final String description) {
-        for (Instructor elem : this.getInstructors()) {
+        for (final Instructor elem : this.getInstructors()) {
             if (elem.getDescription().equals(description)) {
                 return elem;
             }
@@ -132,7 +139,7 @@ public class AdminImpl extends DemoImpl implements Admin {
     }
     @Override
     public Skipass getSkipass(final String description) {
-        for (Skipass elem : this.getSkipass()) {
+        for (final Skipass elem : this.getSkipass()) {
             if (elem.getDescription().equals(description)) {
                 return elem;
             }
@@ -141,7 +148,7 @@ public class AdminImpl extends DemoImpl implements Admin {
     }
     @Override
     public Season getSeason(final String period) {
-        for (Season elem : this.getSeasons()) {
+        for (final Season elem : this.getSeasons()) {
             if (elem.getPeriod().equals(period)) {
                 return elem;
             }
@@ -150,7 +157,7 @@ public class AdminImpl extends DemoImpl implements Admin {
     }
     @Override
     public Operation getOperationType(final String description) {
-        for (Operation elem : this.getOperationTypes()) {
+        for (final Operation elem : this.getOperationTypes()) {
             if (elem.getDescription().equals(description)) {
                 return elem;
             }
@@ -183,7 +190,7 @@ public class AdminImpl extends DemoImpl implements Admin {
 
     @Override
     public void addOperations(final Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> oper) {
-        for (Pair<Integer, String> elem : oper.keySet()) {
+        for (final Pair<Integer, String> elem : oper.keySet()) {
             if (!this.getAllOperations().contains(elem)) {
                 this.operations.put(elem, oper.get(elem));
             }
@@ -197,14 +204,14 @@ public class AdminImpl extends DemoImpl implements Admin {
 
     @Override
     public Set<Pair<Integer, String>> getAllOperations() {
-        TreeSet<Pair<Integer, String>> set = createOrderedSet();
+        final TreeSet<Pair<Integer, String>> set = new TreeSet<>(this.opComp);
         set.addAll(this.getOperations().keySet());
         return set;
     }
     @Override
     public Set<Pair<Integer, String>> getUserOperations(final String user) {
-        TreeSet<Pair<Integer, String>> set = createOrderedSet();
-        for (Pair<Integer, String> elem : this.getOperations().keySet()) {
+        final TreeSet<Pair<Integer, String>> set = new TreeSet<>(this.opComp);
+        for (final Pair<Integer, String> elem : this.getOperations().keySet()) {
             if (elem.getY().equals(user)) {
                 set.add(elem);
             }
@@ -213,8 +220,8 @@ public class AdminImpl extends DemoImpl implements Admin {
     }
     @Override
     public Set<Pair<Integer, String>> getTypeOperations(final Operation type) {
-        TreeSet<Pair<Integer, String>> set = createOrderedSet();
-        for (Pair<Integer, String> elem : this.getOperations().keySet()) {
+        final TreeSet<Pair<Integer, String>> set = new TreeSet<>(this.opComp);
+        for (final Pair<Integer, String> elem : this.getOperations().keySet()) {
             if (this.getOperations().get(elem).getX().equals(type)) {
                 set.add(elem);
             }
@@ -223,20 +230,13 @@ public class AdminImpl extends DemoImpl implements Admin {
     }
     @Override
     public Set<Pair<Integer, String>> getUserAndTypeOperations(final String user, final Operation type) {
-        TreeSet<Pair<Integer, String>> set = createOrderedSet();
-        for (Pair<Integer, String> elem : this.getOperations().keySet()) {
+        final TreeSet<Pair<Integer, String>> set = new TreeSet<>(this.opComp);
+        for (final Pair<Integer, String> elem : this.getOperations().keySet()) {
             if (elem.getY().equals(user) && this.getOperations().get(elem).getX().equals(type)) {
                 set.add(elem);
             }
         }
         return set;
-    }
-    private TreeSet<Pair<Integer, String>> createOrderedSet() {
-        return new TreeSet<>(new Comparator<Pair<Integer, String>>() {
-            public int compare(final Pair<Integer, String> p1, final Pair<Integer, String> p2) {
-                return Integer.compare(p1.getX(), p2.getX());
-            }
-        });
     }
 
 
@@ -271,14 +271,14 @@ public class AdminImpl extends DemoImpl implements Admin {
     @Override
     public Pair<String, String> getTotalGain() {
         double gain1 = 0.00, gain2 = 0.00;
-        for (Pair<Integer, String> oper : getAllOperations()) {
+        for (final Pair<Integer, String> oper : getAllOperations()) {
             gain1 = gain1 + this.getOperationGain(oper).getX();
             gain2 = gain2 + this.getOperationGain(oper).getY();
         }
         return this.round(new Pair<Double, Double>(gain1, gain2));
     }
     private String round(final double value) {
-        NumberFormat numForm = NumberFormat.getInstance();
+        final NumberFormat numForm = NumberFormat.getInstance();
         numForm.setMaximumFractionDigits(2);
         numForm.setMinimumFractionDigits(2);
         return numForm.format(value);
