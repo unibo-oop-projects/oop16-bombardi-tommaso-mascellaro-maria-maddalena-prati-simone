@@ -6,6 +6,7 @@ import java.util.*;
 
 import controller.ControllerImpl;
 import controller.interfaces.Controller;
+import model.admin.Pair;
 import model.admin.enums.Instructor;
 import model.admin.enums.Object1;
 import model.admin.enums.Object2;
@@ -42,14 +43,14 @@ public class Test {
 
         //----------LOGIN USER----------
         //register a correct new user
-        ci.registerUser("witcher", "killuall", "Geralt", "of Rivia");
+        ci.registerUser(new Pair<>("witcher", "killuall"), new Pair<>("Geralt", "of Rivia"));
         assertEquals(ci.getCurrentUser(), Optional.of("Geralt of Rivia")); //NOPMD
         //test logout user
         ci.logoutUser();
         assertEquals(ci.getCurrentUser(), Optional.empty());
         //register an already existing user
         try {
-            ci.registerUser("witcher", "killuall", "Geralt", "of Rivia");
+            ci.registerUser(new Pair<>("witcher", "killuall"), new Pair<>("Geralt", "of Rivia"));
             fail("cannot use an olready existing username");
         } catch (IllegalStateException e) {
             assertTrue(e.getClass().equals(IllegalStateException.class));
@@ -171,32 +172,32 @@ public class Test {
         // Istanzio la classe user
         final Controller ci = new ControllerImpl();
         //test correct credit card details
-        ci.pay("Geralt of Rivia", "1234567891234567", "12/2020", "123"); //NOPMD
+        ci.pay(new Pair<>("Geralt of Rivia", "1234567891234567"), new Pair<>("12/2020", "123")); //NOPMD
         //test wrong owner name
         try {
-            ci.pay("GR", "1234567891234567", "12/2020", "123");
+            ci.pay(new Pair<>("GR", "1234567891234567"), new Pair<>("12/2020", "123"));
             fail("owner name must contain 3 or more characters");
         } catch (IllegalArgumentException e) {
             assertTrue(e.getClass().equals(IllegalArgumentException.class));
         }
         //test wrong credit card code
         try {
-            ci.pay("Geralt of Rivia", "12345678912345678", "12/2020", "123");
+            ci.pay(new Pair<>("Geralt of Rivia", "12345678912345678"), new Pair<>("12/2020", "123"));
             fail("code cannot be longer then 16 numbers");
-            ci.pay("Geralt of Rivia", "123456789123456", "12/2020", "123");
+            ci.pay(new Pair<>("Geralt of Rivia", "123456789123456"), new Pair<>("12/2020", "123"));
             fail("code cannot be shorter then 16 numbers");
-            ci.pay("Geralt of Rivia", "12345t7891234t67", "12/2020", "123");
+            ci.pay(new Pair<>("Geralt of Rivia", "12345t7891234t67"), new Pair<>("12/2020", "123"));
             fail("code cannot be contain non-numeric characters");
         } catch (IllegalArgumentException e) {
             assertTrue(e.getClass().equals(IllegalArgumentException.class));
         }
         //test wrong expire date
         try {
-            ci.pay("Geralt of Rivia", "1234567891234567", "1/2020", "123");
+            ci.pay(new Pair<>("Geralt of Rivia", "1234567891234567"), new Pair<>("1/2020", "123"));
             fail("cannot inser month with one character");
-            ci.pay("Geralt of Rivia", "1234567891234567", "12/2000", "123");
+            ci.pay(new Pair<>("Geralt of Rivia", "1234567891234567"), new Pair<>("12/2000", "123"));
             fail("cannot insert a date in the past");
-            ci.pay("Geralt of Rivia", "1234567891234567", "1/22020", "123");
+            ci.pay(new Pair<>("Geralt of Rivia", "1234567891234567"), new Pair<>("1/22020", "123"));
             fail("correct format mm/yyyy");
         } catch (IllegalArgumentException e) {
             assertTrue(e.getClass().equals(IllegalArgumentException.class));
@@ -204,9 +205,9 @@ public class Test {
         //test wrong cvc
         try {
             
-            ci.pay("Geralt of Rivia", "1234567891234567", "12/2020", "12");
+            ci.pay(new Pair<>("Geralt of Rivia", "1234567891234567"), new Pair<>("12/2020", "12"));
             fail("cvc cannot be shorter then 3 numbers");
-            ci.pay("Geralt of Rivia", "1234567891234567", "12/2020", "1234");
+            ci.pay(new Pair<>("Geralt of Rivia", "1234567891234567"), new Pair<>("12/2020", "1234"));
             fail("cvc cannot be shorter then 3 numbers");
         } catch (IllegalArgumentException e) {
             assertTrue(e.getClass().equals(IllegalArgumentException.class));
