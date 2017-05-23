@@ -233,8 +233,11 @@ public enum Dimension {
     /**
      * 
      */
-    FONT_LAB4;
-
+    FONT_LAB4,
+    /**
+     * 
+     */
+    FONT_LAB5;
     //MISURE COMPONENTI
 
     private static final double MW_C1 = 1.2;
@@ -296,6 +299,7 @@ public enum Dimension {
     private static final double MFONT_LAB2 = 30.0;
     private static final double MFONT_LAB3 = 35.0;
     private static final double MFONT_LAB4 = 40.0;
+    private static final double MFONT_LAB5 = 50.0;
 
     /**
      * 
@@ -360,6 +364,7 @@ public enum Dimension {
             case FONT_LAB1: return MFONT_LAB1;
             case FONT_LAB2: return MFONT_LAB2;
             case FONT_LAB4: return MFONT_LAB4;
+            case FONT_LAB5: return MFONT_LAB5;
             default: return MFONT_LAB3;
         }
 
