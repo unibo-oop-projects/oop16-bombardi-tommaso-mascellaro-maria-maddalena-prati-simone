@@ -50,7 +50,7 @@ public class UtilitiesImpl implements Check, Save {
         int charCount = 0;
         boolean check = true;
         for (int i = 0; i < str.length(); i++) {
-            char c = str.charAt(i);
+            final char c = str.charAt(i);
             if (Character.isLetter(c)) {
                 charCount++;
             } else {
@@ -86,17 +86,16 @@ public class UtilitiesImpl implements Check, Save {
         }
     }
     private Optional<Integer> checkNumber(final String num, final int max) {
-        if (this.checkNumber(num).isPresent()) {
-            if (this.checkNumber(num).get() > max) {
+        if (this.checkNumber(num).isPresent() && this.checkNumber(num).get() > max) {
                 return Optional.empty();
-            }
+        } else {
+            return this.checkNumber(num);
         }
-        return this.checkNumber(num);
     }
     private Optional<Integer> checkNumber(final String num) {
         Optional<Integer> op = Optional.empty();
         if (this.checkInteger(num)) {
-            Integer val = new Integer(num);
+             final Integer val = Integer.valueOf(num);
             if (val >= 1) {
                 op = Optional.of(val);
             }
@@ -112,10 +111,10 @@ public class UtilitiesImpl implements Check, Save {
         return true;
     }
     private Optional<String> checkString(final String str, final int min, final int max) {
-        if (!str.isEmpty() && !this.checkInteger(str)) {
-            return this.checkLength(str, min, max);
-        } else {
+        if (str.isEmpty() || this.checkInteger(str)) {
             return Optional.empty();
+        } else {
+            return this.checkLength(str, min, max);
         }
     }
     private Optional<String> checkLength(final String str, final int min, final int max) {
@@ -129,13 +128,7 @@ public class UtilitiesImpl implements Check, Save {
 
     @Override
     public File createFile(final File f) {
-        if (!f.exists()) {
-            try {
-                f.createNewFile();
-            } catch (IOException e) {
-                throw new IllegalStateException();
-            }
-        } else {
+        if (f.exists()) {
             if (!f.isFile()) {
                 try {
                     if (!f.delete()) {
@@ -145,23 +138,23 @@ public class UtilitiesImpl implements Check, Save {
                         throw new IllegalStateException();
                     }
                 } catch (SecurityException se) {
-                    throw new IllegalStateException();
+                    throw new IllegalStateException("Security error", se);
                 } catch (IOException e) {
-                    throw new IllegalStateException();
+                    throw new IllegalStateException("Input output error", e);
                 }
+            }
+        } else {
+            try {
+                f.createNewFile();
+            } catch (IOException e) {
+                throw new IllegalStateException("Input output error", e);
             }
         }
         return f;
     }
     @Override
     public File createDir(final File d) {
-        if (!d.exists()) {
-            try {
-                d.mkdir();
-            } catch (SecurityException se) {
-                throw new IllegalStateException();
-            }
-        } else {
+        if (d.exists()) {
             if (!d.isDirectory()) {
                 try {
                     if (!d.delete()) {
@@ -171,15 +164,20 @@ public class UtilitiesImpl implements Check, Save {
                         throw new IllegalStateException();
                     }
                 } catch (SecurityException se) {
-                    throw new IllegalStateException();
+                    throw new IllegalStateException("Security error", se);
                 }
             }
+        } else {
+            try {
+                d.mkdir();
+            } catch (SecurityException se) {
+                throw new IllegalStateException("Security error", se);
+            } 
         }
         return d;
     }
     @Override
     public Optional<File> writeFile(final Object obj, final File f) {
-        Optional<File> file;
         if (!f.exists()) {
             try {
                 this.createFile(f);
@@ -187,8 +185,9 @@ public class UtilitiesImpl implements Check, Save {
                 return Optional.empty();
             }
         }
+        Optional<File> file;
         try {
-            ObjectOutputStream fileWriter = new ObjectOutputStream(new FileOutputStream(f));
+            final ObjectOutputStream fileWriter = new ObjectOutputStream(new FileOutputStream(f));
             fileWriter.writeObject(obj);
             file = Optional.of(f);
             fileWriter.close();
@@ -201,7 +200,7 @@ public class UtilitiesImpl implements Check, Save {
     public Optional<Object> readFile(final File f) {
         Optional<Object> obj;
         try {
-            ObjectInputStream fileReader = new ObjectInputStream(new FileInputStream(f));
+            final ObjectInputStream fileReader = new ObjectInputStream(new FileInputStream(f));
             obj = Optional.of(fileReader.readObject());
             fileReader.close();
         } catch (IOException e1) {
