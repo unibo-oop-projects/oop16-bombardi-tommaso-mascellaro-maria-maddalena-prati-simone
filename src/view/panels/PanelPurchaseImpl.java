@@ -115,9 +115,9 @@ public class PanelPurchaseImpl extends JPanel implements PanelPurchase {
         this.btnRetMenu.setBounds((int) (FrameSize.WIDTH.getValue() /  Dimension.W_C4.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C0.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C14.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C22.getDimension()));
         this.add(btnRetMenu);
         //LABEL BENVENUTO
-        this.labWelcome = new JLabel();
+        this.labWelcome = new JLabel("Per accedere, devi inserire come username e password delle stringhe alfanumeriche (5-8 caratteri)");
         this.labWelcome.setBounds((int) (FrameSize.WIDTH.getValue() /  Dimension.W_C20.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C9.getDimension()), FrameSize.WIDTH.getValue(), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        this.labWelcome.setFont(new Font(MYFONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB3.getDimension())));
+        this.labWelcome.setFont(new Font(MYFONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB5.getDimension())));
         this.add(labWelcome);
         //LABEL PAGAMENTO
         final JLabel labPurchase = new JLabel("Inserisci i dati della tua carta di credito per il pagamento");
@@ -170,10 +170,14 @@ public class PanelPurchaseImpl extends JPanel implements PanelPurchase {
     @Override
     public void addLabel(final String n) {
         this.labWelcome.setText("Benvenuto " + n + ", concludi il tuo acquisto");
+        this.labWelcome.setFont(new Font(MYFONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB3.getDimension())));
+
     }
     @Override
     public void deleteLabel() {
-        this.labWelcome.setText("");
+        this.labWelcome.setText("Per accedere, devi inserire come username e password delle stringhe alfanumeriche (5-8 caratteri)");
+        this.labWelcome.setFont(new Font(MYFONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB5.getDimension())));
+
     }
     @Override
     public JPanel getPanelPurchase() {
