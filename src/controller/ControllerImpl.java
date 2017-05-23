@@ -29,22 +29,22 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
     private final Demo dm;
     private final Admin ma;
     private final User mu;
-    private final String dir;
     private final File directory;
     private final File fileUsers;
     private final File fileOperations;
+    private static final String DIR = System.getProperty("user.home") + System.getProperty("file.separator") + "SkiCenter DB";
 
     /**
      * Constructor for controller implementation.
      */
     public ControllerImpl() {
+        super();
         this.dm = new DemoImpl();
         this.ma = new AdminImpl();
         this.mu = new UserImpl();
-        this.dir = System.getProperty("user.home") + System.getProperty("file.separator") + "SkiCenter DB";
-        this.directory = new File(dir);
-        this.fileUsers = new File(this.dir + System.getProperty("file.separator") + "fileUsers.dat");
-        this.fileOperations = new File(this.dir + System.getProperty("file.separator") + "fileOperations.dat");
+        this.directory = new File(DIR);
+        this.fileUsers = new File(DIR + System.getProperty("file.separator") + "fileUsers.dat");
+        this.fileOperations = new File(DIR + System.getProperty("file.separator") + "fileOperations.dat");
         this.createFolderAndFiles();
         this.addFileOperations();
         this.addFileUsers();
@@ -270,10 +270,10 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
         this.mu.emptyCart();
     }
     @Override
-    public void pay(final String owner, final String number, final String date, final String cvc) {
-        if (this.checkName(owner).isPresent() && this.checkCardNumber(number).isPresent() 
-                && this.checkCardDate(date).isPresent() && this.checkCardCvc(cvc).isPresent()) {
-            this.mu.checkPayment(number, date);
+    public void pay(final Pair<String, String> ownerCode, final Pair<String, String> dateCvc) {
+        if (this.checkName(ownerCode.getX()).isPresent() && this.checkCardNumber(ownerCode.getY()).isPresent() 
+                && this.checkCardDate(dateCvc.getX()).isPresent() && this.checkCardCvc(dateCvc.getY()).isPresent()) {
+            this.mu.checkPayment(ownerCode.getY(), dateCvc.getX());
         } else {
             throw new IllegalArgumentException();
         }
@@ -304,10 +304,10 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
         }
     }
     @Override
-    public void registerUser(final String username, final String password, final String name, final String surname) {
-        if (this.checkName(name).isPresent() && this.checkName(surname).isPresent()
-                && this.checkUsers(username).isPresent() && this.checkUsers(password).isPresent()) {
-            this.mu.register(new Pair<String, String>(username, password), new Pair<String, String>(name, surname));
+    public void registerUser(final Pair<String, String> userPass, final Pair<String, String> nameSur) {
+        if (this.checkName(nameSur.getX()).isPresent() && this.checkName(nameSur.getY()).isPresent()
+                && this.checkUsers(userPass.getX()).isPresent() && this.checkUsers(userPass.getY()).isPresent()) {
+            this.mu.register(userPass, nameSur);
             if (!this.writeFile(this.mu.getUsers(), this.fileUsers).isPresent()) {
                 throw new UnsupportedOperationException();
             }

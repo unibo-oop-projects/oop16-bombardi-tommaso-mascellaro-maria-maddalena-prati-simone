@@ -316,18 +316,14 @@ public interface Controller {
     /**
      * Pay with a credit card.
      * 
-     * @param owner
-     *              string which represents the owner of the credit card
-     * @param code
-     *              string which represents the credit card code
-     * @param date
-     *              string which represents the expiration date of the credit card
-     * @param cvc
-     *              string which represents the cvc of the credit card
+     * @param ownerCode
+     *             pair with strings that represent the owner and the code of the credit card
+     * @param dateCvc
+     *             pair with strings that represent the expiration date and the cvc of the credit card
      * @throws IllegalArgumentException
      *              if the input informations of the credit card aren't all valid
      */
-    void pay(String owner, String code, String date, String cvc) throws IllegalArgumentException;
+    void pay(Pair<String, String> ownerCode, Pair<String, String> dateCvc) throws IllegalArgumentException;
 
 
     /**
@@ -340,14 +336,10 @@ public interface Controller {
     /**
      * Register user.
      * 
-     * @param username
-    *              string which represents user's username
-     * @param password
-    *              string which represents user's password
-     * @param name
-    *              string which represents user's name
-     * @param surname
-    *              string which represents user's surname
+     * @param userPass
+     *              pair with strings that represent user's username and password
+     * @param nameSur
+     *              pair with strings that represent user's name and surname
      * @throws IllegalArgumentException
      *              if the input informations of the user aren't all valid
      * @throws IllegalStateException
@@ -355,7 +347,7 @@ public interface Controller {
      * @throws UnsupportedOperationException
      *              if an error occurs while writing new user on database file
      */
-    void registerUser(String username, String password, String name, String surname)
+    void registerUser(Pair<String, String> userPass, Pair<String, String> nameSur)
             throws IllegalArgumentException, IllegalStateException, UnsupportedOperationException;
     /**
      * Reset application.
