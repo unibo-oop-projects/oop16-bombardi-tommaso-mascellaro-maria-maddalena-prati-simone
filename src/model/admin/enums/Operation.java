@@ -82,7 +82,7 @@ public enum Operation {
         return info.getX() * BUY_GAIN_RATE;
     }
     private double getRentGain(final Pair<Double, Double> info) {
-        double maintenanceCost = info.getY() * MAINTENANCE_RATE;
+        final double maintenanceCost = info.getY() * MAINTENANCE_RATE;
         return info.getX() - maintenanceCost;
     }
     private double getInstructorGain(final Pair<Double, Double> info) {
