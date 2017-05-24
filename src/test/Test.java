@@ -167,6 +167,9 @@ public class Test {
         assertEquals(ci.getCart().keySet().size(), 0);
     }
     
+    /**
+     * test payment checks.
+     */
     @org.junit.Test //NOPMD
     public void testPayment() {
         // Istanzio la classe user
