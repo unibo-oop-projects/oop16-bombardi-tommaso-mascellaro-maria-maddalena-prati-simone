@@ -15,7 +15,7 @@ import model.admin.enums.Skipass;
 /**
  * Interface for controller.
  */
-public interface Controller {
+public interface Controller extends Check, Save {
 
     /**
      * Login administrator.

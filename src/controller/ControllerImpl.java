@@ -8,7 +8,6 @@ import java.util.Set;
 
 import controller.interfaces.Controller;
 import model.admin.AdminImpl;
-import model.admin.DemoImpl;
 import model.admin.Pair;
 import model.admin.enums.Instructor;
 import model.admin.enums.Object1;
@@ -17,7 +16,6 @@ import model.admin.enums.Operation;
 import model.admin.enums.Season;
 import model.admin.enums.Skipass;
 import model.admin.interfaces.Admin;
-import model.admin.interfaces.Demo;
 import model.user.UserImpl;
 import model.user.interfaces.User;
 
@@ -26,7 +24,6 @@ import model.user.interfaces.User;
  */
 public class ControllerImpl extends UtilitiesImpl implements Controller {
 
-    private final Demo dm;
     private final Admin ma;
     private final User mu;
     private final File directory;
@@ -39,7 +36,6 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
      */
     public ControllerImpl() {
         super();
-        this.dm = new DemoImpl();
         this.ma = new AdminImpl();
         this.mu = new UserImpl();
         this.directory = new File(DIR);
@@ -317,10 +313,10 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
     }
     @Override
     public void resetApplication() {
-        if (!this.writeFile(this.dm.demoOperations(), this.fileOperations).isPresent()) {
+        if (!this.writeFile(this.ma.demoOperations(), this.fileOperations).isPresent()) {
             throw new UnsupportedOperationException();
         }
-        if (!this.writeFile(this.dm.demoUsers(), this.fileUsers).isPresent()) {
+        if (!this.writeFile(this.ma.demoUsers(), this.fileUsers).isPresent()) {
             throw new UnsupportedOperationException();
         }
     }
