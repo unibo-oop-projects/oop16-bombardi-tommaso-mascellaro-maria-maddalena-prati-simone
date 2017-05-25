@@ -15,7 +15,7 @@ import model.admin.enums.Skipass;
 /**
  * Interface for administrator model.
  */
-public interface Admin {
+public interface Admin extends Demo {
 
     /**
      * Login administrator.
