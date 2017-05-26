@@ -9,19 +9,22 @@ import model.admin.enums.Object2;
 import model.admin.enums.Operation;
 import model.admin.enums.Season;
 import model.admin.enums.Skipass;
-import model.admin.interfaces.Demo;
 
 /**
- * Demo implementation.
+ * Class with the implementation of a demo for the application.
  */
-public class DemoImpl implements Demo {
+public class Demo {
 
     private static final String USER1 = "anto63";
     private static final String USER2 = "laura90";
     private static final String USER3 = "mario78";
     private static final String USER4 = "robi85";
 
-    @Override
+    /**
+     * Get demo administrators.
+     * 
+     * @return a map of administrators to initialize the application
+     */
     public Map<Pair<String, String>, Pair<String, String>> demoAdmins() {
         final Map<Pair<String, String>, Pair<String, String>> admins = new HashMap<>();
         admins.put(new Pair<String, String>("tommi96", "96tommi"),  new Pair<String, String>("Tommaso", "Bombardi"));
@@ -30,7 +33,11 @@ public class DemoImpl implements Demo {
         return admins;
     }
 
-    @Override
+    /**
+     * Get demo users.
+     * 
+     * @return a map of users to initialize the application
+     */
     public Map<Pair<String, String>, Pair<String, String>> demoUsers() {
         final Map<Pair<String, String>, Pair<String, String>> users = new HashMap<>();
         users.put(new Pair<String, String>(USER1, "63anto"), new Pair<String, String>("Antonio", "Bianchi"));
@@ -40,7 +47,11 @@ public class DemoImpl implements Demo {
         return users;
     }
 
-    @Override
+    /**
+     * Get demo operations.
+     * 
+     * @return a map of operations to initialize the application
+     */
     public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> demoOperations() {
         int numOp = 1;
         final Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> operations = new HashMap<>();

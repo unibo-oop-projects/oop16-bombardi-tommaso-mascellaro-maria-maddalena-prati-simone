@@ -1,10 +1,7 @@
 package model.admin.interfaces;
 
-import java.util.Map;
-import java.util.Optional;
 import java.util.Set;
 
-import model.admin.Pair;
 import model.admin.enums.Instructor;
 import model.admin.enums.Object1;
 import model.admin.enums.Object2;
@@ -13,34 +10,9 @@ import model.admin.enums.Season;
 import model.admin.enums.Skipass;
 
 /**
- * Interface for administrator model.
+ * Interface for administrator store.
  */
-public interface Admin extends Demo {
-
-    /**
-     * Login administrator.
-     * 
-     * @param username
-     *              string which represents administrator's username
-     * @param password
-     *              string which represents administrator's password
-     * @throws UnsupportedOperationException
-     *              if username and password don't match any administrator
-     */
-    void loginAdmin(String username, String password) throws UnsupportedOperationException;
-    /**
-     * Logout administrator.
-     */
-    void logoutAdmin();
-    /**
-     * Get current administrator.
-     * 
-     * @return an optional
-     *              empty if there isn't a logged administrator
-     *              with a string which represents administrator's name and surname if he is logged
-     */
-    Optional<String> getCurrentAdmin();
-
+public interface Store {
 
     /**
      * Get all objects for buy operations.
@@ -182,92 +154,5 @@ public interface Admin extends Demo {
      * @return a string with the rounded price of the storage operation
      */
     String getStoragePrice(Object2 obj, int numObj, int numDays);
-
-
-    /**
-     * Add operations.
-     * 
-     * @param oper
-     *              map with the operations to add
-     */
-    void addOperations(Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> oper);
-    /**
-     * Get operations.
-     * 
-     * @return a map with all the operations done
-     */
-    Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> getOperations();
-
-
-    /**
-     * Get all operations.
-     * 
-     * @return an ordered set with the keys of all the operations done in the store
-     */
-    Set<Pair<Integer, String>> getAllOperations();
-    /**
-     * Get user operations.
-     * 
-     * @param user
-     *              string which represents the user who did the operations
-     * @return an ordered set with the keys of all the operations done in the store by this user
-     */
-    Set<Pair<Integer, String>> getUserOperations(String user);
-    /**
-     * Get type operations.
-     * 
-     * @param type
-     *              enum value which represents the type of the operations
-     * @return an ordered set with the keys of all the operations of this type done in the store
-     */
-    Set<Pair<Integer, String>> getTypeOperations(Operation type);
-    /**
-     * Get user and type operations.
-     * 
-     * @param user
-     *              string which represents the user who did the operations
-     * @param type
-     *              enum value which represents the type of the operations
-     * @return an ordered set with the keys of all the operations of this type done in the store by this user
-     */
-    Set<Pair<Integer, String>> getUserAndTypeOperations(String user, Operation type);
-
- 
-    /**
-     * Get operation description.
-     * 
-     * @param operation
-     *              key of the operation
-     * @return a string with the description of the operation
-     * @throws IllegalArgumentException
-     *              if the key doesn't match any operation done in the store
-     */
-    String getOperationDescription(Pair<Integer, String> operation) throws IllegalArgumentException;
-    /**
-     * Get operation detail.
-     * 
-     * @param operation
-     *              key of the operation
-     * @return a string with the detail of the operation
-     * @throws IllegalArgumentException
-     *              if the key doesn't match any operation done in the store
-     */
-    String getOperationDetail(Pair<Integer, String> operation) throws IllegalArgumentException;
-    /**
-     * Get operation gain.
-     * 
-     * @param operation
-     *              key of the operation
-     * @return a pair with operation's proceeds and operation's gain
-     * @throws IllegalArgumentException
-     *              if the key doesn't match any operation done in the store
-     */
-    Pair<String, String> getOperationRoundedGain(Pair<Integer, String> operation) throws IllegalArgumentException;
-    /**
-     * Get total gain.
-     * 
-     * @return a pair with all store operation's proceeds and all store operation's gain
-     */
-    Pair<String, String> getTotalGain();
 
 }
