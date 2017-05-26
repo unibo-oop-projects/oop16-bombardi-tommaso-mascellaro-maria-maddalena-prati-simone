@@ -15,12 +15,14 @@ import model.admin.enums.Object2;
 import model.admin.enums.Operation;
 import model.admin.enums.Season;
 import model.admin.enums.Skipass;
-import model.admin.interfaces.Admin;
+import model.admin.interfaces.AdminLogin;
+import model.admin.interfaces.Management;
+import model.admin.interfaces.Store;
 
 /**
- * Administrator model implementation.
+ * Class with administrator model implementation.
  */
-public class AdminImpl extends DemoImpl implements Admin {
+public class Admin extends Demo implements AdminLogin, Management, Store {
 
     private Optional<Pair<String, String>> currentAdmin;
     private final Map<Pair<String, String>, Pair<String, String>> admins;
@@ -30,7 +32,7 @@ public class AdminImpl extends DemoImpl implements Admin {
     /**
      * Constructor for administrator model implementation.
      */
-    public AdminImpl() {
+    public Admin() {
         super();
         this.currentAdmin = Optional.empty();
         this.admins = new HashMap<>(this.demoAdmins());
@@ -189,20 +191,6 @@ public class AdminImpl extends DemoImpl implements Admin {
 
 
     @Override
-    public void addOperations(final Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> oper) {
-        for (final Pair<Integer, String> elem : oper.keySet()) {
-            if (!this.getAllOperations().contains(elem)) {
-                this.operations.put(elem, oper.get(elem));
-            }
-        }
-    }
-    @Override
-    public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> getOperations() {
-        return this.operations;
-    }
-
-
-    @Override
     public Set<Pair<Integer, String>> getAllOperations() {
         final TreeSet<Pair<Integer, String>> set = new TreeSet<>(this.opComp);
         set.addAll(this.getOperations().keySet());
@@ -285,6 +273,25 @@ public class AdminImpl extends DemoImpl implements Admin {
     }
     private Pair<String, String> round(final Pair<Double, Double> value) {
         return new Pair<String, String>(this.round(value.getX()), this.round(value.getY()));
+    }
+
+
+    @Override
+    public void addOperations(final Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> oper) {
+        for (final Pair<Integer, String> elem : oper.keySet()) {
+            if (!this.getAllOperations().contains(elem)) {
+                this.operations.put(elem, oper.get(elem));
+            }
+        }
+    }
+    @Override
+    public void resetOperations() {
+        this.operations.clear();
+        this.operations.putAll(this.demoOperations());
+    }
+    @Override
+    public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> getOperations() {
+        return this.operations;
     }
 
 }
