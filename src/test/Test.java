@@ -4,8 +4,7 @@ import static org.junit.Assert.*;
 
 import java.util.*;
 
-import controller.ControllerImpl;
-import controller.interfaces.Controller;
+import controller.Controller;
 import model.admin.Pair;
 import model.admin.enums.Instructor;
 import model.admin.enums.Object1;
@@ -24,7 +23,7 @@ public class Test {
     @org.junit.Test //NOPMD
     public void testLogin() {
         // Istanzio la classe user
-        final Controller ci = new ControllerImpl();
+        final Controller ci = new Controller();
 
         //----------LOGIN ADMIN----------
         //login with correct admin
@@ -78,7 +77,7 @@ public class Test {
     @org.junit.Test //NOPMD
     public void testCart() {
         // Istanzio la classe user
-        final Controller ci = new ControllerImpl();
+        final Controller ci = new Controller();
 
         //buy an object
         ci.addBuyObject(Object1.GLOVES, "5");
@@ -173,7 +172,7 @@ public class Test {
     @org.junit.Test //NOPMD
     public void testPayment() {
         // Istanzio la classe user
-        final Controller ci = new ControllerImpl();
+        final Controller ci = new Controller();
         //test correct credit card details
         ci.pay(new Pair<>("Geralt of Rivia", "1234567891234567"), new Pair<>("12/2020", "123")); //NOPMD
         //test wrong owner name

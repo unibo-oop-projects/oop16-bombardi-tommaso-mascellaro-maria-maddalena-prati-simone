@@ -14,8 +14,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
-import controller.ControllerImpl;
-import controller.interfaces.Controller;
+import controller.Controller;
 import model.admin.enums.Instructor;
 import model.admin.enums.Season;
 import view.panels.interfaces.PanelInstructor;
@@ -42,7 +41,7 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
      */
     public PanelInstructorImpl() {
         super();
-        final Controller ci = new ControllerImpl();
+        final Controller ci = new Controller();
         //TITOLO
         final JLabel title = new JLabel("Scegli il maestro per la tua lezione di sci o snowboard");
         title.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C22.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()), (int) (FrameSize.WIDTH.getValue()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));

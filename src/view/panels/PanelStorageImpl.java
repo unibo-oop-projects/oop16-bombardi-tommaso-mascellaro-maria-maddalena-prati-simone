@@ -11,8 +11,7 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import controller.ControllerImpl;
-import controller.interfaces.Controller;
+import controller.Controller;
 import model.admin.enums.Object2;
 import view.panels.interfaces.PanelStorage;
 /**
@@ -34,7 +33,7 @@ public class PanelStorageImpl extends JPanel implements PanelStorage {
      */
     public PanelStorageImpl() {
         super();
-        final Controller ci = new ControllerImpl();
+        final Controller ci = new Controller();
         this.jbMap = new HashMap<>();
         int countCol = 0;
         int countRig = 0;

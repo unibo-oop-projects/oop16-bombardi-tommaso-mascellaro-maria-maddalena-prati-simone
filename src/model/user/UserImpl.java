@@ -6,7 +6,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
-import model.admin.DemoImpl;
+import model.admin.Demo;
 import model.admin.Pair;
 import model.admin.enums.Instructor;
 import model.admin.enums.Object1;
@@ -18,7 +18,7 @@ import model.user.interfaces.User;
 /**
  * 
  */
-public class UserImpl extends DemoImpl implements User {
+public class UserImpl extends Demo implements User {
 
     //CARRELLO
     private final Map<Integer, Pair<Operation, Pair<Double, Double>>> cart = new HashMap<>();

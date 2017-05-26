@@ -12,8 +12,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
-import controller.ControllerImpl;
-import controller.interfaces.Controller;
+import controller.Controller;
 import model.admin.enums.Object2;
 import model.admin.enums.Season;
 import view.panels.interfaces.PanelRentDetails;
@@ -52,7 +51,7 @@ public class PanelRentDetailsImpl extends JPanel implements PanelRentDetails {
      */
     public PanelRentDetailsImpl() {
         super();
-        this.ci = new ControllerImpl();
+        this.ci = new Controller();
         this.obj = Optional.empty();
         //BOTTONE AGGIUNGI AL CARRELLO
         this.btnAddCart = new JButton("Aggiungi al carrello");

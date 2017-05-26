@@ -316,7 +316,7 @@ public class Controller extends Utilities implements ControllerIn, ControllerOut
         if (!this.writeFile(this.ma.getOperations(), this.fileOperations).isPresent()) {
             throw new UnsupportedOperationException();
         }
-        this.mu.resetUsers();
+        //this.mu.resetUsers();
         if (!this.writeFile(this.mu.getUsers(), this.fileUsers).isPresent()) {
             throw new UnsupportedOperationException();
         }

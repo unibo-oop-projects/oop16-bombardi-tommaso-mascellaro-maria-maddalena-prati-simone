@@ -17,8 +17,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
-import controller.ControllerImpl;
-import controller.interfaces.Controller;
+import controller.Controller;
 import model.admin.Pair;
 import model.admin.enums.Instructor;
 import model.admin.enums.Operation;
@@ -157,7 +156,7 @@ public class SkiCenterGUI extends JFrame {
      */
     public SkiCenterGUI() throws IOException {
         super();
-        this.ci = new ControllerImpl();
+        this.ci = new Controller();
         this.panelBasicObj = new PanelBaseImpl();
         this.panelLoginAdminObj = new PanelLoginAdminImpl();
         this.panelUserOneObj = new PanelUserOneImpl();

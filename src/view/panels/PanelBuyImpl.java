@@ -10,8 +10,7 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import controller.ControllerImpl;
-import controller.interfaces.Controller;
+import controller.Controller;
 import model.admin.enums.Object1;
 import view.panels.interfaces.PanelBuy;
 
@@ -35,7 +34,7 @@ public class PanelBuyImpl extends JPanel implements PanelBuy {
      */
     public PanelBuyImpl() {
         super();
-        final Controller ci = new ControllerImpl();
+        final Controller ci = new Controller();
         this.jbMap = new HashMap<>();
         int countCol = 0;
         int countRig = 0;

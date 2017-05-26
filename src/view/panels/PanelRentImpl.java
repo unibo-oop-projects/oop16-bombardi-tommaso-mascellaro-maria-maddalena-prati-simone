@@ -11,8 +11,7 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import controller.ControllerImpl;
-import controller.interfaces.Controller;
+import controller.Controller;
 import model.admin.enums.Object2;
 import view.panels.interfaces.PanelRent;
 /**
@@ -34,7 +33,7 @@ public class PanelRentImpl extends JPanel implements PanelRent {
      */
     public PanelRentImpl() {
         super();
-        final Controller ci = new ControllerImpl();
+        final Controller ci = new Controller();
         this.jbMap = new HashMap<>();
         final JLabel title = new JLabel("Scegli il prodotto che vuoi noleggiare");
         title.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C22.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C26.getDimension()), (int) (FrameSize.WIDTH.getValue()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));

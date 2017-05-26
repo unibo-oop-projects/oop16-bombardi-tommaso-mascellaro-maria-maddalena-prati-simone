@@ -14,8 +14,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
-import controller.ControllerImpl;
-import controller.interfaces.Controller;
+import controller.Controller;
 import model.admin.enums.Season;
 import model.admin.enums.Skipass;
 import view.panels.interfaces.PanelSkipass;
@@ -44,7 +43,7 @@ public class PanelSkipassImpl extends JPanel implements PanelSkipass {
      */
     public PanelSkipassImpl() {
         super();
-        final Controller ci = new ControllerImpl();
+        final Controller ci = new Controller();
         final JLabel title = new JLabel("Acquista lo skipass per la tua vacanza");
         title.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C18.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C3.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
         title.setFont(new Font("Tahoma", Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB1.getDimension())));
