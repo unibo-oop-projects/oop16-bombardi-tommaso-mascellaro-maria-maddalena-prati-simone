@@ -193,37 +193,29 @@ public class Admin extends Demo implements AdminLogin, Management, Store {
     @Override
     public Set<Pair<Integer, String>> getAllOperations() {
         final TreeSet<Pair<Integer, String>> set = new TreeSet<>(this.opComp);
-        set.addAll(this.getOperations().keySet());
+        this.getOperations().keySet().stream().forEach(e -> set.add(e));
         return set;
     }
     @Override
     public Set<Pair<Integer, String>> getUserOperations(final String user) {
         final TreeSet<Pair<Integer, String>> set = new TreeSet<>(this.opComp);
-        for (final Pair<Integer, String> elem : this.getOperations().keySet()) {
-            if (elem.getY().equals(user)) {
-                set.add(elem);
-            }
-        }
+        this.getOperations().keySet().stream().
+            filter(elem -> elem.getY().equals(user)).forEach(e -> set.add(e));
         return set;
     }
     @Override
     public Set<Pair<Integer, String>> getTypeOperations(final Operation type) {
         final TreeSet<Pair<Integer, String>> set = new TreeSet<>(this.opComp);
-        for (final Pair<Integer, String> elem : this.getOperations().keySet()) {
-            if (this.getOperations().get(elem).getX().equals(type)) {
-                set.add(elem);
-            }
-        }
+        this.getOperations().keySet().stream().
+            filter(elem -> this.getOperations().get(elem).getX().equals(type)).forEach(e -> set.add(e));
         return set;
     }
     @Override
     public Set<Pair<Integer, String>> getUserAndTypeOperations(final String user, final Operation type) {
         final TreeSet<Pair<Integer, String>> set = new TreeSet<>(this.opComp);
-        for (final Pair<Integer, String> elem : this.getOperations().keySet()) {
-            if (elem.getY().equals(user) && this.getOperations().get(elem).getX().equals(type)) {
-                set.add(elem);
-            }
-        }
+        this.getOperations().keySet().stream().
+            filter(elem ->  elem.getY().equals(user) && this.getOperations().get(elem).getX().equals(type)).
+                forEach(e -> set.add(e));
         return set;
     }
 
