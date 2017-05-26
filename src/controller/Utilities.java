@@ -12,9 +12,9 @@ import controller.interfaces.Check;
 import controller.interfaces.Save;
 
 /**
- * Utilities (check and save) implementation.
+ * Class with utilities (check and save) implementation.
  */
-public class UtilitiesImpl implements Check, Save {
+public class Utilities implements Check, Save {
 
     private static final int MAX_OBJECTS = 10;
     private static final int MAX_DAYS = 20;
