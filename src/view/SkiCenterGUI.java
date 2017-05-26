@@ -787,7 +787,7 @@ public class SkiCenterGUI extends JFrame {
                                 val.add(ci.getOperationDescription(op));
                             }
                         }
-                        final List<Object> values = new ArrayList<>();
+                        final List<Object> values = new ArrayList<>(val);
                         final Object input2 = JOptionPane.showInputDialog(null, "Scegli l'operazione da visualizzare", "Operazioni", JOptionPane.INFORMATION_MESSAGE, null, values.toArray(), values.get(0));
                         if (input2 != null) {
                             for (final Pair<Integer, String> elem : ci.getUserAndTypeOperations(input,  ci.getOperationType(input2.toString()))) {
