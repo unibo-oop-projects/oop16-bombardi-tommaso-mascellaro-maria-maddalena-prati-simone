@@ -6,8 +6,9 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
-import controller.interfaces.Controller;
-import model.admin.AdminImpl;
+import controller.interfaces.ControllerIn;
+import controller.interfaces.ControllerOut;
+import model.admin.Admin;
 import model.admin.Pair;
 import model.admin.enums.Instructor;
 import model.admin.enums.Object1;
@@ -15,17 +16,15 @@ import model.admin.enums.Object2;
 import model.admin.enums.Operation;
 import model.admin.enums.Season;
 import model.admin.enums.Skipass;
-import model.admin.interfaces.Admin;
 import model.user.UserImpl;
-import model.user.interfaces.User;
 
 /**
- * Controller implementation.
+ * Class with controller implementation.
  */
-public class ControllerImpl extends UtilitiesImpl implements Controller {
+public class Controller extends Utilities implements ControllerIn, ControllerOut {
 
     private final Admin ma;
-    private final User mu;
+    private final UserImpl mu;
     private final File directory;
     private final File fileUsers;
     private final File fileOperations;
@@ -34,9 +33,9 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
     /**
      * Constructor for controller implementation.
      */
-    public ControllerImpl() {
+    public Controller() {
         super();
-        this.ma = new AdminImpl();
+        this.ma = new Admin();
         this.mu = new UserImpl();
         this.directory = new File(DIR);
         this.fileUsers = new File(DIR + System.getProperty("file.separator") + "fileUsers.dat");
@@ -313,10 +312,12 @@ public class ControllerImpl extends UtilitiesImpl implements Controller {
     }
     @Override
     public void resetApplication() {
-        if (!this.writeFile(this.ma.demoOperations(), this.fileOperations).isPresent()) {
+        this.ma.resetOperations();
+        if (!this.writeFile(this.ma.getOperations(), this.fileOperations).isPresent()) {
             throw new UnsupportedOperationException();
         }
-        if (!this.writeFile(this.ma.demoUsers(), this.fileUsers).isPresent()) {
+        this.mu.resetUsers();
+        if (!this.writeFile(this.mu.getUsers(), this.fileUsers).isPresent()) {
             throw new UnsupportedOperationException();
         }
     }
