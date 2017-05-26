@@ -57,11 +57,10 @@ import view.panels.interfaces.PanelTable;
 import view.panels.interfaces.PanelUserOne;
 
 /**
- * 
- * SkiCenter GUI.
+ * Main Class for SkiCenter GUI.
  *
  */
-public class SkiCenterGUI extends JFrame  {
+public class SkiCenterGUI extends JFrame {
     private static final long serialVersionUID = 1L;
     private final transient Controller ci;
     private final PanelBase panelBasicObj;
@@ -81,14 +80,14 @@ public class SkiCenterGUI extends JFrame  {
     private final PanelStorageDetails panelStorageDetailsObj;
     private static final String MESSAGE1 = "Il numero di oggetti deve essere compreso tra 1 e 10 e il numero di giorni tra 1 e 20";
     private static final String MESSAGE2 = "Prodotto aggiunto al carrello";
-    //cambia i pannelli, rp � il pannello da rimuovere, ap quello da aggiungere
+    //CAMBIA PANNELLI rp PANNELLO DA RIMUOVERE, ap DA AGGIUNGERE
     private void switchPanel(final JPanel rp, final JPanel ap) {
         panelBasicObj.getPanelBase().remove(rp);
         panelBasicObj.getPanelBase().add(ap);
         ap.setVisible(true);
         rp.setVisible(false);
     }
-    //stampa il carrello
+    //STAMPA CARRELLO
     private void printCart() {
         for (final Integer i : ci.getCart().keySet()) {
             panelCartObj.addTableRow(i, ci.getCart().get(i));
@@ -106,7 +105,7 @@ public class SkiCenterGUI extends JFrame  {
             panelCartObj.getOp().setEnabled(false);
         }
     }
-    //disabilita
+    //DISABILITA
     private void disableComp() {
         panelPurchaseObj.getBtnPay().setEnabled(true);
         panelPurchaseObj.getTextUser().setEnabled(false);
@@ -122,7 +121,7 @@ public class SkiCenterGUI extends JFrame  {
         panelPurchaseObj.getTextDate().setEnabled(true);
         panelPurchaseObj.getTextCvc().setEnabled(true);
     }
-
+    //ABILITA
     private void enableComp() {
         panelPurchaseObj.getBtnPay().setEnabled(false);
         panelPurchaseObj.getTextUser().setEnabled(true);
@@ -138,32 +137,32 @@ public class SkiCenterGUI extends JFrame  {
         panelPurchaseObj.getTextDate().setEnabled(false);
         panelPurchaseObj.getTextCvc().setEnabled(false);
     }
-
+    //SET JTEXTFIELD EMPTY
     private void setTextEmpty(final JTextField text) {
         text.setText("");
     }
-
+    //SET JCOMBOBOX 
     private void resetComboBox(final JComboBox<String> jcb) {
         jcb.setSelectedIndex(0);
-        }
-
+    }
+    //SET JTEXTFIELD 1
     private void resetTextField(final JTextField text) {
         text.setText("1");
     }
 
     /**
-     * Constructor for SkiCenter.
+     * Constructor for SkiCenterGUI.
      * @throws IOException
-     *              ioException
+     *              Exc IOException
      */
     public SkiCenterGUI() throws IOException {
         super();
-        this.ci  = new ControllerImpl();
+        this.ci = new ControllerImpl();
         this.panelBasicObj = new PanelBaseImpl();
         this.panelLoginAdminObj = new PanelLoginAdminImpl();
         this.panelUserOneObj = new PanelUserOneImpl();
         this.panelSkipassObj = new PanelSkipassImpl();
-        this.panelAdminOneObj  = new PanelAdminOneImpl();
+        this.panelAdminOneObj = new PanelAdminOneImpl();
         this.panelBuyObj = new PanelBuyImpl();
         this.panelRentObj = new PanelRentImpl();
         this.panelInstructorObj = new PanelInstructorImpl();
@@ -178,57 +177,61 @@ public class SkiCenterGUI extends JFrame  {
         panelBasicObj.getPanelBase().add(panelBasicObj.getPanelWelcome());
         panelBasicObj.getPanelWelcome().setVisible(true);
 
-        /////////////////////////////PANNELLI UTENTE ///////////////////////////////
-        //VAI AL MENU USER
+        ///////////////PARTE UTENTE/////////////////
+        //MENU USER
         panelBasicObj.getBtnUserPanel().addActionListener(new ActionListener() {
-            public void actionPerformed(final ActionEvent arg0) {
+            @Override
+            public void actionPerformed(final ActionEvent e) {
                 switchPanel(panelBasicObj.getPanelWelcome(), panelUserOneObj.getPanelUserOne());
             }
         });
-        //TORNA AL PANNELLO WELCOME
+        //DA MENU USER A PANEL WELCOME
         panelUserOneObj.getBtnTornaMenu().addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
                 switchPanel(panelUserOneObj.getPanelUserOne(), panelBasicObj.getPanelWelcome());
             }
         });
-        //VAI ALLA PAGINA SKIPASS
+        //PAGINA DI SKIPASS
         panelUserOneObj.getBtnSkipass().addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
                 switchPanel(panelUserOneObj.getPanelUserOne(), panelSkipassObj.getPanelSkipass());
-                }
+            }
         });
-        //TORNA AL MENU USER
+        //DA SKIPASS A MENU USER
         panelSkipassObj.getBtnReturnMenu().addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
                 switchPanel(panelSkipassObj.getPanelSkipass(), panelUserOneObj.getPanelUserOne());
             }
         });
-        //VAI ALLA PAGINA DI ACQUISTI
+        //PAGINA DI ACQUISTI
         panelUserOneObj.getBtnBuy().addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
                 switchPanel(panelUserOneObj.getPanelUserOne(), panelBuyObj.getPanelBuy());
             }
         });
+        //DA ACQUISTI A MENU USER
         panelBuyObj.getBtnRetMenu().addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
                 switchPanel(panelBuyObj.getPanelBuy(), panelUserOneObj.getPanelUserOne());
             }
         });
-        //VAI AL DETTAGLIO ACQUSTI
+        //DETTAGLIO ACQUISTI
         for (final JButton jb : panelBuyObj.getBtnObj().keySet()) {
             jb.addActionListener(new ActionListener() {
+                @Override
                 public void actionPerformed(final ActionEvent e) {
                     panelBuyDetailsObj.setObject(panelBuyObj.getBtnObj().get(jb));
                     switchPanel(panelBuyObj.getPanelBuy(), panelBuyDetailsObj.getPanelBuyDetails());
                     panelBuyDetailsObj.addDetails();
                 }
             });
-            }
+        }
+        //DA DETTAGLIO ACQUISTI A MENU
         panelBuyDetailsObj.getBtnRetMenu().addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
@@ -237,9 +240,10 @@ public class SkiCenterGUI extends JFrame  {
                 switchPanel(panelBuyDetailsObj.getPanelBuyDetails(), panelBuyObj.getPanelBuy());
             }
         });
+        //DETTAGLIO ACQUISTI CALCOLA PREZZO
         panelBuyDetailsObj.getPrice().addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(final ActionEvent arg0) {
+            public void actionPerformed(final ActionEvent e) {
                 try {
                     panelBuyDetailsObj.setPriceLabel(ci.getBuyPrice(panelBuyDetailsObj.getObj().get(), panelBuyDetailsObj.getTextNum().getText()));
                 } catch (IllegalArgumentException exc) {
@@ -250,22 +254,24 @@ public class SkiCenterGUI extends JFrame  {
                 }
             }
         });
-        //VAI ALLA PAGINA DI NOLEGGIO
+        //PAGINA DI NOLEGGIO
         panelUserOneObj.getBtnRent().addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(final ActionEvent arg0) {
+            public void actionPerformed(final ActionEvent e) {
                 switchPanel(panelUserOneObj.getPanelUserOne(), panelRentObj.getPanelRent());
             }
         });
+        //DA NOLEGGIO A MENU USER
         panelRentObj.getBtnReturnMenu().addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(final ActionEvent arg0) {
+            public void actionPerformed(final ActionEvent e) {
                 switchPanel(panelRentObj.getPanelRent(), panelUserOneObj.getPanelUserOne());
             }
         });
-        //VAI AL DETTAGLIO NOLEGGIO
+        //DETTAGLIO NOLEGGIO
         for (final JButton jb : panelRentObj.getBtnObj().keySet()) {
             jb.addActionListener(new ActionListener() {
+                @Override
                 public void actionPerformed(final ActionEvent e) {
                     panelRentDetailsObj.setObject(panelRentObj.getBtnObj().get(jb));
                     switchPanel(panelRentObj.getPanelRent(), panelRentDetailsObj.getPanelRentDetails());
@@ -273,6 +279,7 @@ public class SkiCenterGUI extends JFrame  {
                 }
             });
         }
+        //TORNA ALLA PAGINA DI NOLEGGIO
         panelRentDetailsObj.getBtnRetMenu().addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
@@ -281,9 +288,10 @@ public class SkiCenterGUI extends JFrame  {
                 switchPanel(panelRentDetailsObj.getPanelRentDetails(), panelRentObj.getPanelRent());
             }
         });
+        //DETTAGLIO NOLEGGIO CALCOLA PREZZO
         panelRentDetailsObj.getPrice().addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(final ActionEvent arg0) {
+            public void actionPerformed(final ActionEvent e) {
                 try {
                     panelRentDetailsObj.setPriceLabel(ci.getRentPrice(panelRentDetailsObj.getObj().get(), panelRentDetailsObj.getTextNum().getText(), panelRentDetailsObj.getTextDays().getText(), ci.getSeason(panelRentDetailsObj.getSeason())));
                 } catch (IllegalArgumentException exc) {
@@ -294,37 +302,40 @@ public class SkiCenterGUI extends JFrame  {
                     resetComboBox(panelRentDetailsObj.getComboSize());
                     panelRentDetailsObj.removePriceLabel();
                 }
-                }
+            }
         });
-        //VAI ALLA PAGINA DEL MAESTRO
+        //PAGINA MAESTRO
         panelUserOneObj.getBtnInstructor().addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(final ActionEvent arg0) {
+            public void actionPerformed(final ActionEvent e) {
                 switchPanel(panelUserOneObj.getPanelUserOne(), panelInstructorObj.getPanelInstructor());
             }
         });
+        //DA PAGINA MAESTRO A MENU
         panelInstructorObj.getBtnRetMenu().addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(final ActionEvent arg0) {
+            public void actionPerformed(final ActionEvent e) {
                 switchPanel(panelInstructorObj.getPanelInstructor(), panelUserOneObj.getPanelUserOne());
             }
         });
-        //VAI AL PANNELLO DI DEPOSITO
+        //PAGINA DI DEPOSITO
         panelUserOneObj.getBtnStorage().addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(final ActionEvent arg0) {
+            public void actionPerformed(final ActionEvent e) {
                 switchPanel(panelUserOneObj.getPanelUserOne(), panelStorageObj.getPanelStorage());
             }
         });
+        //DA DEPOSITO AL MENU USER
         panelStorageObj.getBtnReturnMenu().addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(final ActionEvent arg0) {
+            public void actionPerformed(final ActionEvent e) {
                 switchPanel(panelStorageObj.getPanelStorage(), panelUserOneObj.getPanelUserOne());
             }
         });
-        //VAI AL DETTAGLIO DEPOSITO
+        //DETTAGLIO DEPOSITO
         for (final JButton jb : panelStorageObj.getBtnObj().keySet()) {
             jb.addActionListener(new ActionListener() {
+                @Override
                 public void actionPerformed(final ActionEvent e) {
                     panelStorageDetailsObj.setObject(panelStorageObj.getBtnObj().get(jb));
                     switchPanel(panelStorageObj.getPanelStorage(), panelStorageDetailsObj.getPanelStorageDetails());
@@ -332,6 +343,7 @@ public class SkiCenterGUI extends JFrame  {
                 }
             });
         }
+        //DA DETTAGLIO DEPOSITO A MENU DEPOSITO
         panelStorageDetailsObj.getBtnRetMenu().addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
@@ -340,15 +352,16 @@ public class SkiCenterGUI extends JFrame  {
                 switchPanel(panelStorageDetailsObj.getPanelStorageDetails(), panelStorageObj.getPanelStorage());
             }
         });
+        //CALCOLA PREZZO PAGINA DEPOSITO DETTAGLI
         panelStorageDetailsObj.getPrice().addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(final ActionEvent arg0) {
+            public void actionPerformed(final ActionEvent e) {
                 try {
                     panelStorageDetailsObj.setPriceLabel(ci.getStoragePrice(panelStorageDetailsObj.getObj().get(), panelStorageDetailsObj.getTextNum().getText(), panelStorageDetailsObj.getTextDays().getText()));
                 } catch (IllegalArgumentException exc) {
                     JOptionPane.showMessageDialog(null, MESSAGE1);
-                    resetTextField(panelStorageDetailsObj.getTextNum());
                     resetTextField(panelStorageDetailsObj.getTextDays());
+                    resetTextField(panelStorageDetailsObj.getTextNum());
                     panelStorageDetailsObj.removePriceLabel();
                 }
             }
@@ -356,7 +369,7 @@ public class SkiCenterGUI extends JFrame  {
         //VAI AL CARRELLO
         panelUserOneObj.getBtnCart().addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(final ActionEvent e) {
+            public void actionPerformed(final ActionEvent arg0) {
                 printCart();
                 switchPanel(panelUserOneObj.getPanelUserOne(), panelCartObj.getPanelCart());
             }
@@ -436,7 +449,7 @@ public class SkiCenterGUI extends JFrame  {
                 try {
                     ci.addInstructor(ore, panelInstructorObj.getNum(), s);
                     JOptionPane.showMessageDialog(null, MESSAGE2);
-                } catch (IllegalArgumentException exception) {
+                } catch (IllegalArgumentException exc) {
                     JOptionPane.showMessageDialog(null, "Il numero di allievi deve essere compreso tra 1 e 4");
                 }
                 resetTextField(panelInstructorObj.getTextNum());
@@ -445,33 +458,32 @@ public class SkiCenterGUI extends JFrame  {
                 panelInstructorObj.removePriceLabel();
             }
         });
-
         //AGGIUNGI AL CARRELLO LO SKIPASS
         panelSkipassObj.getBtnAddCart().addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(final ActionEvent arg0) {
+            public void actionPerformed(final ActionEvent e) {
                 final Season s = ci.getSeason(panelSkipassObj.getSeason());
-                final Skipass d = ci.getSkipass(panelSkipassObj.getDay());
+                final Skipass sk = ci.getSkipass(panelSkipassObj.getDay());
                 try {
-                    ci.addSkipass(d, panelSkipassObj.getTextNum().getText(), s);
+                    ci.addSkipass(sk, panelSkipassObj.getTextNum().getText(), s);
                     JOptionPane.showMessageDialog(null, MESSAGE2);
-                } catch (IllegalArgumentException exception) {
+                } catch (IllegalArgumentException exc) {
                     JOptionPane.showMessageDialog(null, "Il numero di skipass deve essere compreso tra 1 e 10");
                 }
                 resetTextField(panelSkipassObj.getTextNum());
-                resetComboBox(panelSkipassObj.getComboSeason());
                 resetComboBox(panelSkipassObj.getComboDays());
+                resetComboBox(panelSkipassObj.getComboSeason());
                 panelSkipassObj.removeLabel();
             }
         });
-        //AGGIUNGI AL CARRELLO UN ACQUISTO OGGETTO
+        //AGGIUNGI AL CARRELLO UN ACQUISTO
         panelBuyDetailsObj.getBtnAddCart().addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent arg0) {
                 try {
                     ci.addBuyObject(panelBuyDetailsObj.getObj().get(), panelBuyDetailsObj.getTextNum().getText());
                     JOptionPane.showMessageDialog(null, MESSAGE2);
-                } catch (IllegalArgumentException exception) {
+                } catch (IllegalArgumentException exc) {
                     JOptionPane.showMessageDialog(null, "Il numero di oggetti deve essere compreso tra 1 e 10");
                 }
                 panelBuyDetailsObj.removeLabel();
@@ -486,7 +498,7 @@ public class SkiCenterGUI extends JFrame  {
                 try {
                     ci.addRentObject(panelRentDetailsObj.getObj().get(), panelRentDetailsObj.getTextNum().getText(), panelRentDetailsObj.getTextDays().getText(), ci.getSeason(panelRentDetailsObj.getSeason()));
                     JOptionPane.showMessageDialog(null, MESSAGE2);
-                } catch (IllegalArgumentException exception) {
+                } catch (IllegalArgumentException exc) {
                     JOptionPane.showMessageDialog(null, MESSAGE1);
                 }
                 resetTextField(panelRentDetailsObj.getTextDays());
@@ -503,7 +515,7 @@ public class SkiCenterGUI extends JFrame  {
                 try {
                     ci.addStorage(panelStorageDetailsObj.getObj().get(), panelStorageDetailsObj.getTextNum().getText(), panelStorageDetailsObj.getTextDays().getText());
                     JOptionPane.showMessageDialog(null, MESSAGE2);
-                } catch (IllegalArgumentException exception) {
+                } catch (IllegalArgumentException exc) {
                     JOptionPane.showMessageDialog(null, MESSAGE1);
                 }
                 resetTextField(panelStorageDetailsObj.getTextDays());
@@ -527,8 +539,8 @@ public class SkiCenterGUI extends JFrame  {
             public void actionPerformed(final ActionEvent arg0) {
                 try {
                     ci.removeOperation(panelCartObj.getOperationDelete());
-                } catch (IllegalArgumentException e) {
-                    JOptionPane.showMessageDialog(null, "L'operazione inserita non e' presente nel carrello");
+                } catch (IllegalArgumentException exc) {
+                    JOptionPane.showMessageDialog(null, "L'operazione inserita non è presente nel carrello");
                 }
                 panelCartObj.deleteTable();
                 printCart();
@@ -538,14 +550,15 @@ public class SkiCenterGUI extends JFrame  {
         //VAI ALLA PAGINA DI ACQUISTO CON LOGIN
         panelCartObj.getBtnFinishOp().addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(final ActionEvent e) {
+            public void actionPerformed(final ActionEvent arg0) {
                 enableComp();
                 switchPanel(panelCartObj.getPanelCart(), panelPurchaseObj.getPanelPurchase());
             }
         });
+        //DA PAGINA DI ACQUISTO A CARRELLO
         panelPurchaseObj.getBtnRetMenu().addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(final ActionEvent e) {
+            public void actionPerformed(final ActionEvent arg0) {
                 switchPanel(panelPurchaseObj.getPanelPurchase(), panelCartObj.getPanelCart());
                 enableComp();
                 setTextEmpty(panelPurchaseObj.getTextUser());
@@ -568,10 +581,10 @@ public class SkiCenterGUI extends JFrame  {
                 boolean login = true;
                 try {
                     ci.loginUser(panelPurchaseObj.getTextUser().getText(), panelPurchaseObj.getTextPass().getText());
-                } catch (final IllegalArgumentException exc) {
+                } catch (IllegalArgumentException exc) {
                     JOptionPane.showMessageDialog(null, "Username e password devono avere da 5 a 8 caratteri");
                     login = false;
-                } catch (final UnsupportedOperationException exc) {
+                } catch (UnsupportedOperationException exc1) {
                     JOptionPane.showMessageDialog(null, "Le credenziali non corrispondono a nessun utente");
                     login = false;
                 }
@@ -581,26 +594,25 @@ public class SkiCenterGUI extends JFrame  {
                     disableComp();
                 } else {
                     setTextEmpty(panelPurchaseObj.getTextUser());
-                    setTextEmpty(panelPurchaseObj.getTextPass());    
+                    setTextEmpty(panelPurchaseObj.getTextPass());
                 }
             }
         });
         //REGISTRAZIONE NUOVO UTENTE
         panelPurchaseObj.getBtnReg().addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(final ActionEvent e) {
+            public void actionPerformed(final ActionEvent arg0) {
                 boolean login = true;
                 try {
                     ci.registerUser(new Pair<String, String>(panelPurchaseObj.getTextUser2().getText(), panelPurchaseObj.getTextPass2().getText()), 
                             new Pair<String, String>(panelPurchaseObj.getTextName().getText(), panelPurchaseObj.getTextSurname().getText()));
-
                 } catch (IllegalArgumentException exc) {
-                    JOptionPane.showMessageDialog(null, "Le credenziali devono essere stringhe alfanumeriche (5-8 caratteri) e devi inserire un nome esistente");
+                    JOptionPane.showMessageDialog(null, "Le credenziali devono essere stringhe da 5 a 8 caratteri");
                     login = false;
-                } catch (IllegalStateException exc) {
-                    JOptionPane.showMessageDialog(null, "Le credenziali inserite corrispondono a un altro utente gia' registrato");
+                } catch (IllegalStateException exc1) {
+                    JOptionPane.showMessageDialog(null, "le credenziali inserite corrispondono a un altro utente già registrato");
                     login = false;
-                } catch (UnsupportedOperationException exc) {
+                } catch (UnsupportedOperationException exc2) {
                     System.err.println("Utente non memorizzato correttamente su file");
                 }
                 if (login) {
@@ -610,7 +622,7 @@ public class SkiCenterGUI extends JFrame  {
                 }
             }
         });
-        //PAGA
+        //PAGAMENTO
         panelPurchaseObj.getBtnPay().addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent arg0) {
@@ -620,7 +632,7 @@ public class SkiCenterGUI extends JFrame  {
                             new Pair<String, String>(panelPurchaseObj.getTextDate().getText(), panelPurchaseObj.getTextCvc().getText()));
                 } catch (IllegalArgumentException exc) {
                     pay = false;
-                    JOptionPane.showMessageDialog(null, "Non e' stata inserita una carta valida");
+                    JOptionPane.showMessageDialog(null, "Non è stata inserita una carta di credito valida");
                 }
                 if (pay) {
                     try {
@@ -645,9 +657,10 @@ public class SkiCenterGUI extends JFrame  {
                 }
             }
         });
-        //////////////////////////////////PANNELLI AMMINISTRATORE////////////////////////////////
-        //VAI AL PANNELLO DI LOGIN AMMINISTRATORE
+        ////////////////AMMINISTRATORE/////////////////
+        //PANNELLO LOGIN AMMINISTRATORE
         panelBasicObj.getBtnAdminPanel().addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(final ActionEvent arg0) {
                 if (ci.getCurrentAdmin().isPresent()) {
                     switchPanel(panelBasicObj.getPanelWelcome(), panelAdminOneObj.getPanelAdminOne());
@@ -656,9 +669,10 @@ public class SkiCenterGUI extends JFrame  {
                 }
             }
         });
-        //FA IL LOGIN DELL'AMMINISTRATORE
+        //EFFETTUA LOGIN E VA AL PANNELLO AMMINISTRATORE
         panelLoginAdminObj.getBtnLogin().addActionListener(new ActionListener() {
-            public void actionPerformed(final ActionEvent e) {
+            @Override
+            public void actionPerformed(final ActionEvent arg0) {
                 boolean login = true;
                 try {
                     ci.loginAdmin(panelLoginAdminObj.getUsername().getText(), panelLoginAdminObj.getPassword().getText());
@@ -679,15 +693,15 @@ public class SkiCenterGUI extends JFrame  {
                 panelLoginAdminObj.getPassword().setText("");
             }
         });
-        //FAI LOGOUT
+        //EFFETTUA LOGOUT
         panelAdminOneObj.getBtnLogout().addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(final ActionEvent e) {
+            public void actionPerformed(final ActionEvent arg0) {
                 ci.logoutAdmin();
                 switchPanel(panelAdminOneObj.getPanelAdminOne(), panelBasicObj.getPanelWelcome());
             }
         });
-        //TORNA AL PANNELLO DI BENVENUTO
+        //TORNA AL MENU
         panelLoginAdminObj.getBtnReturnMenu().addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent arg0) {
@@ -697,14 +711,14 @@ public class SkiCenterGUI extends JFrame  {
         //POST LOGIN TORNA AL MENU
         panelAdminOneObj.getBtnRetMenu().addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(final ActionEvent e) {
+            public void actionPerformed(final ActionEvent arg0) {
                 switchPanel(panelAdminOneObj.getPanelAdminOne(), panelBasicObj.getPanelWelcome());
             }
         });
         //VAI ALLA TABELLA DELLE OPERAZIONI
         panelAdminOneObj.getBtnAllOperation().addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(final ActionEvent e) {
+            public void actionPerformed(final ActionEvent arg0) {
                 for (final Pair<Integer, String> elem : ci.getAllOperations()) {
                     panelTableObj.addTableRow(elem, ci.getOperationDescription(elem), ci.getOperationDetail(elem), ci.getOperationGain(elem));
                 }
@@ -713,15 +727,15 @@ public class SkiCenterGUI extends JFrame  {
         });
         panelTableObj.getBtnRetMenu().addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(final ActionEvent e) {
+            public void actionPerformed(final ActionEvent arg0) {
                 switchPanel(panelTableObj.getPanelTable(), panelAdminOneObj.getPanelAdminOne());
                 panelTableObj.deleteTable();
             }
         });
-        //VAI ALLA TABELLA DI OPERAZIONI PER UTENTE
+        //TABELLA DI OPERAZIONI PER UTENTE
         panelAdminOneObj.getBtnOperationUser().addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(final ActionEvent e) {
+            public void actionPerformed(final ActionEvent arg0) {
                 String input;
                 input = JOptionPane.showInputDialog("Digita l'username");
                 if (input != null) {
@@ -737,7 +751,7 @@ public class SkiCenterGUI extends JFrame  {
                 }
             }
         });
-        //VISUALIZZA OPERAZIONI PER TIPO
+        //TABELLA OPERAZIONI PER TIPO
         panelAdminOneObj.getBtnOperationType().addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent arg0) {
@@ -757,7 +771,7 @@ public class SkiCenterGUI extends JFrame  {
         //VISUALIZZA OPERAZIONI PER TIPO E UTENTE
         panelAdminOneObj.getBtnOperationUserType().addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(final ActionEvent e) {
+            public void actionPerformed(final ActionEvent arg0) {
                 String input;
                 input = JOptionPane.showInputDialog("Digita l'username");
                 if (input != null) {
@@ -774,10 +788,10 @@ public class SkiCenterGUI extends JFrame  {
                                 val.add(ci.getOperationDescription(op));
                             }
                         }
-                        final List<Object> values = new ArrayList<>(val);
+                        final List<Object> values = new ArrayList<>();
                         final Object input2 = JOptionPane.showInputDialog(null, "Scegli l'operazione da visualizzare", "Operazioni", JOptionPane.INFORMATION_MESSAGE, null, values.toArray(), values.get(0));
                         if (input2 != null) {
-                            for (final Pair<Integer, String> elem : ci.getUserAndTypeOperations(input, ci.getOperationType(input2.toString()))) {
+                            for (final Pair<Integer, String> elem : ci.getUserAndTypeOperations(input,  ci.getOperationType(input2.toString()))) {
                                 panelTableObj.addTableRow(elem, ci.getOperationDescription(elem), ci.getOperationDetail(elem), ci.getOperationGain(elem));
                             }
                             switchPanel(panelAdminOneObj.getPanelAdminOne(), panelTableObj.getPanelTable());
@@ -786,8 +800,6 @@ public class SkiCenterGUI extends JFrame  {
                 }
             }
         });
-
-
         this.setLocationRelativeTo(null);
         this.setTitle("SKICENTER");
         this.setResizable(false);
@@ -798,16 +810,13 @@ public class SkiCenterGUI extends JFrame  {
         this.setVisible(true);
     }
     /**
-     * main.
+     * main class.
      * @param args
      *          args
      * @throws IOException
-     *              ioexception
-     * 
+     *          exc
      */
     public static void main(final String[] args) throws IOException {
         new SkiCenterGUI();
-    } 
+    }
 }
-
-
