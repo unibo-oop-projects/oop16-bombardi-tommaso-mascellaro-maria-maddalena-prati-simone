@@ -1,12 +1,7 @@
 package view.panels.interfaces;
 
-
-import java.util.Optional;
-
 import javax.swing.JButton;
-import javax.swing.JComboBox;
 import javax.swing.JPanel;
-import javax.swing.JTextField;
 
 import model.admin.enums.Object1;
 /**
@@ -17,7 +12,7 @@ import model.admin.enums.Object1;
 public interface PanelBuyDetails {
     /**
      * 
-     * @return panel whit details
+     * @return panel whit details of buy
      */
     JPanel getPanelBuyDetails();
     /**
@@ -30,31 +25,6 @@ public interface PanelBuyDetails {
      * @return button for the panel cart
      */
     JButton getBtnCart();
-    /**
-     * 
-     * @return button for add object to cart
-     */
-    JButton getBtnAddCart();
-    /**
-     * 
-     * @return button for add label price to the panel
-     */
-    JButton getPrice();
-    /**
-     * 
-     * @return object
-     */
-    Optional<Object1> getObj();
-    /**
-     * 
-     * @return number object textField 
-     */
-    JTextField getTextNum();
-    /**
-     * 
-     * @return comboBox size
-     */
-    JComboBox<String> getComboSize();
     /**
      * 
      * @param ob
@@ -73,14 +43,4 @@ public interface PanelBuyDetails {
      *  remove detail in the panel.
      */
     void removeDetails();
-    /**
-     * 
-     * @param s
-     *          object price
-     */
-    void setPriceLabel(String s);
-    /**
-     * remove label in the panel.
-     */
-    void removeLabel();
 }
