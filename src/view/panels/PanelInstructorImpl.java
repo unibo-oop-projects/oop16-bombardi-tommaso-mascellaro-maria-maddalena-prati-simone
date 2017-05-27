@@ -3,8 +3,6 @@ package view.panels;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.Image;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -41,7 +39,7 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
      */
     public PanelInstructorImpl() {
         super();
-        final Controller ci = new Controller();
+        final Controller ci = Controller.getController();
         //TITOLO
         final JLabel title = new JLabel("Scegli il maestro per la tua lezione di sci o snowboard");
         title.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C22.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()), (int) (FrameSize.WIDTH.getValue()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
@@ -87,9 +85,7 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
         final JButton btnPrice = new JButton("Calcola prezzo");
         btnPrice.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C11.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C14.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
         this.add(btnPrice);
-        btnPrice.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(final ActionEvent e) {
+        btnPrice.addActionListener(e-> {
                 boolean exc = false;
                 String price = null;
                 final String per = numPerson.getText();
@@ -108,20 +104,16 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
                 if (!exc) {
                     labPrice.setText(" Prezzo = " + price + " Euro");
                 }
-            }
         });
         //BOTTONE RITORNA AL MENU
         this.btnRetMenu = new JButton("Pagina precedente");
         this.btnRetMenu.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C6.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C14.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
         this.add(btnRetMenu);
-        this.btnRetMenu.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(final ActionEvent e) {
+        this.btnRetMenu.addActionListener(e-> {
                 listSeason.setSelectedIndex(0);
                 numPerson.setText("1");
                 listHours.setSelectedIndex(0);
                 labPrice.setText("");
-            }
         });
         //CARRELLO
         final ImageIcon imgCart = new ImageIcon(getClass().getResource("/carrello.gif"));
@@ -130,14 +122,11 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
         imgCart.setImage(scaledImage);
         this.btnCart.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C1.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C19.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
         this.add(btnCart);
-        this.btnCart.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(final ActionEvent arg0) {
+        this.btnCart.addActionListener(e-> {
                 listSeason.setSelectedIndex(0);
                 numPerson.setText("1");
                 listHours.setSelectedIndex(0);
                 labPrice.setText("");
-            }
         });
         //SFONDO
         final Color bluette = new Color(C1, C2, C3);
