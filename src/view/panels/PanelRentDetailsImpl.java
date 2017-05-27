@@ -51,7 +51,7 @@ public class PanelRentDetailsImpl extends JPanel implements PanelRentDetails {
      */
     public PanelRentDetailsImpl() {
         super();
-        this.ci = new Controller();
+        this.ci = Controller.getController();
         this.obj = Optional.empty();
         //BOTTONE AGGIUNGI AL CARRELLO
         this.btnAddCart = new JButton("Aggiungi al carrello");
