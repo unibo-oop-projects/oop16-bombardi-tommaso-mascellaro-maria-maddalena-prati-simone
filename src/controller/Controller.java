@@ -143,19 +143,19 @@ public class Controller extends Utilities implements ControllerIn, ControllerOut
 
 
     @Override
-    public Instructor getInstructor(final String description) {
+    public Optional<Instructor> getInstructor(final String description) {
         return this.ma.getInstructor(description);
     }
     @Override
-    public Skipass getSkipass(final String description) {
+    public Optional<Skipass> getSkipass(final String description) {
         return this.ma.getSkipass(description);
     }
     @Override
-    public Season getSeason(final String detail) {
+    public Optional<Season> getSeason(final String detail) {
         return this.ma.getSeason(detail);
     }
     @Override
-    public Operation getOperationType(final String description) {
+    public Optional<Operation> getOperationType(final String description) {
         return this.ma.getOperationType(description);
     }
 

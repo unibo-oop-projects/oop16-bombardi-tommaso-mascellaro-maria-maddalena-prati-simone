@@ -78,41 +78,41 @@ public interface ControllerOut {
      * 
      * @param description
      *              string which represents the description of the instructor
-     * @return an enum value which represents the instructor
-     * @throws IllegalArgumentException
-     *              if the description doesn't match any instructor
+     * @return an optional
+     *              empty if the description doesn't match any instructor
+     *              with an enum value which represents the instructor if the description is valid
      */
-    Instructor getInstructor(String description) throws IllegalArgumentException;
+    Optional<Instructor> getInstructor(String description);
     /**
      * Get skipass.
      * 
      * @param description
      *              string which represents the description of the skipass
-     * @return an enum value which represents the skipass
-     * @throws IllegalArgumentException
-     *              if the description doesn't match any skipass
+     * @return an optional
+     *              empty if the description doesn't match any skipass
+     *              with an enum value which represents the skipass if the description is valid
      */
-    Skipass getSkipass(String description) throws IllegalArgumentException;
+    Optional<Skipass> getSkipass(String description);
     /**
      * Get season.
      * 
      * @param period
-     *              string which represents the description of the season
-     * @return an enum value which represents the season
-     * @throws IllegalArgumentException
-     *              if the period doesn't match any season
+     *              string which represents the period of the season
+     * @return an optional
+     *              empty if the period doesn't match any season
+     *              with an enum value which represents the season if the period is valid
      */
-    Season getSeason(String period) throws IllegalArgumentException;
+    Optional<Season> getSeason(String period);
     /**
-     * Get operation type.
+     * Get season.
      * 
      * @param description
      *              string which represents the description of the operation type
-     * @return an enum value which represents the operation type
-     * @throws IllegalArgumentException
-     *              if the description doesn't match any operation type
+     * @return an optional
+     *              empty if the description doesn't match any operation type
+     *              with an enum value which represents the operation type if the description is valid
      */
-    Operation getOperationType(String description) throws IllegalArgumentException;
+    Optional<Operation> getOperationType(String description);
 
 
     /**
