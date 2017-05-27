@@ -34,7 +34,7 @@ public class PanelBuyImpl extends JPanel implements PanelBuy {
      */
     public PanelBuyImpl() {
         super();
-        final Controller ci = new Controller();
+        final Controller ci = Controller.getController();
         this.jbMap = new HashMap<>();
         int countCol = 0;
         int countRig = 0;
