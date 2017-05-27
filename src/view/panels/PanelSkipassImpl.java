@@ -29,13 +29,18 @@ public class PanelSkipassImpl extends JPanel implements PanelSkipass {
     private final JComboBox<String> listSeason;
     private final JTextField quantity;
     private final JButton btnRetMenu;
-    private final JButton btnAddCart;
     private final JButton btnCart;
     //COLORE
     private static final int C1 = 171;
     private static final int C2 = 205;
     private static final int C3 = 239;
 
+    private void resetComp() {
+        labPrice.setText("");
+        quantity.setText("1");
+        listDays.setSelectedIndex(0);
+        listSeason.setSelectedIndex(0);
+    }
     /**
      * panel skipass constructor.
      */
@@ -76,9 +81,20 @@ public class PanelSkipassImpl extends JPanel implements PanelSkipass {
         this.labPrice.setBounds((int) (FrameSize.WIDTH.getValue() / 2), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C7.getDimension()), FrameSize.WIDTH.getValue() / 2, (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
         this.labPrice.setFont(new Font("Tahoma", Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB1.getDimension())));
         this.add(labPrice);
-        this.btnAddCart = new JButton("Aggiungi al carrello");
-        this.btnAddCart.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C21.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.W_C2.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C14.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
+        final JButton btnAddCart = new JButton("Aggiungi al carrello");
+        btnAddCart.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C21.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.W_C2.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C14.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
         this.add(btnAddCart);
+        btnAddCart.addActionListener(e-> {
+                final Season s = ci.getSeason(this.listSeason.getSelectedItem().toString()).get();
+                final Skipass sk = ci.getSkipass(this.listDays.getSelectedItem().toString()).get();
+                try {
+                    ci.addSkipass(sk, this.quantity.getText(), s);
+                    JOptionPane.showMessageDialog(null, "Skipass aggiunto al carrello");
+                } catch (IllegalArgumentException exc) {
+                    JOptionPane.showMessageDialog(null, "Il numero di skipass deve essere compreso tra 1 e 10");
+                }
+                resetComp();
+        });
         final JButton btnPrice = new JButton("Calcola prezzo");
         btnPrice.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C11.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.W_C2.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C14.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
         this.add(btnPrice);
@@ -94,10 +110,7 @@ public class PanelSkipassImpl extends JPanel implements PanelSkipass {
                 } catch (IllegalArgumentException exception) {
                     exc = true;
                     JOptionPane.showMessageDialog(null, "Il numero di skipass deve essere compreso tra 1 e 10");
-                    labPrice.setText("");
-                    quantity.setText("1");
-                    listDays.setSelectedIndex(0);
-                    listSeason.setSelectedIndex(0);
+                    resetComp();
                 }
                 if (!exc) {
                     labPrice.setText(" Prezzo = " + price + " Euro");
@@ -132,10 +145,6 @@ public class PanelSkipassImpl extends JPanel implements PanelSkipass {
         this.setVisible(false);
     }
     @Override
-    public void removeLabel() {
-        this.labPrice.setText("");
-    }
-    @Override
     public JPanel getPanelSkipass() {
         return this;
     }
@@ -146,29 +155,5 @@ public class PanelSkipassImpl extends JPanel implements PanelSkipass {
     @Override
     public JButton getBtnCart() {
         return this.btnCart;
-    }
-    @Override
-    public JButton getBtnAddCart() {
-        return this.btnAddCart;
-    }
-    @Override
-    public String getDay() {
-        return this.listDays.getSelectedItem().toString();
-    }
-    @Override
-    public String getSeason() {
-        return this.listSeason.getSelectedItem().toString();
-    }
-    @Override
-    public JTextField getTextNum() {
-        return this.quantity;
-    }
-    @Override
-    public JComboBox<String> getComboDays() {
-        return this.listDays;
-    }
-    @Override
-    public JComboBox<String> getComboSeason() {
-        return this.listSeason;
     }
 }
