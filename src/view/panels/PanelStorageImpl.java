@@ -33,7 +33,7 @@ public class PanelStorageImpl extends JPanel implements PanelStorage {
      */
     public PanelStorageImpl() {
         super();
-        final Controller ci = new Controller();
+        final Controller ci = Controller.getController();
         this.jbMap = new HashMap<>();
         int countCol = 0;
         int countRig = 0;

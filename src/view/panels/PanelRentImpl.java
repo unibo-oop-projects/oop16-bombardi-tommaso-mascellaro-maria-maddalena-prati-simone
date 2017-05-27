@@ -33,7 +33,7 @@ public class PanelRentImpl extends JPanel implements PanelRent {
      */
     public PanelRentImpl() {
         super();
-        final Controller ci = new Controller();
+        final Controller ci = Controller.getController();
         this.jbMap = new HashMap<>();
         final JLabel title = new JLabel("Scegli il prodotto che vuoi noleggiare");
         title.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C22.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C26.getDimension()), (int) (FrameSize.WIDTH.getValue()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));

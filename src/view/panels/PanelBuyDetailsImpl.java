@@ -9,9 +9,11 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
+import controller.Controller;
 import model.admin.enums.Object1;
 import view.panels.interfaces.PanelBuyDetails;
 /**
@@ -21,9 +23,7 @@ import view.panels.interfaces.PanelBuyDetails;
  */
 public class PanelBuyDetailsImpl extends JPanel implements PanelBuyDetails {
     private static final long serialVersionUID = 1L;
-    private final JButton btnPrice;
     private final JButton btnRetMenu;
-    private final JButton btnAddCart;
     private final JButton btnCart;
     private JLabel labImg;
     private JLabel labSize;
@@ -34,25 +34,34 @@ public class PanelBuyDetailsImpl extends JPanel implements PanelBuyDetails {
     private JTextField quantity;
     private final String[] size = new String[] {"Small", "Medium", "Large"};
     private Optional<Object1> obj;
+    private final Controller ci;
 
     //COLORE
     private static final int C1 = 171;
     private static final int C2 = 205;
     private static final int C3 = 239;
 
+    private void setPriceLabel(final String s) {
+        this.labPrice.setText("Prezzo = " + s + " Euro");
+    }
+    private void resetComp() {
+        this.quantity.setText("1");
+        this.comboSize.setSelectedIndex(0);
+    }
     /**
      * panel buy details constructor.
      */
     public PanelBuyDetailsImpl() {
         super();
+        this.ci = Controller.getController();
         this.obj = Optional.empty();
         //BOTTONE AGGIUNGI AL CARRELLO
-        this.btnAddCart = new JButton("Aggiungi al carrello");
-        this.btnAddCart.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C21.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C14.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
+        final JButton btnAddCart = new JButton("Aggiungi al carrello");
+        btnAddCart.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C21.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C14.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
         this.add(btnAddCart);
         //BOTTONE CALCOLA PREZZO
-        this.btnPrice = new JButton("Calcola Prezzo");
-        this.btnPrice.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C11.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C14.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
+        final JButton btnPrice = new JButton("Calcola Prezzo");
+        btnPrice.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C11.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C14.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
         this.add(btnPrice);
         //BOTTONE TORNA AL MENU
         this.btnRetMenu = new JButton("Pagina precedente");
@@ -65,6 +74,27 @@ public class PanelBuyDetailsImpl extends JPanel implements PanelBuyDetails {
         imgCart.setImage(scaledImage);
         this.btnCart.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C1.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C19.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
         this.add(btnCart);
+        //AGGIUNGI AL CARRELLO
+        btnAddCart.addActionListener(e-> {
+            try {
+                ci.addBuyObject(this.obj.get(), this.quantity.getText());
+                JOptionPane.showMessageDialog(null, "Prodotto aggiunto al carrello");
+            } catch (IllegalArgumentException exc) {
+                JOptionPane.showMessageDialog(null, "Il numero di oggetti deve essere compreso tra 1 e 10");
+                resetComp();
+            }
+            resetComp();
+        });
+        //CALCOLA PREZZO
+        btnPrice.addActionListener(e-> {
+                try {
+                    setPriceLabel(ci.getBuyPrice(this.obj.get(), this.quantity.getText()));
+                } catch (IllegalArgumentException exc) {
+                    JOptionPane.showMessageDialog(null, "Il numero di oggetti deve essere compreso tra 1 e 10");
+                    this.labPrice.setText("");
+                    resetComp();
+                }
+        });
         //COLORE SFONDO
         final Color bluette = new Color(C1, C2, C3);
         this.setBackground(bluette);
@@ -125,14 +155,6 @@ public class PanelBuyDetailsImpl extends JPanel implements PanelBuyDetails {
         this.obj = Optional.empty();
     }
     @Override
-    public void setPriceLabel(final String s) {
-        this.labPrice.setText("Prezzo = " + s + " Euro");
-    }
-    @Override
-    public void removeLabel() {
-        this.labPrice.setText("");
-    }
-    @Override
     public JPanel getPanelBuyDetails() {
         return this;
     }
@@ -143,25 +165,5 @@ public class PanelBuyDetailsImpl extends JPanel implements PanelBuyDetails {
     @Override
     public JButton getBtnCart() {
         return this.btnCart;
-    }
-    @Override
-    public JButton getBtnAddCart() {
-        return this.btnAddCart;
-    }
-    @Override
-    public JButton getPrice() {
-        return this.btnPrice;
-    }
-    @Override
-    public Optional<Object1> getObj() {
-        return this.obj;
-    }
-    @Override
-    public JTextField getTextNum() {
-        return this.quantity;
-    }
-    @Override
-    public JComboBox<String> getComboSize() {
-        return this.comboSize;
     }
 }

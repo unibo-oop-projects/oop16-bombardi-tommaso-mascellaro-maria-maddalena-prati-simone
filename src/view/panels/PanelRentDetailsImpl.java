@@ -9,6 +9,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
@@ -18,16 +19,14 @@ import model.admin.enums.Season;
 import view.panels.interfaces.PanelRentDetails;
 /**
  * 
- * classe panel rent details.
+ * class panel rent details.
  *
  */
 public class PanelRentDetailsImpl extends JPanel implements PanelRentDetails {
 
     private static final long serialVersionUID = 1L;
     private final transient Controller ci;
-    private final JButton btnPrice;
     private final JButton btnRetMenu;
-    private final JButton btnAddCart;
     private final JButton btnCart;
     private JLabel labImg;
     private JLabel labSize;
@@ -46,21 +45,48 @@ public class PanelRentDetailsImpl extends JPanel implements PanelRentDetails {
     private static final int C2 = 205;
     private static final int C3 = 239;
 
+    private void resetComp() {
+        this.days.setText("1");
+        this.quantity.setText("1");
+        this.comboSeason.setSelectedIndex(0);
+        this.comboSize.setSelectedIndex(0);
+        this.labPrice.setText("");
+    }
+    private void setPriceLabel(final String s) {
+        this.labPrice.setText("Prezzo = " + s + " Euro");
+    }
     /**
      * panel rent constructor.
      */
     public PanelRentDetailsImpl() {
         super();
-        this.ci = new Controller();
+        this.ci = Controller.getController();
         this.obj = Optional.empty();
         //BOTTONE AGGIUNGI AL CARRELLO
-        this.btnAddCart = new JButton("Aggiungi al carrello");
-        this.btnAddCart.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C21.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C14.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
+        final JButton btnAddCart = new JButton("Aggiungi al carrello");
+        btnAddCart.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C21.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C14.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
         this.add(btnAddCart);
+        btnAddCart.addActionListener(e-> {
+            try {
+                ci.addRentObject(this.obj.get(), this.quantity.getText(), this.days.getText(), ci.getSeason(this.comboSeason.getSelectedItem().toString()).get());
+                JOptionPane.showMessageDialog(null, "Prodotto aggiunto al carrello");
+            } catch (IllegalArgumentException exc) {
+                JOptionPane.showMessageDialog(null, "Il numero di oggetti deve essere compreso tra 1 e 10 e il numero di giorni tra 1 e 20");
+            }
+            resetComp();
+        });
         //BOTTONE PREZZO
-        this.btnPrice = new JButton("Calcola Prezzo");
-        this.btnPrice.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C11.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C14.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
+        final JButton btnPrice = new JButton("Calcola Prezzo");
+        btnPrice.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C11.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C14.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
         this.add(btnPrice);
+        btnPrice.addActionListener(e-> {
+            try {
+                setPriceLabel(ci.getRentPrice(this.obj.get(), this.quantity.getText(), this.days.getText(), ci.getSeason(this.comboSeason.getSelectedItem().toString()).get()));
+            } catch (IllegalArgumentException exc) {
+                JOptionPane.showMessageDialog(null, "Il numero di oggetti deve essere compreso tra 1 e 10 e il numero di giorni tra 1 e 20");
+                resetComp();
+            }
+        });
         //BOTTONE MENU
         this.btnRetMenu = new JButton("Pagina precedente");
         this.btnRetMenu.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C6.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C14.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
@@ -86,17 +112,20 @@ public class PanelRentDetailsImpl extends JPanel implements PanelRentDetails {
         this.labImg = new JLabel(img);
         this.labImg.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C20.getDimension()), (int) (FrameSize.HEIGHT.getValue() /  Dimension.H_C22.getDimension()), (int) (FrameSize.WIDTH.getValue() / 3), FrameSize.HEIGHT.getValue() / 2);
         this.add(labImg);
+        //TITOLO
         this.labTitle = new JLabel(obj.get().getDescription());
         this.labTitle.setBounds((int) (FrameSize.WIDTH.getValue() / 2), (int) (FrameSize.HEIGHT.getValue() /  Dimension.H_C22.getDimension()), FrameSize.WIDTH.getValue() / 2, (int) (FrameSize.HEIGHT.getValue() /  Dimension.H_C22.getDimension()));
         this.labTitle.setFont(new Font("Tahoma", Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB.getDimension())));
         this.labTitle.setForeground(Color.RED);
         this.add(labTitle);
+        //TAGLIA
         this.labSize = new JLabel("Seleziona la taglia");
         this.labSize.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C7.getDimension()), (int) (FrameSize.HEIGHT.getValue() /  Dimension.H_C18.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
         this.add(labSize);
         this.comboSize = new JComboBox<String>(size);
         this.comboSize.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C3.getDimension()), (int) (FrameSize.HEIGHT.getValue() /  Dimension.H_C18.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
         this.add(comboSize);
+        //STAGIONE
         this.labSeason = new JLabel("Seleziona il periodo");
         this.labSeason.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C7.getDimension()), (int) (FrameSize.HEIGHT.getValue() /  Dimension.H_C16.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
         this.add(labSeason);
@@ -106,18 +135,21 @@ public class PanelRentDetailsImpl extends JPanel implements PanelRentDetails {
         }
         this.comboSeason.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C3.getDimension()), (int) (FrameSize.HEIGHT.getValue() /  Dimension.H_C16.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
         this.add(comboSeason);
+        //QUANTITA'
         this.labQuantity = new JLabel("Numero di articoli (1-10)");
         this.labQuantity.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C7.getDimension()), (int) (FrameSize.HEIGHT.getValue() /  Dimension.H_C13.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
         this.add(labQuantity);
         this.quantity = new JTextField("1");
         this.quantity.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C3.getDimension()), (int) (FrameSize.HEIGHT.getValue() /  Dimension.H_C13.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
         this.add(quantity);
+        //DURATA
         this.labDays = new JLabel("Inserisci la durata (1-20)");
         this.labDays.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C7.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.W_C8.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
         this.add(labDays);
         this.days = new JTextField("1");
         this.days.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C3.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.W_C8.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
         this.add(days);
+        //PREZZO
         this.labPrice = new JLabel();
         this.labPrice.setBounds((int) (FrameSize.WIDTH.getValue() / 2), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C7.getDimension()), FrameSize.WIDTH.getValue() / 2, (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
         this.labPrice.setFont(new Font("Tahoma", Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB3.getDimension())));
@@ -146,14 +178,6 @@ public class PanelRentDetailsImpl extends JPanel implements PanelRentDetails {
         this.obj = Optional.empty();
     }
     @Override
-    public void setPriceLabel(final String s) {
-        this.labPrice.setText("Prezzo = " + s + " Euro");
-    }
-    @Override
-    public void removePriceLabel() {
-        this.labPrice.setText("");
-    }
-    @Override
     public JPanel getPanelRentDetails() {
         return this;
     }
@@ -164,37 +188,5 @@ public class PanelRentDetailsImpl extends JPanel implements PanelRentDetails {
     @Override
     public JButton getBtnCart() {
         return this.btnCart;
-    }
-    @Override
-    public JButton getBtnAddCart() {
-        return this.btnAddCart;
-    }
-    @Override
-    public JButton getPrice() {
-        return this.btnPrice;
-    }
-    @Override
-    public Optional<Object2> getObj() {
-        return this.obj;
-    }
-    @Override
-    public String getSeason() {
-        return this.comboSeason.getSelectedItem().toString();
-    }
-    @Override
-    public JTextField getTextDays() {
-        return this.days;
-    }
-    @Override
-    public JTextField getTextNum() {
-        return this.quantity;
-    }
-    @Override
-    public JComboBox<String> getComboSeason() {
-        return this.comboSeason;
-    }
-    @Override
-    public JComboBox<String> getComboSize() {
-        return this.comboSize;
     }
 }

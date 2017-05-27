@@ -3,8 +3,6 @@ package view.panels;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.Image;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -29,19 +27,25 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
     private final JComboBox<String> listSeason;
     private final JTextField numPerson;
     private final JButton btnRetMenu;
-    private final JButton btnAddCart;
     private final JButton btnCart;
     //COLORE
     private static final int C1 = 171;
     private static final int C2 = 205;
     private static final int C3 = 239;
 
+    private void resetComp() {
+        listSeason.setSelectedIndex(0);
+        numPerson.setText("1");
+        listHours.setSelectedIndex(0);
+        labPrice.setText("");
+    }
+
     /**
      * panel instructor constructor.
      */
     public PanelInstructorImpl() {
         super();
-        final Controller ci = new Controller();
+        final Controller ci = Controller.getController();
         //TITOLO
         final JLabel title = new JLabel("Scegli il maestro per la tua lezione di sci o snowboard");
         title.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C22.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()), (int) (FrameSize.WIDTH.getValue()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
@@ -75,9 +79,20 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
         this.numPerson.setBounds((int) (FrameSize.WIDTH.getValue() / 2), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C8.getDimension()), FrameSize.WIDTH.getValue() / 4, (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
         this.add(numPerson);
         //AGGIUNGI AL CARRELLO
-        this.btnAddCart = new JButton("Aggiungi al carrello");
-        this.btnAddCart.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C21.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C14.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
-        this.add(btnAddCart);
+        final JButton btnAddCart = new JButton("Aggiungi al carrello");
+        btnAddCart.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C21.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C14.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
+        add(btnAddCart);
+        btnAddCart.addActionListener(e-> {
+            final Instructor ore = ci.getInstructor(this.listHours.getSelectedItem().toString()).get();
+            final Season s = ci.getSeason(this.listSeason.getSelectedItem().toString()).get();
+            try {
+                ci.addInstructor(ore, this.numPerson.getText(), s);
+                JOptionPane.showMessageDialog(null, "Lezione aggiunta al carrello");
+            } catch (IllegalArgumentException exc) {
+                JOptionPane.showMessageDialog(null, "Il numero di allievi deve essere compreso tra 1 e 4");
+            }
+            resetComp();
+        });
         //PREZZO
         this.labPrice = new JLabel();
         this.labPrice.setBounds((int) (FrameSize.WIDTH.getValue() / 2), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C7.getDimension()), FrameSize.WIDTH.getValue() / 2, (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
@@ -87,9 +102,7 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
         final JButton btnPrice = new JButton("Calcola prezzo");
         btnPrice.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C11.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C14.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
         this.add(btnPrice);
-        btnPrice.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(final ActionEvent e) {
+        btnPrice.addActionListener(e-> {
                 boolean exc = false;
                 String price = null;
                 final String per = numPerson.getText();
@@ -100,28 +113,18 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
                 } catch (IllegalArgumentException exception) {
                     exc = true;
                     JOptionPane.showMessageDialog(null, "Il numero di allievi deve essere compreso tra 1 e 4");
-                    numPerson.setText("1");
-                    labPrice.setText("");
-                    listSeason.setSelectedIndex(0);
-                    listHours.setSelectedIndex(0);
+                    resetComp();
                 }
                 if (!exc) {
                     labPrice.setText(" Prezzo = " + price + " Euro");
                 }
-            }
         });
         //BOTTONE RITORNA AL MENU
         this.btnRetMenu = new JButton("Pagina precedente");
         this.btnRetMenu.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C6.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C14.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
         this.add(btnRetMenu);
-        this.btnRetMenu.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(final ActionEvent e) {
-                listSeason.setSelectedIndex(0);
-                numPerson.setText("1");
-                listHours.setSelectedIndex(0);
-                labPrice.setText("");
-            }
+        this.btnRetMenu.addActionListener(e-> {
+                resetComp();
         });
         //CARRELLO
         final ImageIcon imgCart = new ImageIcon(getClass().getResource("/carrello.gif"));
@@ -130,24 +133,14 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
         imgCart.setImage(scaledImage);
         this.btnCart.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C1.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C19.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
         this.add(btnCart);
-        this.btnCart.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(final ActionEvent arg0) {
-                listSeason.setSelectedIndex(0);
-                numPerson.setText("1");
-                listHours.setSelectedIndex(0);
-                labPrice.setText("");
-            }
+        this.btnCart.addActionListener(e-> {
+                resetComp();
         });
         //SFONDO
         final Color bluette = new Color(C1, C2, C3);
         this.setBackground(bluette);
         this.setLayout(null);
         this.setVisible(false);
-    }
-    @Override
-    public void removePriceLabel() {
-        this.labPrice.setText("");
     }
     @Override
     public JPanel getPanelInstructor() {
@@ -160,33 +153,5 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
     @Override
     public JButton getBtnCart() {
         return this.btnCart;
-    }
-    @Override
-    public JButton getBtnAddCart() {
-        return this.btnAddCart;
-    }
-    @Override
-    public String getNum() {
-        return this.numPerson.getText();
-    }
-    @Override
-    public String getInstructor() {
-        return listHours.getSelectedItem().toString();
-    }
-    @Override
-    public String getSeason() {
-        return listSeason.getSelectedItem().toString();
-    }
-    @Override
-    public JTextField getTextNum() {
-        return this.numPerson;
-    }
-    @Override
-    public JComboBox<String> getComboSeason() {
-        return this.listSeason;
-    }
-    @Override
-    public JComboBox<String> getComboInstructor() {
-        return this.listHours;
     }
 }
