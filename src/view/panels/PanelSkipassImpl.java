@@ -3,8 +3,6 @@ package view.panels;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.Image;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -43,7 +41,7 @@ public class PanelSkipassImpl extends JPanel implements PanelSkipass {
      */
     public PanelSkipassImpl() {
         super();
-        final Controller ci = new Controller();
+        final Controller ci = Controller.getController();
         final JLabel title = new JLabel("Acquista lo skipass per la tua vacanza");
         title.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C18.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C3.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
         title.setFont(new Font("Tahoma", Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB1.getDimension())));
@@ -85,10 +83,7 @@ public class PanelSkipassImpl extends JPanel implements PanelSkipass {
         btnPrice.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C11.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.W_C2.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C14.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
         this.add(btnPrice);
 
-        btnPrice.addActionListener(new ActionListener() {
-
-            @Override
-            public void actionPerformed(final ActionEvent e) {
+        btnPrice.addActionListener(e-> {
                 boolean exc = false;
                 String price = null;
                 final String num = quantity.getText();
@@ -107,21 +102,16 @@ public class PanelSkipassImpl extends JPanel implements PanelSkipass {
                 if (!exc) {
                     labPrice.setText(" Prezzo = " + price + " Euro");
                 }
-            }
         });
 
         this.btnRetMenu = new JButton("Pagina precedente");
         this.btnRetMenu.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C6.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C14.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
         this.add(btnRetMenu);
-        this.btnRetMenu.addActionListener(new ActionListener() {
-
-            @Override
-            public void actionPerformed(final ActionEvent e) {
+        this.btnRetMenu.addActionListener(e-> {
                 labPrice.setText("");
                 listDays.setSelectedIndex(0);
                 listSeason.setSelectedIndex(0);
                 quantity.setText("1");
-            }
         });
         final ImageIcon imgCart = new ImageIcon(getClass().getResource("/carrello.gif"));
         this.btnCart = new JButton(imgCart);
@@ -130,14 +120,11 @@ public class PanelSkipassImpl extends JPanel implements PanelSkipass {
         imgCart.setImage(scaledImage);
         this.btnCart.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C1.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C19.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
         this.add(btnCart);
-        this.btnCart.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(final ActionEvent arg0) {
+        this.btnCart.addActionListener(e-> {
                 labPrice.setText("");
                 listDays.setSelectedIndex(0);
                 listSeason.setSelectedIndex(0);
                 quantity.setText("1");
-            }
         });
         final Color bluette = new Color(C1, C2, C3);
         this.setBackground(bluette);
