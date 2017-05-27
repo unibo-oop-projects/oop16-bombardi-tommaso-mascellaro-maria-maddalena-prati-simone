@@ -93,8 +93,8 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
                 boolean exc = false;
                 String price = null;
                 final String per = numPerson.getText();
-                final Instructor ore = ci.getInstructor(listHours.getSelectedItem().toString());
-                final Season s = ci.getSeason(listSeason.getSelectedItem().toString());
+                final Instructor ore = ci.getInstructor(listHours.getSelectedItem().toString()).get();
+                final Season s = ci.getSeason(listSeason.getSelectedItem().toString()).get();
                 try {
                     price = ci.getInstructorPrice(ore, per, s);
                 } catch (IllegalArgumentException exception) {

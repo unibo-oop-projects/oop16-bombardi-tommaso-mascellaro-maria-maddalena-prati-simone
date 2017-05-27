@@ -92,8 +92,8 @@ public class PanelSkipassImpl extends JPanel implements PanelSkipass {
                 boolean exc = false;
                 String price = null;
                 final String num = quantity.getText();
-                final Skipass sk = ci.getSkipass(listDays.getSelectedItem().toString());
-                final Season s = ci.getSeason(listSeason.getSelectedItem().toString());
+                final Skipass sk = ci.getSkipass(listDays.getSelectedItem().toString()).get();
+                final Season s = ci.getSeason(listSeason.getSelectedItem().toString()).get();
                 try {
                     price = ci.getSkipassPrice(sk, num, s);
                 } catch (IllegalArgumentException exception) {

@@ -292,7 +292,7 @@ public class SkiCenterGUI extends JFrame {
             @Override
             public void actionPerformed(final ActionEvent e) {
                 try {
-                    panelRentDetailsObj.setPriceLabel(ci.getRentPrice(panelRentDetailsObj.getObj().get(), panelRentDetailsObj.getTextNum().getText(), panelRentDetailsObj.getTextDays().getText(), ci.getSeason(panelRentDetailsObj.getSeason())));
+                    panelRentDetailsObj.setPriceLabel(ci.getRentPrice(panelRentDetailsObj.getObj().get(), panelRentDetailsObj.getTextNum().getText(), panelRentDetailsObj.getTextDays().getText(), ci.getSeason(panelRentDetailsObj.getSeason()).get()));
                 } catch (IllegalArgumentException exc) {
                     JOptionPane.showMessageDialog(null, MESSAGE1);
                     resetTextField(panelRentDetailsObj.getTextNum());
@@ -443,8 +443,8 @@ public class SkiCenterGUI extends JFrame {
         panelInstructorObj.getBtnAddCart().addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
-                final Instructor ore = ci.getInstructor(panelInstructorObj.getInstructor());
-                final Season s = ci.getSeason(panelInstructorObj.getSeason());
+                final Instructor ore = ci.getInstructor(panelInstructorObj.getInstructor()).get();
+                final Season s = ci.getSeason(panelInstructorObj.getSeason()).get();
                 try {
                     ci.addInstructor(ore, panelInstructorObj.getNum(), s);
                     JOptionPane.showMessageDialog(null, MESSAGE2);
@@ -461,8 +461,8 @@ public class SkiCenterGUI extends JFrame {
         panelSkipassObj.getBtnAddCart().addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
-                final Season s = ci.getSeason(panelSkipassObj.getSeason());
-                final Skipass sk = ci.getSkipass(panelSkipassObj.getDay());
+                final Season s = ci.getSeason(panelSkipassObj.getSeason()).get();
+                final Skipass sk = ci.getSkipass(panelSkipassObj.getDay()).get();
                 try {
                     ci.addSkipass(sk, panelSkipassObj.getTextNum().getText(), s);
                     JOptionPane.showMessageDialog(null, MESSAGE2);
@@ -495,7 +495,7 @@ public class SkiCenterGUI extends JFrame {
             @Override
             public void actionPerformed(final ActionEvent arg0) {
                 try {
-                    ci.addRentObject(panelRentDetailsObj.getObj().get(), panelRentDetailsObj.getTextNum().getText(), panelRentDetailsObj.getTextDays().getText(), ci.getSeason(panelRentDetailsObj.getSeason()));
+                    ci.addRentObject(panelRentDetailsObj.getObj().get(), panelRentDetailsObj.getTextNum().getText(), panelRentDetailsObj.getTextDays().getText(), ci.getSeason(panelRentDetailsObj.getSeason()).get());
                     JOptionPane.showMessageDialog(null, MESSAGE2);
                 } catch (IllegalArgumentException exc) {
                     JOptionPane.showMessageDialog(null, MESSAGE1);
@@ -760,7 +760,7 @@ public class SkiCenterGUI extends JFrame {
                 }
                 final Object input = JOptionPane.showInputDialog(null, "Scegli l'operazione da visualizzare", "Operazioni", JOptionPane.INFORMATION_MESSAGE, null, values.toArray(), values.get(0));
                 if (input != null) {
-                    for (final Pair<Integer, String> elem : ci.getTypeOperations(ci.getOperationType(input.toString()))) {
+                    for (final Pair<Integer, String> elem : ci.getTypeOperations(ci.getOperationType(input.toString()).get())) {
                         panelTableObj.addTableRow(elem, ci.getOperationDescription(elem), ci.getOperationDetail(elem), ci.getOperationGain(elem));
                     }
                     switchPanel(panelAdminOneObj.getPanelAdminOne(), panelTableObj.getPanelTable());
@@ -790,7 +790,7 @@ public class SkiCenterGUI extends JFrame {
                         final List<Object> values = new ArrayList<>(val);
                         final Object input2 = JOptionPane.showInputDialog(null, "Scegli l'operazione da visualizzare", "Operazioni", JOptionPane.INFORMATION_MESSAGE, null, values.toArray(), values.get(0));
                         if (input2 != null) {
-                            for (final Pair<Integer, String> elem : ci.getUserAndTypeOperations(input,  ci.getOperationType(input2.toString()))) {
+                            for (final Pair<Integer, String> elem : ci.getUserAndTypeOperations(input,  ci.getOperationType(input2.toString()).get())) {
                                 panelTableObj.addTableRow(elem, ci.getOperationDescription(elem), ci.getOperationDetail(elem), ci.getOperationGain(elem));
                             }
                             switchPanel(panelAdminOneObj.getPanelAdminOne(), panelTableObj.getPanelTable());
