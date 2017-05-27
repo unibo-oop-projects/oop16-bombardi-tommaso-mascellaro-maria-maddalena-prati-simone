@@ -21,19 +21,20 @@ import model.user.UserImpl;
 /**
  * Class with controller implementation.
  */
-public class Controller extends Utilities implements ControllerIn, ControllerOut {
+public final class Controller extends Utilities implements ControllerIn, ControllerOut {
 
+    private static final String DIR = System.getProperty("user.home") + System.getProperty("file.separator") + "SkiCenter DB";
+    private static final Controller SINGLETON = new Controller();
     private final Admin ma;
     private final UserImpl mu;
     private final File directory;
     private final File fileUsers;
     private final File fileOperations;
-    private static final String DIR = System.getProperty("user.home") + System.getProperty("file.separator") + "SkiCenter DB";
 
     /**
      * Constructor for controller implementation.
      */
-    public Controller() {
+    private Controller() {
         super();
         this.ma = new Admin();
         this.mu = new UserImpl();
@@ -81,6 +82,14 @@ public class Controller extends Utilities implements ControllerIn, ControllerOut
         this.mu.addUsers(us);
     }
 
+    /**
+     * Get controller.
+     * 
+     * @return the instance of controller
+     */
+    public static synchronized Controller getController() {
+        return SINGLETON;
+    }
 
     @Override
     public void loginAdmin(final String username, final String password) {
