@@ -15,30 +15,36 @@ import model.admin.products.Object1;
 import model.admin.products.Object2;
 import model.admin.products.Season;
 import model.admin.products.Skipass;
-import model.operations.Factory;
-import model.operations.Operation;
 import model.operations.OperationFactory;
+import model.operations.Operation;
+import model.operations.OperationFactoryImpl;
 
 /**
- * Class with administrator model implementation.
+ * Class with administrator model implementation, designed using singleton pattern.
  */
-public class AdminImpl extends Demo implements Admin {
+public final class AdminImpl extends Demo implements Admin {
 
-    private static final Factory OP = new OperationFactory();
-    private Optional<Pair<String, String>> currentAdmin;
-    private final Map<Pair<String, String>, Pair<String, String>> admins;
-    private final Map<Integer, Pair<String, Operation>> operations;
+    private static final OperationFactory OP = new OperationFactoryImpl();
+    private static final Admin SINGLETON = new AdminImpl();
+    private final Map<Pair<String, String>, Pair<String, String>> admins = new HashMap<>(this.demoAdmins());
+    private final Map<Integer, Pair<String, Operation>> operations = new HashMap<>(this.demoOperations());
+    private Optional<Pair<String, String>> currentAdmin = Optional.empty();
 
     /**
-     * Constructor for administrator model implementation.
+     * Private constructor for administrator model implementation.
      */
-    public AdminImpl() {
+    private AdminImpl() {
         super();
-        this.currentAdmin = Optional.empty();
-        this.admins = new HashMap<>(this.demoAdmins());
-        this.operations = new HashMap<>(this.demoOperations());
     }
 
+    /**
+     * Get administrator model.
+     * 
+     * @return the only one instance of administrator model
+     */
+    public static synchronized Admin getModelAdmin() {
+        return SINGLETON;
+    }
 
     @Override
     public void loginAdmin(final String username, final String password) {
