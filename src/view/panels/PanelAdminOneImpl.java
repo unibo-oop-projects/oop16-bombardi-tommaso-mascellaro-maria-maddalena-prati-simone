@@ -1,8 +1,11 @@
 package view.panels;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Font;
+import java.awt.GridLayout;
 
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -32,59 +35,72 @@ public class PanelAdminOneImpl extends JPanel implements PanelAdminOne {
     private static final int C1 = 171;
     private static final int C2 = 205;
     private static final int C3 = 239;
+    private static final int BOR = 20;
+    private static final int BOR1 = 15;
     /**
      * panel admin one constructor.
      */
     public PanelAdminOneImpl() {
         super();
-        this.labNameAmm = new JLabel();
-        this.labNameAmm.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C20.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C25.getDimension()), (int) (FrameSize.WIDTH.getValue()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
-        this.labNameAmm.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB1.getDimension())));
-        this.add(labNameAmm);
+        this.setLayout(new BorderLayout());
+        final JPanel pn = new JPanel();
+        final JPanel ps = new JPanel();
+        final JPanel pc = new JPanel();
 
-        this.btnAllOperation = new JButton("Visualizza tutte le operazioni");
-        this.btnAllOperation.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C20.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C19.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C1.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C22.getDimension()));
+        this.add(pn, BorderLayout.NORTH);
+        this.add(pc, BorderLayout.CENTER);
+        this.add(ps, BorderLayout.SOUTH);
+
+        pc.setLayout(new GridLayout(8, 1, BOR, BOR1));
+        this.setBorder(BorderFactory.createEmptyBorder(BOR, BOR, BOR, BOR));
+
+        this.labNameAmm = new JLabel();
+        this.labNameAmm.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB.getDimension())));
+        pn.add(labNameAmm);
+
+        final JLabel emp = new JLabel("Scegli cosa visualizzare");
+        emp.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB2.getDimension())));
+        emp.setHorizontalAlignment(JLabel.CENTER);
+        pc.add(emp);
+
+        this.btnAllOperation = new JButton("Tutte le operazioni");
         this.btnAllOperation.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB2.getDimension())));
         this.btnAllOperation.setOpaque(true);
-        this.add(btnAllOperation);
+        pc.add(btnAllOperation);
 
-        this.btnOperationType = new JButton("Visualizza le operazioni per tipo");
-        this.btnOperationType.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C20.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C15.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C1.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C22.getDimension()));
+        this.btnOperationType = new JButton("Le operazioni per tipo");
         this.btnOperationType.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB2.getDimension())));
-        this.add(btnOperationType);
+        pc.add(btnOperationType);
 
-        this.btnOperationUser = new JButton("Visualizza le operazioni per utente");
-        this.btnOperationUser.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C20.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C12.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C1.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C22.getDimension()));
+        this.btnOperationUser = new JButton("Le operazioni per utente");
         this.btnOperationUser.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB2.getDimension())));
-        this.add(btnOperationUser);
+        pc.add(btnOperationUser);
 
-        this.btnOperationUserType = new JButton("Visualizza le operazioni per utente e per tipo");
-        this.btnOperationUserType.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C20.getDimension()), (int) (FrameSize.HEIGHT.getValue() / 2), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C1.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C22.getDimension()));
+        this.btnOperationUserType = new JButton("Le operazioni per utente e per tipo");
         this.btnOperationUserType.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB2.getDimension())));
-        this.add(btnOperationUserType);
+        pc.add(btnOperationUserType);
 
         this.labgain = new JLabel("");
-        this.labgain.setBounds((int) (FrameSize.WIDTH.getValue() /  Dimension.W_C20.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C6.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C1.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C22.getDimension()));
         this.labgain.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB2.getDimension())));
-        this.add(labgain);
+        pc.add(labgain);
 
         this.labgain1 = new JLabel("");
-        this.labgain1.setBounds((int) (FrameSize.WIDTH.getValue() /  Dimension.W_C20.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C4.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C1.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C22.getDimension()));
         this.labgain1.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB2.getDimension())));
-        this.add(labgain1);
+        pc.add(labgain1);
 
         this.btnRetMenu = new JButton("Torna al menu'");
-        this.btnRetMenu.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C3.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
-        this.add(btnRetMenu);
+        this.btnRetMenu.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB3.getDimension())));
+        ps.add(btnRetMenu);
 
         this.btnLogout = new JButton("Logout");
-        this.btnLogout.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C8.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
-        this.add(btnLogout);
+        this.btnLogout.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB3.getDimension())));
+        ps.add(btnLogout);
 
         final Color bluette = new Color(C1, C2, C3);
+        pn.setBackground(bluette);
+        pc.setBackground(bluette);
+        ps.setBackground(bluette);
         this.setBackground(bluette);
-
-        this.setLayout(null);
         this.setVisible(false);
     }
     @Override
@@ -102,7 +118,7 @@ public class PanelAdminOneImpl extends JPanel implements PanelAdminOne {
     }
 
     @Override
-    public JButton getBtnRetMenu() {
+    public JButton getBtnPrev() {
         return this.btnRetMenu;
     }
 
