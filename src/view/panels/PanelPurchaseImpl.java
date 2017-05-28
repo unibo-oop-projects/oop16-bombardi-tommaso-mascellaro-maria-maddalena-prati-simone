@@ -1,13 +1,17 @@
 package view.panels;
 
 import java.awt.Color;
+import java.awt.Container;
 import java.awt.Font;
+import java.awt.GridLayout;
 
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
+import javax.swing.border.LineBorder;
+import javax.swing.border.TitledBorder;
 
 import view.panels.interfaces.PanelPurchase;
 /**
@@ -33,7 +37,8 @@ public class PanelPurchaseImpl extends JPanel implements PanelPurchase {
     private final JButton btnPay;
     private final JButton btnRetMenu;
     private final JLabel labWelcome;
-    private static final String MYFONT = "Tahoma";
+    private final JLabel labPurchase;
+    private static final int FONT_LAB = 15;
 
   //COLORE
     private static final int C1 = 171;
@@ -45,138 +50,161 @@ public class PanelPurchaseImpl extends JPanel implements PanelPurchase {
      */
     public PanelPurchaseImpl() {
         super();
-        //LAB TITOLO 
-        final JLabel labTitle1 = new JLabel("Sei gia' registrato? Accedi");
-        labTitle1.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C20.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C28.getDimension()), (int) (FrameSize.WIDTH.getValue() / 2), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
-        labTitle1.setFont(new Font(MYFONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB3.getDimension())));
-        labTitle1.setForeground(Color.RED);
-        this.add(labTitle1);
-        final JLabel labTitle2 = new JLabel("Registrati come nuovo utente");
-        labTitle2.setBounds((int) (FrameSize.WIDTH.getValue() / 2), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C28.getDimension()), (int) (FrameSize.WIDTH.getValue() / 2), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
-        labTitle2.setFont(new Font(MYFONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB3.getDimension())));
-        labTitle2.setForeground(Color.RED);
-        this.add(labTitle2);
+        final Container cont = new Container();
+        cont.setLayout(new GridLayout(2, 1));
+
+        //PANNELLI PRINCIPALI
+        final JPanel pan1 = new JPanel();
+        final JPanel pan2 = new JPanel();
+        final JPanel pan3 = new JPanel();
+
+        //CONTAINER PER PARTE SUPERIORE
+        final Container x = new Container();
+        x.setLayout(new GridLayout(1, 2));
+        x.add(pan1);
+        x.add(pan2);
+
+        //CONTAINER PARTE INFERIORE
+        final Container y = new Container();
+        y.setLayout(new GridLayout(1, 1));
+        y.add(pan3);
+
+        pan1.setLayout(new GridLayout(8, 2));
+        pan2.setLayout(new GridLayout(8, 2));
+        pan3.setLayout(new GridLayout(8, 2));
+        final TitledBorder titleBorder = new TitledBorder(new LineBorder(Color.BLACK), "Sei già registrato? Accedi");
+        titleBorder.setTitleJustification(TitledBorder.CENTER);
+        titleBorder.setTitleFont(new Font(Font.SANS_SERIF, Font.BOLD, FONT_LAB));
+        pan1.setBorder(titleBorder);
+        final TitledBorder titleBorder2 = new TitledBorder(new LineBorder(Color.BLACK), "Nuovo utente? Registrati ora");
+        titleBorder2.setTitleJustification(TitledBorder.CENTER);
+        titleBorder2.setTitleFont(new Font(Font.SANS_SERIF, Font.BOLD, FONT_LAB));
+        pan2.setBorder(titleBorder2);
+        final TitledBorder titleBorder3 = new TitledBorder(new LineBorder(Color.BLACK), "Procedi con il pagamento");
+        titleBorder3.setTitleJustification(TitledBorder.CENTER);
+        titleBorder3.setTitleFont(new Font(Font.SANS_SERIF, Font.BOLD, FONT_LAB));
+        pan3.setBorder(titleBorder3);
+
         //USERNAME
         final JLabel labUser = new JLabel("Username");
-        labUser.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C20.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()), (int) (FrameSize.WIDTH.getValue() / 2), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        labUser.setFont(new Font(MYFONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB4.getDimension())));
-        this.add(labUser);
+        pan1.add(labUser);
         this.username = new JTextField();
-        this.username.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C15.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        this.add(username);
+        pan1.add(username);
+
         final JLabel labUser2 = new JLabel("Username");
-        labUser2.setBounds((int) (FrameSize.WIDTH.getValue() / 2), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()), (int) (FrameSize.WIDTH.getValue() / 2), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        labUser2.setFont(new Font(MYFONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB4.getDimension())));
-        this.add(labUser2);
+        pan2.add(labUser2);
         this.username2 = new JTextField();
-        this.username2.setBounds((int) (FrameSize.WIDTH.getValue() /  Dimension.W_C3.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C15.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        this.add(username2);
+        pan2.add(username2);
         //PASSWORD
         final JLabel labPass = new JLabel("Password");
-        labPass.setBounds((int) (FrameSize.WIDTH.getValue() /  Dimension.W_C20.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C20.getDimension()), (int) (FrameSize.WIDTH.getValue() / 2), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        labPass.setFont(new Font(MYFONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB4.getDimension())));
-        this.add(labPass);
+        pan1.add(labPass);
         this.password = new JPasswordField();
-        this.password.setBounds((int) (FrameSize.WIDTH.getValue() /  Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C20.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C15.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        this.add(password);
+        pan1.add(password);
         final JLabel labPass2 = new JLabel("Password");
-        labPass2.setBounds((int) (FrameSize.WIDTH.getValue() / 2), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C20.getDimension()), (int) (FrameSize.WIDTH.getValue() / 2), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        labPass2.setFont(new Font(MYFONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB4.getDimension())));
-        this.add(labPass2);
+        pan2.add(labPass2);
         this.password2 = new JPasswordField();
-        this.password2.setBounds((int) (FrameSize.WIDTH.getValue() /  Dimension.W_C3.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C20.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C15.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        this.add(password2);
+        pan2.add(password2);
+
+        final JLabel emp = new JLabel("");
+        pan1.add(emp);
+
         //NOME
         final JLabel labName = new JLabel("Nome");
-        labName.setBounds((int) (FrameSize.WIDTH.getValue() / 2), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C17.getDimension()), (int) (FrameSize.WIDTH.getValue() / 2), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        labName.setFont(new Font(MYFONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB4.getDimension())));
-        this.add(labName);
+        pan2.add(labName);
         this.name = new JTextField();
-        this.name.setBounds((int) (FrameSize.WIDTH.getValue() /  Dimension.W_C3.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C17.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C15.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        this.add(name);
+        pan2.add(name);
+
         //COGNOME
         final JLabel labSurname = new JLabel("Cognome");
-        labSurname.setBounds((int) (FrameSize.WIDTH.getValue() / 2), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C15.getDimension()), FrameSize.WIDTH.getValue() / 2, (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        labSurname.setFont(new Font(MYFONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB4.getDimension())));
-        this.add(labSurname);
+        pan2.add(labSurname);
         this.surname = new JTextField();
-        this.surname.setBounds((int) (FrameSize.WIDTH.getValue() /  Dimension.W_C3.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C15.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C15.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        this.add(surname);
+        pan2.add(surname);
+
+        final JLabel emp2 = new JLabel("");
+        pan2.add(emp2);
+        final JLabel emp3 = new JLabel("");
+        pan2.add(emp3);
+
         //BOOTTONE LOGIN
         this.btnLogin = new JButton("Login");
         this.btnLogin.setBounds((int) (FrameSize.WIDTH.getValue() /  Dimension.W_C15.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C11.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C16.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C22.getDimension()));
-        this.add(btnLogin);
+        pan1.add(btnLogin);
+
+        final JLabel lab = new JLabel("Attenzione: per accedere devi inserire");
+        final JLabel lab1 = new JLabel("username e password da 5 a 8 caratteri");
+        pan1.add(lab);
+        pan1.add(lab1);
+
         //BOTTONE REGISTRATI
         this.btnReg = new JButton("Registrati e accedi");
         this.btnReg.setBounds((int) (FrameSize.WIDTH.getValue() /  Dimension.W_C5.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C11.getDimension()), FrameSize.WIDTH.getValue() / 4, (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C22.getDimension()));
-        this.add(btnReg);
-        //BOTTONE TORNA AL MENU
-        this.btnRetMenu = new JButton("Pagina precedente");
-        this.btnRetMenu.setBounds((int) (FrameSize.WIDTH.getValue() /  Dimension.W_C4.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C0.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C14.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C22.getDimension()));
-        this.add(btnRetMenu);
+        pan2.add(btnReg);
+
         //LABEL BENVENUTO
-        this.labWelcome = new JLabel("Per accedere, devi inserire come username e password delle stringhe alfanumeriche (5-8 caratteri)");
-        this.labWelcome.setBounds((int) (FrameSize.WIDTH.getValue() /  Dimension.W_C20.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C9.getDimension()), FrameSize.WIDTH.getValue(), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        this.labWelcome.setFont(new Font(MYFONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB5.getDimension())));
-        this.add(labWelcome);
-        //LABEL PAGAMENTO
-        final JLabel labPurchase = new JLabel("Inserisci i dati della tua carta di credito per il pagamento");
-        labPurchase.setBounds((int) (FrameSize.WIDTH.getValue() /  Dimension.W_C20.getDimension()), (int) (FrameSize.HEIGHT.getValue() / 2), FrameSize.WIDTH.getValue(), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        labPurchase.setFont(new Font(MYFONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB3.getDimension())));
-        labPurchase.setForeground(Color.RED);
-        this.add(labPurchase);
+        this.labWelcome = new JLabel("");
+        this.labPurchase = new JLabel("");
+        pan3.add(labWelcome);
+        pan3.add(labPurchase);
+
         //CARTA
         final JLabel labCard = new JLabel("Numero carta (16 cifre)");
-        labCard.setBounds((int) (FrameSize.WIDTH.getValue() /  Dimension.W_C20.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C7.getDimension()), FrameSize.WIDTH.getValue() / 2, (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        labCard.setFont(new Font(MYFONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB4.getDimension())));
-        this.add(labCard);
+        pan3.add(labCard);
         this.card = new JTextField();
-        this.card.setBounds((int) (FrameSize.WIDTH.getValue() /  Dimension.W_C8.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C7.getDimension()), FrameSize.WIDTH.getValue() / 3, (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        this.add(card);
+        pan3.add(card);
+
         //INTESTATARIO
         final JLabel labOwner = new JLabel("Nome intestatario");
-        labOwner.setBounds((int) (FrameSize.WIDTH.getValue() /  Dimension.W_C20.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C5.getDimension()), FrameSize.WIDTH.getValue() / 2, (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        labOwner.setFont(new Font(MYFONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB4.getDimension())));
-        this.add(labOwner);
+        pan3.add(labOwner);
         this.owner = new JTextField();
-        this.owner.setBounds((int) (FrameSize.WIDTH.getValue() /  Dimension.W_C8.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C5.getDimension()), FrameSize.WIDTH.getValue() / 3, (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        this.add(owner);
+        pan3.add(owner);
+
         //DATA
         final JLabel labDate = new JLabel("Data di scadenza (mm/aaaa)");
-        labDate.setBounds((int) (FrameSize.WIDTH.getValue() /  Dimension.W_C20.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C3.getDimension()), FrameSize.WIDTH.getValue() / 2, (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        labDate.setFont(new Font(MYFONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB4.getDimension())));
-        this.add(labDate);
+        pan3.add(labDate);
         this.date = new JTextField();
-        this.date.setBounds((int) (FrameSize.WIDTH.getValue() /  Dimension.W_C8.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C3.getDimension()), FrameSize.WIDTH.getValue() / 3, (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        this.add(date);
+        pan3.add(date);
+
         //CVC
         final JLabel labCvc = new JLabel("CVC carta (3 cifre)");
-        labCvc.setBounds((int) (FrameSize.WIDTH.getValue() /  Dimension.W_C20.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C2.getDimension()), FrameSize.WIDTH.getValue() / 2, (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        labCvc.setFont(new Font(MYFONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB4.getDimension())));
-        this.add(labCvc);
+        pan3.add(labCvc);
         this.cvc = new JTextField();
-        this.cvc.setBounds((int) (FrameSize.WIDTH.getValue() /  Dimension.W_C8.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C2.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C19.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        this.add(cvc);
+        pan3.add(cvc);
+
+        final JLabel emp5 = new JLabel("");
+        final JLabel emp6 = new JLabel("");
+        pan3.add(emp5);
+        pan3.add(emp6);
+
         //BOTTONE PAGA
         this.btnPay = new JButton("Paga ora");
-        this.btnPay.setBounds((int) (FrameSize.WIDTH.getValue() /  Dimension.W_C15.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C0.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C16.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C22.getDimension()));
-        this.add(btnPay);
+        pan3.add(btnPay);
+        //BOTTONE TORNA AL MENU
+        this.btnRetMenu = new JButton("Pagina precedente");
+        pan3.add(btnRetMenu);
         //SFONDO
         final Color bluette = new Color(C1, C2, C3);
+        pan1.setBackground(bluette);
+        pan2.setBackground(bluette);
+        pan3.setBackground(bluette);
         this.setBackground(bluette);
-        this.setLayout(null);
+        cont.add(x);
+        cont.add(y);
+        this.setLayout(new GridLayout(1, 1));
+        this.add(cont);
         this.setVisible(false);
     }
     @Override
     public void addLabel(final String n) {
         this.labWelcome.setText("Benvenuto " + n + ", concludi il tuo acquisto");
-        this.labWelcome.setFont(new Font(MYFONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB3.getDimension())));
+        this.labWelcome.setForeground(Color.RED);
+        this.labPurchase.setText("Inserisci i dati della tua carta di credito");
+        this.labPurchase.setForeground(Color.RED);
 
     }
     @Override
     public void deleteLabel() {
-        this.labWelcome.setText("Per accedere, devi inserire come username e password delle stringhe alfanumeriche (5-8 caratteri)");
-        this.labWelcome.setFont(new Font(MYFONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB5.getDimension())));
+        this.labWelcome.setText("");
+        this.labPurchase.setText("");
 
     }
     @Override
@@ -184,7 +212,7 @@ public class PanelPurchaseImpl extends JPanel implements PanelPurchase {
         return this;
     }
     @Override
-    public JButton getBtnRetMenu() {
+    public JButton getBtnPrev() {
         return this.btnRetMenu;
     }
     @Override
