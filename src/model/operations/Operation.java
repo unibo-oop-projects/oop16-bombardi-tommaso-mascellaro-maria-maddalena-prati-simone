@@ -14,14 +14,21 @@ public interface Operation extends Serializable {
     /**
      * Get description.
      * 
-     * @return a string which represents the description of the operation
+     * @return a string which represents the description of the operation type
      */
     String getDescription();
 
     /**
+     * Get detail.
+     * 
+     * @return a string which represents the detail of the operation
+     */
+    String getDetail();
+
+    /**
      * Get information.
      * 
-     * @return a string which represents the description of the operation's add value
+     * @return a string which represents some informations about the operation
      */
     String getInfo();
 
