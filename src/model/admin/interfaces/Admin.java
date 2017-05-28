@@ -5,7 +5,7 @@ import java.util.Optional;
 /**
  * Interface for administrator login.
  */
-public interface AdminLogin {
+public interface Admin extends Management, Store {
 
     /**
      * Login administrator.

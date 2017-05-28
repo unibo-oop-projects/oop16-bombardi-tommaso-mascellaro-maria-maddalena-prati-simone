@@ -8,8 +8,9 @@ import java.util.Set;
 
 import controller.interfaces.ControllerIn;
 import controller.interfaces.ControllerOut;
-import model.admin.Admin;
+import model.admin.AdminImpl;
 import model.admin.Pair;
+import model.admin.interfaces.Admin;
 import model.admin.products.Instructor;
 import model.admin.products.Object1;
 import model.admin.products.Object2;
@@ -17,6 +18,7 @@ import model.admin.products.Season;
 import model.admin.products.Skipass;
 import model.operations.Operation;
 import model.user.UserImpl;
+import model.user.interfaces.User;
 
 /**
  * Class with controller implementation.
@@ -26,7 +28,7 @@ public final class Controller extends Utilities implements ControllerIn, Control
     private static final String DIR = System.getProperty("user.home") + System.getProperty("file.separator") + "SkiCenter DB";
     private static final Controller SINGLETON = new Controller();
     private final Admin ma;
-    private final UserImpl mu;
+    private final User mu;
     private final File directory;
     private final File fileUsers;
     private final File fileOperations;
@@ -36,7 +38,7 @@ public final class Controller extends Utilities implements ControllerIn, Control
      */
     private Controller() {
         super();
-        this.ma = new Admin();
+        this.ma = new AdminImpl();
         this.mu = new UserImpl();
         this.directory = new File(DIR);
         this.fileUsers = new File(DIR + System.getProperty("file.separator") + "fileUsers.dat");

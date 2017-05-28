@@ -9,9 +9,7 @@ import java.util.Set;
 import java.util.TreeSet;
 import java.util.function.Predicate;
 
-import model.admin.interfaces.AdminLogin;
-import model.admin.interfaces.Management;
-import model.admin.interfaces.Store;
+import model.admin.interfaces.Admin;
 import model.admin.products.Instructor;
 import model.admin.products.Object1;
 import model.admin.products.Object2;
@@ -24,7 +22,7 @@ import model.operations.OperationFactory;
 /**
  * Class with administrator model implementation.
  */
-public class Admin extends Demo implements AdminLogin, Management, Store {
+public class AdminImpl extends Demo implements Admin {
 
     private static final Factory OP = new OperationFactory();
     private Optional<Pair<String, String>> currentAdmin;
@@ -34,7 +32,7 @@ public class Admin extends Demo implements AdminLogin, Management, Store {
     /**
      * Constructor for administrator model implementation.
      */
-    public Admin() {
+    public AdminImpl() {
         super();
         this.currentAdmin = Optional.empty();
         this.admins = new HashMap<>(this.demoAdmins());
