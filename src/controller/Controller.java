@@ -21,28 +21,23 @@ import model.user.UserImpl;
 import model.user.interfaces.User;
 
 /**
- * Class with controller implementation.
+ * Class with controller implementation, designed using singleton pattern.
  */
 public final class Controller extends Utilities implements ControllerIn, ControllerOut {
 
     private static final String DIR = System.getProperty("user.home") + System.getProperty("file.separator") + "SkiCenter DB";
+    private static final File DIRECTORY = new File(DIR);
+    private static final File FILE_USERS = new File(DIR + System.getProperty("file.separator") + "fileUsers.dat");
+    private static final File FILE_OPERATIONS =  new File(DIR + System.getProperty("file.separator") + "fileOperations.dat");
+    private static final Admin MA = AdminImpl.getModelAdmin();
+    private static final User MU = new UserImpl();
     private static final Controller SINGLETON = new Controller();
-    private final Admin ma;
-    private final User mu;
-    private final File directory;
-    private final File fileUsers;
-    private final File fileOperations;
 
     /**
-     * Constructor for controller implementation.
+     * Private constructor for controller implementation.
      */
     private Controller() {
         super();
-        this.ma = new AdminImpl();
-        this.mu = new UserImpl();
-        this.directory = new File(DIR);
-        this.fileUsers = new File(DIR + System.getProperty("file.separator") + "fileUsers.dat");
-        this.fileOperations = new File(DIR + System.getProperty("file.separator") + "fileOperations.dat");
         this.createFolderAndFiles();
         this.addFileOperations();
         this.addFileUsers();
@@ -50,17 +45,17 @@ public final class Controller extends Utilities implements ControllerIn, Control
 
     private void createFolderAndFiles() {
         try {
-            this.createDir(this.directory);
+            this.createDir(DIRECTORY);
         } catch (IllegalStateException exc) {
             System.err.println("SkiCenter DB Directory Non Creata Correttamente");
         }
         try {
-            this.createFile(this.fileUsers);
+            this.createFile(FILE_USERS);
         } catch (IllegalStateException exc) {
             System.err.println("Users File Non Creato Correttamente");
         }
         try {
-            this.createFile(this.fileOperations);
+            this.createFile(FILE_OPERATIONS);
         } catch (IllegalStateException exc) {
             System.err.println("Operations File Non Creato Correttamente");
         }
@@ -72,7 +67,7 @@ public final class Controller extends Utilities implements ControllerIn, Control
         } catch (UnsupportedOperationException exc) {
             op = new HashMap<>();
         }
-        this.ma.addOperations(op);
+        MA.addOperations(op);
     }
     private void addFileUsers() {
         Map<Pair<String, String>, Pair<String, String>> us;
@@ -81,13 +76,13 @@ public final class Controller extends Utilities implements ControllerIn, Control
         } catch (UnsupportedOperationException exc) {
             us = new HashMap<>();
         }
-        this.mu.addUsers(us);
+        MU.addUsers(us);
     }
 
     /**
      * Get controller.
      * 
-     * @return the instance of controller
+     * @return the only one instance of controller
      */
     public static synchronized Controller getController() {
         return SINGLETON;
@@ -97,81 +92,81 @@ public final class Controller extends Utilities implements ControllerIn, Control
     @Override
     public void loginAdmin(final String username, final String password) {
         if (this.checkUsers(username).isPresent() && this.checkUsers(password).isPresent()) {
-            this.ma.loginAdmin(username, password);
+            MA.loginAdmin(username, password);
         } else {
             throw new IllegalArgumentException();
         }
     }
     @Override
     public void logoutAdmin() {
-        this.ma.logoutAdmin();
+        MA.logoutAdmin();
     }
     @Override
     public Optional<String> getCurrentAdmin() {
-        return this.ma.getCurrentAdmin();
+        return MA.getCurrentAdmin();
     }
     @Override
     public void loginUser(final String username, final String password) {
         if (this.checkUsers(username).isPresent() && this.checkUsers(password).isPresent()) {
-            this.mu.checkLogin(username, password);
+            MU.checkLogin(username, password);
         } else {
             throw new IllegalArgumentException();
         }
     }
     @Override
     public void logoutUser() {
-        this.mu.logout();
+        MU.logout();
     }
     @Override
     public Optional<String> getCurrentUser() {
-        return this.mu.getLoggedUserName();
+        return MU.getLoggedUserName();
     }
 
 
     @Override
     public Set<Object1> getBuyObjects() {
-        return this.ma.getBuyObjects();
+        return MA.getBuyObjects();
     }
     @Override
     public Set<Object2> getRentAndStorageObjects() {
-        return this.ma.getRentAndStorageObjects();
+        return MA.getRentAndStorageObjects();
     }
     @Override
     public Set<Instructor> getInstructors() {
-        return this.ma.getInstructors();
+        return MA.getInstructors();
     }
     @Override
     public Set<Skipass> getSkipass() {
-        return this.ma.getSkipass();
+        return MA.getSkipass();
     }
     @Override
     public Set<Season> getSeasons() {
-        return this.ma.getSeasons();
+        return MA.getSeasons();
     }
     @Override
     public Set<String> getOperationTypes(final Set<Integer> op) {
-        return this.ma.getOperationTypes(op);
+        return MA.getOperationTypes(op);
     }
 
 
     @Override
     public Optional<Instructor> getInstructor(final String description) {
-        return this.ma.getInstructor(description);
+        return MA.getInstructor(description);
     }
     @Override
     public Optional<Skipass> getSkipass(final String description) {
-        return this.ma.getSkipass(description);
+        return MA.getSkipass(description);
     }
     @Override
     public Optional<Season> getSeason(final String detail) {
-        return this.ma.getSeason(detail);
+        return MA.getSeason(detail);
     }
 
 
     @Override
     public String getBuyPrice(final Object1 obj, final String numObj) {
         if (this.checkObjects(numObj).isPresent()) {
-            return this.ma.getBuyPrice(obj, this.checkObjects(numObj).get());
+            return MA.getBuyPrice(obj, this.checkObjects(numObj).get());
         } else {
             throw new IllegalArgumentException();
         }
@@ -179,7 +174,7 @@ public final class Controller extends Utilities implements ControllerIn, Control
     @Override
     public String getRentPrice(final Object2 obj, final String numObj, final String numDays, final Season season) {
         if (this.checkObjects(numObj).isPresent() && this.checkDays(numDays).isPresent()) {
-            return this.ma.getRentPrice(obj, this.checkObjects(numObj).get(), this.checkDays(numDays).get(), season);
+            return MA.getRentPrice(obj, this.checkObjects(numObj).get(), this.checkDays(numDays).get(), season);
         } else {
             throw new IllegalArgumentException();
         }
@@ -187,7 +182,7 @@ public final class Controller extends Utilities implements ControllerIn, Control
     @Override
     public String getInstructorPrice(final Instructor inst, final String numSkiers, final Season season) {
         if (this.checkStudents(numSkiers).isPresent()) {
-            return this.ma.getInstructorPrice(inst, this.checkStudents(numSkiers).get(), season);
+            return MA.getInstructorPrice(inst, this.checkStudents(numSkiers).get(), season);
         } else {
             throw new IllegalArgumentException();
         }
@@ -195,7 +190,7 @@ public final class Controller extends Utilities implements ControllerIn, Control
     @Override
     public String getSkipassPrice(final Skipass skip, final String numObj, final Season season) {
         if (this.checkObjects(numObj).isPresent()) {
-            return this.ma.getSkipassPrice(skip, this.checkObjects(numObj).get(), season);
+            return MA.getSkipassPrice(skip, this.checkObjects(numObj).get(), season);
         } else {
             throw new IllegalArgumentException();
         }
@@ -203,7 +198,7 @@ public final class Controller extends Utilities implements ControllerIn, Control
     @Override
     public String getStoragePrice(final Object2 obj, final String numObj, final String numDays) {
         if (this.checkObjects(numObj).isPresent() && this.checkDays(numDays).isPresent()) {
-            return this.ma.getStoragePrice(obj, this.checkObjects(numObj).get(), this.checkDays(numDays).get());
+            return MA.getStoragePrice(obj, this.checkObjects(numObj).get(), this.checkDays(numDays).get());
         } else {
             throw new IllegalArgumentException();
         }
@@ -213,7 +208,7 @@ public final class Controller extends Utilities implements ControllerIn, Control
     @Override
     public void addBuyObject(final Object1 obj, final String numObj) {
         if (this.checkObjects(numObj).isPresent()) {
-            this.mu.buyProduct(this.checkObjects(numObj).get(), obj);
+            MU.buyProduct(this.checkObjects(numObj).get(), obj);
         } else {
             throw new IllegalArgumentException();
         }
@@ -221,7 +216,7 @@ public final class Controller extends Utilities implements ControllerIn, Control
     @Override
     public void addRentObject(final Object2 obj, final String numObj, final String numDays, final Season season) {
         if (this.checkObjects(numObj).isPresent() && this.checkDays(numDays).isPresent()) {
-            this.mu.rentProduct(this.checkObjects(numObj).get(), obj, this.checkDays(numDays).get(), season);
+            MU.rentProduct(this.checkObjects(numObj).get(), obj, this.checkDays(numDays).get(), season);
         } else {
             throw new IllegalArgumentException();
         }
@@ -229,7 +224,7 @@ public final class Controller extends Utilities implements ControllerIn, Control
     @Override
     public void addInstructor(final Instructor type, final String numStudents, final Season season) {
         if (this.checkStudents(numStudents).isPresent()) {
-            this.mu.bookLesson(this.checkStudents(numStudents).get(), season, type);
+            MU.bookLesson(this.checkStudents(numStudents).get(), season, type);
         } else {
             throw new IllegalArgumentException();
         }
@@ -237,7 +232,7 @@ public final class Controller extends Utilities implements ControllerIn, Control
     @Override
     public void addSkipass(final Skipass type, final String numObj, final Season season) {
         if (this.checkObjects(numObj).isPresent()) {
-            this.mu.buySkiPass(this.checkObjects(numObj).get(), type, season);
+            MU.buySkiPass(this.checkObjects(numObj).get(), type, season);
         } else {
             throw new IllegalArgumentException();
         }
@@ -245,7 +240,7 @@ public final class Controller extends Utilities implements ControllerIn, Control
     @Override
     public void addStorage(final Object2 obj, final String numObj, final String numDays) {
         if (this.checkObjects(numObj).isPresent() && this.checkDays(numDays).isPresent()) {
-            this.mu.depositProduct(this.checkObjects(numObj).get(), this.checkDays(numDays).get(), obj);
+            MU.depositProduct(this.checkObjects(numObj).get(), this.checkDays(numDays).get(), obj);
         } else {
             throw new IllegalArgumentException();
         }
@@ -254,29 +249,29 @@ public final class Controller extends Utilities implements ControllerIn, Control
 
     @Override
     public Map<Integer, Pair<String, Pair<String, String>>> getCart() {
-        return this.mu.getCartDetails();
+        return MU.getCartDetails();
     }
     @Override
     public String getCartPrice() {
-        return this.mu.getCartTotalPrice();
+        return MU.getCartTotalPrice();
     }
     @Override
     public void removeOperation(final String index) {
         if (this.checkIndex(index).isPresent()) {
-            this.mu.removeFromCart(this.checkIndex(index).get());
+            MU.removeFromCart(this.checkIndex(index).get());
         } else {
             throw new IllegalArgumentException();
         }
     }
     @Override
     public void removeAllOperations() {
-        this.mu.emptyCart();
+        MU.emptyCart();
     }
     @Override
     public void pay(final Pair<String, String> ownerCode, final Pair<String, String> dateCvc) {
         if (this.checkName(ownerCode.getX()).isPresent() && this.checkCardNumber(ownerCode.getY()).isPresent() 
                 && this.checkCardDate(dateCvc.getX()).isPresent() && this.checkCardCvc(dateCvc.getY()).isPresent()) {
-            this.mu.checkPayment(ownerCode.getY(), dateCvc.getX());
+            MU.checkPayment(ownerCode.getY(), dateCvc.getX());
         } else {
             throw new IllegalArgumentException();
         }
@@ -285,23 +280,23 @@ public final class Controller extends Utilities implements ControllerIn, Control
 
     @SuppressWarnings("unchecked")
     private Map<Integer, Pair<String, Operation>>  readOperations() {
-        if (this.readFile(this.fileOperations).isPresent()) {
-            return (Map<Integer, Pair<String, Operation>>) this.readFile(this.fileOperations).get();
+        if (this.readFile(FILE_OPERATIONS).isPresent()) {
+            return (Map<Integer, Pair<String, Operation>>) this.readFile(FILE_OPERATIONS).get();
         } else {
             throw new UnsupportedOperationException();
         }
     }
     @Override
     public void completeOperations() {
-        this.ma.addOperations(this.mu.checkout(this.getAllOperations().size()));
-        if (!this.writeFile(this.ma.getOperations(), this.fileOperations).isPresent()) {
+        MA.addOperations(MU.checkout(this.getAllOperations().size()));
+        if (!this.writeFile(MA.getOperations(), FILE_OPERATIONS).isPresent()) {
             throw new UnsupportedOperationException();
         }
     }
     @SuppressWarnings("unchecked")
     private Map<Pair<String, String>, Pair<String, String>> readUsers() {
-        if (this.readFile(this.fileUsers).isPresent()) {
-            return (Map<Pair<String, String>, Pair<String, String>>) this.readFile(this.fileUsers).get();
+        if (this.readFile(FILE_USERS).isPresent()) {
+            return (Map<Pair<String, String>, Pair<String, String>>) this.readFile(FILE_USERS).get();
         } else {
             throw new UnsupportedOperationException();
         }
@@ -310,8 +305,8 @@ public final class Controller extends Utilities implements ControllerIn, Control
     public void registerUser(final Pair<String, String> userPass, final Pair<String, String> nameSur) {
         if (this.checkName(nameSur.getX()).isPresent() && this.checkName(nameSur.getY()).isPresent()
                 && this.checkUsers(userPass.getX()).isPresent() && this.checkUsers(userPass.getY()).isPresent()) {
-            this.mu.register(userPass, nameSur);
-            if (!this.writeFile(this.mu.getUsers(), this.fileUsers).isPresent()) {
+            MU.register(userPass, nameSur);
+            if (!this.writeFile(MU.getUsers(), FILE_USERS).isPresent()) {
                 throw new UnsupportedOperationException();
             }
         } else {
@@ -320,12 +315,12 @@ public final class Controller extends Utilities implements ControllerIn, Control
     }
     @Override
     public void resetApplication() {
-        this.ma.resetOperations();
-        if (!this.writeFile(this.ma.getOperations(), this.fileOperations).isPresent()) {
+        MA.resetOperations();
+        if (!this.writeFile(MA.getOperations(), FILE_OPERATIONS).isPresent()) {
             throw new UnsupportedOperationException();
         }
-        //this.mu.resetUsers();
-        if (!this.writeFile(this.mu.getUsers(), this.fileUsers).isPresent()) {
+        //MU.resetUsers();
+        if (!this.writeFile(MU.getUsers(), FILE_USERS).isPresent()) {
             throw new UnsupportedOperationException();
         }
     }
@@ -333,33 +328,33 @@ public final class Controller extends Utilities implements ControllerIn, Control
 
     @Override
     public Set<Integer> getAllOperations() {
-        return this.ma.getAllOperations();
+        return MA.getAllOperations();
     }
     @Override
     public Set<Integer> getUserOperations(final String user) {
-        return this.ma.getUserOperations(user);
+        return MA.getUserOperations(user);
     }
     @Override
     public Set<Integer> getTypeOperations(final String type) {
-        return this.ma.getTypeOperations(type);
+        return MA.getTypeOperations(type);
     }
     @Override
     public Set<Integer> getUserAndTypeOperations(final String user, final String type) {
-        return this.ma.getUserAndTypeOperations(user, type);
+        return MA.getUserAndTypeOperations(user, type);
     }
 
 
     @Override
     public Map<Integer, Pair<String, Operation>> getOperations() {
-        return this.ma.getOperations();
+        return MA.getOperations();
     }
     @Override
     public Pair<String, String> getOperationGain(final Integer operation) {
-        return this.ma.getOperationGain(operation);
+        return MA.getOperationGain(operation);
     }
     @Override
     public Pair<String, String> getTotalGain() {
-        return this.ma.getTotalGain();
+        return MA.getTotalGain();
     }
 
 }
