@@ -5,7 +5,7 @@ import model.admin.products.Object2;
 import model.admin.products.Season;
 
 /**
- *
+ * Class with the implementation  of a rent operation.
  */
 public class RentOperation implements Operation {
 
@@ -18,6 +18,7 @@ public class RentOperation implements Operation {
     private final Season season;
 
     /**
+     * Constructor for rent operation.
      * 
      * @param object
      *              enum value which represents the type of object to rent

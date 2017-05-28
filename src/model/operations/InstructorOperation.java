@@ -5,7 +5,7 @@ import model.admin.products.Instructor;
 import model.admin.products.Season;
 
 /**
- *
+ * Class with the implementation  of an instructor operation.
  */
 public class InstructorOperation implements Operation {
 
@@ -17,6 +17,7 @@ public class InstructorOperation implements Operation {
     private final Season season;
 
     /**
+     * Constructor for instructor operation.
      * 
      * @param in
      *              enum value which represents the instructor's lesson

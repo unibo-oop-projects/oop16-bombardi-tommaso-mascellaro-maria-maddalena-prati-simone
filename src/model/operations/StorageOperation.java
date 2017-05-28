@@ -4,7 +4,7 @@ import model.admin.Pair;
 import model.admin.products.Object2;
 
 /**
- *
+ * Class with the implementation  of a storage operation.
  */
 public class StorageOperation implements Operation {
 
@@ -15,6 +15,7 @@ public class StorageOperation implements Operation {
     private final int numDays;
 
     /**
+     * Constructor for storage operation.
      * 
      * @param object
      *              enum value which represents the type of object to storage

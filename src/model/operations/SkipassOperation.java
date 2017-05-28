@@ -5,7 +5,7 @@ import model.admin.products.Season;
 import model.admin.products.Skipass;
 
 /**
- *
+ * Class with the implementation  of a skipass operation.
  */
 public class SkipassOperation implements Operation {
 
@@ -15,6 +15,7 @@ public class SkipassOperation implements Operation {
     private final Season season;
 
     /**
+     * Constructor for skipass operation.
      * 
      * @param sk
      *              enum value which represents the instructor's lesson

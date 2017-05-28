@@ -4,7 +4,7 @@ import model.admin.Pair;
 import model.admin.products.Object1;
 
 /**
- *
+ * Class with the implementation  of a buy operation.
  */
 public class BuyOperation implements Operation {
 
@@ -14,6 +14,7 @@ public class BuyOperation implements Operation {
     private final int numObj;
 
     /**
+     * Constructor for buy operation.
      * 
      * @param object
      *              enum value which represents the type of object to buy
