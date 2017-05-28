@@ -149,7 +149,7 @@ public class PanelStorageDetailsImpl extends JPanel implements PanelStorageDetai
         this.obj = Optional.empty();
     }
     @Override
-    public JButton getBtnRetMenu() {
+    public JButton getBtnPrev() {
         return this.btnRetMenu;
     }
     @Override

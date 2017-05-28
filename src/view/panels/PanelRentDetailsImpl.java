@@ -182,7 +182,7 @@ public class PanelRentDetailsImpl extends JPanel implements PanelRentDetails {
         return this;
     }
     @Override
-    public JButton getBtnRetMenu() {
+    public JButton getBtnPrev() {
         return this.btnRetMenu;
     }
     @Override

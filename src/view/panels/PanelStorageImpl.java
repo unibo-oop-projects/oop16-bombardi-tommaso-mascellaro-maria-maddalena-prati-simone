@@ -77,7 +77,7 @@ public class PanelStorageImpl extends JPanel implements PanelStorage {
         return this;
     }
     @Override
-    public JButton getBtnReturnMenu() {
+    public JButton getBtnPrev() {
         return this.btnRetMenu;
     }
     @Override

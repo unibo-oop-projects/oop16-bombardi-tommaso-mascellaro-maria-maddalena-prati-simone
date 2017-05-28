@@ -147,7 +147,7 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
         return this;
     }
     @Override
-    public JButton getBtnRetMenu() {
+    public JButton getBtnPrev() {
         return this.btnRetMenu;
     }
     @Override

@@ -149,7 +149,7 @@ public class PanelSkipassImpl extends JPanel implements PanelSkipass {
         return this;
     }
     @Override
-    public JButton getBtnReturnMenu() {
+    public JButton getBtnPrev() {
         return this.btnRetMenu;
     }
     @Override
