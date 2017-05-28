@@ -21,7 +21,7 @@ public interface PanelRent {
      * 
      * @return button for the previous panel
      */
-    JButton getBtnReturnMenu();
+    JButton getBtnPrev();
     /**
      * 
      * @return button for panel cart

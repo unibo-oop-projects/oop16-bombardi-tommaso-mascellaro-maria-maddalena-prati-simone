@@ -21,7 +21,7 @@ public interface PanelStorage {
      * 
      * @return button for previous panel
      */
-    JButton getBtnReturnMenu();
+    JButton getBtnPrev();
     /**
      * 
      * @return button for panel cart

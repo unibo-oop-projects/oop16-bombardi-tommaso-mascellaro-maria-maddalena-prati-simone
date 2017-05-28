@@ -21,7 +21,7 @@ public interface PanelCart {
      * 
      * @return button for the previous panel
      */
-    JButton getBtnRetMenu();
+    JButton getBtnPrev();
     /**
      * 
      * @return button for finish operation

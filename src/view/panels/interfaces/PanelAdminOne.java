@@ -19,7 +19,7 @@ public interface PanelAdminOne {
      * 
      * @return button for the previous panel 
      */
-    JButton getBtnRetMenu();
+    JButton getBtnPrev();
     /**
      * 
      * @return button for the all operation table
