@@ -7,11 +7,12 @@ import model.admin.products.Season;
 import model.admin.products.Skipass;
 
 /**
- *
+ * Interface for a factory where it's possible to create operations in different ways.
  */
-public interface Factory {
+public interface OperationFactory {
 
     /**
+     * Create buy operation.
      * 
      * @param obj
      *              enum value which represents the type of object to buy
@@ -21,6 +22,7 @@ public interface Factory {
      */
     Operation createBuyOperation(Object1 obj, int numObj);
     /**
+     * Create rent operation.
      * 
      * @param obj
      *              enum value which represents the type of object to rent
@@ -34,6 +36,7 @@ public interface Factory {
      */
     Operation createRentOperation(Object2 obj, int numObj, int numDays, Season season);
     /**
+     * Create instructor operation.
      * 
      * @param inst
      *              enum value which represents the instructor's lesson
@@ -45,6 +48,7 @@ public interface Factory {
      */
     Operation createInstructorOperation(Instructor inst, int numSkiers, Season season);
     /**
+     * Create skipass operation.
      * 
      * @param skip
      *              enum value which represents the skipass
@@ -56,6 +60,7 @@ public interface Factory {
      */
     Operation createSkipassOperation(Skipass skip, int numObj, Season season);
     /**
+     * Create storage operation.
      * 
      * @param obj
      *              enum value which represents the type of object to storage

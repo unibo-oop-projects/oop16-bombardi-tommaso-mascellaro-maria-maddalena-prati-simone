@@ -7,9 +7,9 @@ import model.admin.products.Season;
 import model.admin.products.Skipass;
 
 /**
- *
+ * Interface for a factory where it's possible to create operations in different ways.
  */
-public class OperationFactory implements Factory {
+public class OperationFactoryImpl implements OperationFactory {
 
     @Override
     public Operation createBuyOperation(final Object1 obj, final int numObj) {
