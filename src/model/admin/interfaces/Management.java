@@ -4,7 +4,7 @@ import java.util.Map;
 import java.util.Set;
 
 import model.admin.Pair;
-import model.admin.enums.Operation;
+import model.admin.operation.Operation;
 
 /**
  * Interface for administrator management.
@@ -16,7 +16,7 @@ public interface Management {
      * 
      * @return an ordered set with the keys of all the operations done in the store
      */
-    Set<Pair<Integer, String>> getAllOperations();
+    Set<Integer> getAllOperations();
     /**
      * Get user operations.
      * 
@@ -24,47 +24,46 @@ public interface Management {
      *              string which represents the user who did the operations
      * @return an ordered set with the keys of all the operations done in the store by this user
      */
-    Set<Pair<Integer, String>> getUserOperations(String user);
+    Set<Integer> getUserOperations(String user);
     /**
      * Get type operations.
      * 
      * @param type
-     *              enum value which represents the type of the operations
+     *              string which represents the type of the operations
      * @return an ordered set with the keys of all the operations of this type done in the store
      */
-    Set<Pair<Integer, String>> getTypeOperations(Operation type);
+    Set<Integer> getTypeOperations(String type);
     /**
      * Get user and type operations.
      * 
      * @param user
      *              string which represents the user who did the operations
      * @param type
-     *              enum value which represents the type of the operations
+     *              string which represents the type of the operations
      * @return an ordered set with the keys of all the operations of this type done in the store by this user
      */
-    Set<Pair<Integer, String>> getUserAndTypeOperations(String user, Operation type);
+    Set<Integer> getUserAndTypeOperations(String user, String type);
 
- 
+
     /**
-     * Get operation description.
+     * Add operations.
      * 
-     * @param operation
-     *              key of the operation
-     * @return a string with the description of the operation
-     * @throws IllegalArgumentException
-     *              if the key doesn't match any operation done in the store
+     * @param oper
+     *              map with the operations to add
      */
-    String getOperationDescription(Pair<Integer, String> operation) throws IllegalArgumentException;
+    void addOperations(Map<Integer, Pair<String, Operation>> oper);
     /**
-     * Get operation detail.
-     * 
-     * @param operation
-     *              key of the operation
-     * @return a string with the detail of the operation
-     * @throws IllegalArgumentException
-     *              if the key doesn't match any operation done in the store
+     * Reset operations.
      */
-    String getOperationDetail(Pair<Integer, String> operation) throws IllegalArgumentException;
+    void resetOperations();
+    /**
+     * Get all operations.
+     * 
+     * @return a map with all the operations done
+     */
+    Map<Integer, Pair<String, Operation>> getOperations();
+
+
     /**
      * Get operation gain.
      * 
@@ -74,31 +73,12 @@ public interface Management {
      * @throws IllegalArgumentException
      *              if the key doesn't match any operation done in the store
      */
-    Pair<String, String> getOperationRoundedGain(Pair<Integer, String> operation) throws IllegalArgumentException;
+    Pair<String, String> getOperationGain(Integer operation) throws IllegalArgumentException;
     /**
      * Get total gain.
      * 
      * @return a pair with all store operation's proceeds and all store operation's gain
      */
     Pair<String, String> getTotalGain();
-
-
-    /**
-     * Add operations.
-     * 
-     * @param oper
-     *              map with the operations to add
-     */
-    void addOperations(Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> oper);
-    /**
-     * Reset operations.
-     */
-    void resetOperations();
-    /**
-     * Get operations.
-     * 
-     * @return a map with all the operations done
-     */
-    Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> getOperations();
 
 }
