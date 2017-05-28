@@ -8,9 +8,9 @@ import model.admin.products.Object1;
 import model.admin.products.Object2;
 import model.admin.products.Season;
 import model.admin.products.Skipass;
-import model.operations.Factory;
-import model.operations.Operation;
 import model.operations.OperationFactory;
+import model.operations.Operation;
+import model.operations.OperationFactoryImpl;
 
 /**
  * Class with the implementation of a demo for the application.
@@ -21,7 +21,7 @@ public class Demo {
     private static final String USER2 = "laura90";
     private static final String USER3 = "mario78";
     private static final String USER4 = "robi85";
-    private static final Factory OP = new OperationFactory();
+    private static final OperationFactory OP = new OperationFactoryImpl();
 
     /**
      * Get demo administrators.
