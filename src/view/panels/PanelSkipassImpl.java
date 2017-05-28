@@ -13,8 +13,8 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import controller.Controller;
-import model.admin.enums.Season;
-import model.admin.enums.Skipass;
+import model.admin.products.Season;
+import model.admin.products.Skipass;
 import view.panels.interfaces.PanelSkipass;
 /**
  * 

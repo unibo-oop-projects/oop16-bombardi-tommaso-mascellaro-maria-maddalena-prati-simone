@@ -12,7 +12,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import controller.Controller;
-import model.admin.enums.Object2;
+import model.admin.products.Object2;
 import view.panels.interfaces.PanelRent;
 /**
  * 
