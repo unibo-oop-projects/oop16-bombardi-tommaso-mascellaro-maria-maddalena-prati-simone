@@ -1,4 +1,4 @@
-package model.admin.enums;
+package model.admin.products;
 
 /**
  * Enumeration with all available instructor's lessons.
@@ -38,8 +38,6 @@ public enum Instructor {
     private static final double PRICE_2 = 55.00;
     private static final double PRICE_3 = 75.00;
 
-    private static final double REBATE_RATE = 0.25;
-
     /**
      * Get description.
      * 
@@ -59,24 +57,9 @@ public enum Instructor {
     /**
      * Get price.
      * 
-     * @param numSkiers
-     *          integer which represents the number of skiers at the lesson
-     * @param season
-     *          enum value which represents the season of the lesson
-     * @return a double which represents the price of the lesson
+     * @return a double which represents the price of the lesson for one student in mid season
      */
-    public double getPrice(final int numSkiers, final Season season) {
-        double price = 0.00, rate = 1.00;
-        for (int count = 1; count <= numSkiers; count++) {
-            price = price + (this.getSinglePrice(season) * rate);
-            rate = rate - REBATE_RATE;
-        }
-        return price;
-    }
-    private double getSinglePrice(final Season season) {
-        return season.getRate() * this.getSinglePrice();
-    }
-    private double getSinglePrice() {
+    public double getPrice() {
         switch (this) {
             case SKI_1HOUR:         return PRICE_1;
             case SKI_2HOURS:        return PRICE_2;

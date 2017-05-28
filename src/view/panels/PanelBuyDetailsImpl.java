@@ -14,7 +14,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import controller.Controller;
-import model.admin.enums.Object1;
+import model.admin.products.Object1;
 import view.panels.interfaces.PanelBuyDetails;
 /**
  * 

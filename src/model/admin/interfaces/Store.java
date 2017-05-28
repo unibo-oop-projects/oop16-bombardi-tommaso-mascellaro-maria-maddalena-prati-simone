@@ -3,12 +3,11 @@ package model.admin.interfaces;
 import java.util.Optional;
 import java.util.Set;
 
-import model.admin.enums.Instructor;
-import model.admin.enums.Object1;
-import model.admin.enums.Object2;
-import model.admin.enums.Operation;
-import model.admin.enums.Season;
-import model.admin.enums.Skipass;
+import model.admin.products.Instructor;
+import model.admin.products.Object1;
+import model.admin.products.Object2;
+import model.admin.products.Season;
+import model.admin.products.Skipass;
 
 /**
  * Interface for administrator store.
@@ -46,11 +45,13 @@ public interface Store {
      */
     Set<Season> getSeasons();
     /**
-     * Get all types of operation.
+     * Get operation types.
      * 
-     * @return a set with all types of operation (enum values) in alphabetical order
+     * @param op
+     *              set of operation keys where i search the types
+     * @return a set with all operation types in alphabetical order
      */
-    Set<Operation> getOperationTypes();
+    Set<String> getOperationTypes(Set<Integer> op);
 
 
     /**
@@ -83,16 +84,6 @@ public interface Store {
      *              with an enum value which represents the season if the period is valid
      */
     Optional<Season> getSeason(String period);
-    /**
-     * Get season.
-     * 
-     * @param description
-     *              string which represents the description of the operation type
-     * @return an optional
-     *              empty if the description doesn't match any operation type
-     *              with an enum value which represents the operation type if the description is valid
-     */
-    Optional<Operation> getOperationType(String description);
 
 
     /**

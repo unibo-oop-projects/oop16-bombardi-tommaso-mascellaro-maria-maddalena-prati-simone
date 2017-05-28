@@ -2,10 +2,7 @@ package view;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
-import java.util.Set;
-import java.util.TreeSet;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -15,7 +12,6 @@ import javax.swing.JTextField;
 
 import controller.Controller;
 import model.admin.Pair;
-import model.admin.enums.Operation;
 
 import view.panels.FrameSize;
 import view.panels.PanelAdminOneImpl;
@@ -453,8 +449,10 @@ public class SkiCenterGUI extends JFrame {
         });
         //VAI ALLA TABELLA DELLE OPERAZIONI
         panelAdminOneObj.getBtnAllOperation().addActionListener(e-> {
-                for (final Pair<Integer, String> elem : ci.getAllOperations()) {
-                    panelTableObj.addTableRow(elem, ci.getOperationDescription(elem), ci.getOperationDetail(elem), ci.getOperationGain(elem));
+                for (final Integer elem : ci.getAllOperations()) {
+                    panelTableObj.addTableRow(new Pair<>(elem, ci.getOperations().get(elem).getX()),
+                            ci.getOperations().get(elem).getY().getDescription(),
+                            ci.getOperations().get(elem).getY().getInfo(), ci.getOperationGain(elem));
                 }
                 switchPanel(panelAdminOneObj.getPanelAdminOne(), panelTableObj.getPanelTable());
         });
@@ -471,9 +469,11 @@ public class SkiCenterGUI extends JFrame {
                         JOptionPane.showMessageDialog(null, "Utente non trovato");
                     } else {
                         JOptionPane.showMessageDialog(null, "Utente trovato");
-                        for (final Pair<Integer, String> elem : ci.getUserOperations(input)) {
-                            panelTableObj.addTableRow(elem, ci.getOperationDescription(elem), ci.getOperationDetail(elem), ci.getOperationGain(elem));
-                        }
+                        for (final Integer elem : ci.getUserOperations(input)) {
+                            panelTableObj.addTableRow(new Pair<>(elem, ci.getOperations().get(elem).getX()),
+                                    ci.getOperations().get(elem).getY().getDescription(),
+                                    ci.getOperations().get(elem).getY().getInfo(), ci.getOperationGain(elem));
+                         }
                         switchPanel(panelAdminOneObj.getPanelAdminOne(), panelTableObj.getPanelTable());
                     }
                 }
@@ -481,13 +481,15 @@ public class SkiCenterGUI extends JFrame {
         //TABELLA OPERAZIONI PER TIPO
         panelAdminOneObj.getBtnOperationType().addActionListener(e-> {
                 final List<Object> values = new ArrayList<>();
-                for (final Operation op : ci.getOperationTypes()) {
-                    values.add(op.getDescription());
+                for (final String type : ci.getOperationTypes(ci.getAllOperations())) {
+                    values.add(type);
                 }
                 final Object input = JOptionPane.showInputDialog(null, "Scegli l'operazione da visualizzare", "Operazioni", JOptionPane.INFORMATION_MESSAGE, null, values.toArray(), values.get(0));
                 if (input != null) {
-                    for (final Pair<Integer, String> elem : ci.getTypeOperations(ci.getOperationType(input.toString()).get())) {
-                        panelTableObj.addTableRow(elem, ci.getOperationDescription(elem), ci.getOperationDetail(elem), ci.getOperationGain(elem));
+                    for (final Integer elem : ci.getTypeOperations(input.toString())) {
+                        panelTableObj.addTableRow(new Pair<>(elem, ci.getOperations().get(elem).getX()),
+                                ci.getOperations().get(elem).getY().getDescription(),
+                                ci.getOperations().get(elem).getY().getInfo(), ci.getOperationGain(elem));
                     }
                     switchPanel(panelAdminOneObj.getPanelAdminOne(), panelTableObj.getPanelTable());
                 }
@@ -500,21 +502,16 @@ public class SkiCenterGUI extends JFrame {
                     if (ci.getUserOperations(input).isEmpty()) {
                         JOptionPane.showMessageDialog(null, "Utente non trovato");
                     } else {
-                        final Set<Object> val = new TreeSet<>(new Comparator<Object>() {
-                            public int compare(final Object o1, final Object o2) {
-                                return o1.toString().compareTo(o2.toString());
-                            }
-                        });
-                        for (final Pair<Integer, String> op : ci.getUserOperations(input)) {
-                            if (!val.contains(ci.getOperationDescription(op))) {
-                                val.add(ci.getOperationDescription(op));
-                            }
+                        final List<Object> values = new ArrayList<>();
+                        for (final String type : ci.getOperationTypes(ci.getUserOperations(input))) {
+                            values.add(type);
                         }
-                        final List<Object> values = new ArrayList<>(val);
                         final Object input2 = JOptionPane.showInputDialog(null, "Scegli l'operazione da visualizzare", "Operazioni", JOptionPane.INFORMATION_MESSAGE, null, values.toArray(), values.get(0));
                         if (input2 != null) {
-                            for (final Pair<Integer, String> elem : ci.getUserAndTypeOperations(input,  ci.getOperationType(input2.toString()).get())) {
-                                panelTableObj.addTableRow(elem, ci.getOperationDescription(elem), ci.getOperationDetail(elem), ci.getOperationGain(elem));
+                            for (final Integer elem : ci.getUserAndTypeOperations(input, input2.toString())) {
+                                panelTableObj.addTableRow(new Pair<>(elem, ci.getOperations().get(elem).getX()),
+                                        ci.getOperations().get(elem).getY().getDescription(),
+                                        ci.getOperations().get(elem).getY().getInfo(), ci.getOperationGain(elem));
                             }
                             switchPanel(panelAdminOneObj.getPanelAdminOne(), panelTableObj.getPanelTable());
                         }

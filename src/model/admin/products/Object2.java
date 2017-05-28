@@ -1,4 +1,4 @@
-package model.admin.enums;
+package model.admin.products;
 
 /**
  * Enumeration with all products available for rent or storage operations.
@@ -50,8 +50,6 @@ public enum Object2 {
     private static final double HELMET_S_PRICE = 1.00;
     private static final double SNOW_MASK_S_PRICE = 0.50;
 
-    private static final double REBATE_RATE = 0.05;
-
     /**
      * Get description.
      * 
@@ -89,29 +87,9 @@ public enum Object2 {
     /**
      * Get rent price.
      * 
-     * @param numObj
-     *          integer which represents the number of products to rent
-     * @param numDays
-     *          integer which represents the rent duration (number of days)
-     * @param season
-     *          enum value which represents the season of the rent
-     * @return a double which represents the rent price
+     * @return a double which represents the rent price of a single object, for one day in mid season
      */
-    public double getRentPrice(final int numObj, final int numDays, final Season season) {
-        return this.getSingleRentPrice(numDays, season) * numObj;
-    }
-    private double getSingleRentPrice(final int numDays, final Season season) {
-        double price = 0.00, rate = 1.00;
-        for (int count = 1; count <= numDays; count++) {
-            price = price + (this.getSingleDayRentPrice(season) * rate);
-            rate = rate - REBATE_RATE;
-        }
-        return price;
-    }
-    private double getSingleDayRentPrice(final Season season) {
-        return season.getRate() * this.getSingleDayRentPrice();
-    }
-    private double getSingleDayRentPrice() {
+    public double getRentPrice() {
         switch (this) {
             case SKIS:              return SKIS_R_PRICE;
             case SKI_BOOTS:         return SKI_BOOTS_R_PRICE;
@@ -126,24 +104,9 @@ public enum Object2 {
     /**
      * Get storage price.
      * 
-     * @param numObj
-     *          integer which represents the number of products to storage
-     * @param numDays
-     *          integer which represents the storage duration (number of days)
-     * @return a double which represents the storage price
+     * @return a double which represents the storage price of a single object, for one day
      */
-    public double getStoragePrice(final int numObj, final int numDays) {
-        return this.getSingleStoragePrice(numDays) * numObj;
-    }
-    private double getSingleStoragePrice(final int numDays) {
-        double price = 0.00, rate = 1.00;
-        for (int count = 1; count <= numDays; count++) {
-            price = price + (this.getSingleDayStoragePrice() * rate);
-            rate = rate - REBATE_RATE;
-        }
-        return price;
-    }
-    private double getSingleDayStoragePrice() {
+    public double getStoragePrice() {
         switch (this) {
             case SKIS:              return SKIS_S_PRICE;
             case SKI_BOOTS:         return SKI_BOOTS_S_PRICE;

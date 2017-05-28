@@ -14,8 +14,8 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import controller.Controller;
-import model.admin.enums.Object2;
-import model.admin.enums.Season;
+import model.admin.products.Object2;
+import model.admin.products.Season;
 import view.panels.interfaces.PanelRentDetails;
 /**
  * 

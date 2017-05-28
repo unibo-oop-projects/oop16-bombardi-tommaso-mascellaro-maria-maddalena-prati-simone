@@ -1,11 +1,11 @@
 package controller.interfaces;
 
 import model.admin.Pair;
-import model.admin.enums.Instructor;
-import model.admin.enums.Object1;
-import model.admin.enums.Object2;
-import model.admin.enums.Season;
-import model.admin.enums.Skipass;
+import model.admin.products.Instructor;
+import model.admin.products.Object1;
+import model.admin.products.Object2;
+import model.admin.products.Season;
+import model.admin.products.Skipass;
 
 /**
  * Interface for controller input operations.

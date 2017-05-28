@@ -1,4 +1,4 @@
-package model.admin.enums;
+package model.admin.products;
 
 /**
  * Enumeration with all seasons.

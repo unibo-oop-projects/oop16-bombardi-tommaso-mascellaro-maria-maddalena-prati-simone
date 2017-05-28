@@ -13,7 +13,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import controller.Controller;
-import model.admin.enums.Object2;
+import model.admin.products.Object2;
 import view.panels.interfaces.PanelStorageDetails;
 /**
  * panel storage details class.

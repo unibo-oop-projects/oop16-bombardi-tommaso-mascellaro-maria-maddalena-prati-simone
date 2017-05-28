@@ -1,4 +1,4 @@
-package model.admin.enums;
+package model.admin.products;
 
 /**
  * Enumeration with all available skipass.
@@ -77,19 +77,9 @@ public enum Skipass {
     /**
      * Get price.
      * 
-     * @param numObj
-     *          integer which represents the number of skipass to buy
-     * @param season
-     *          enum value which represents the season of the skipass buy
-     * @return a double which represents the skipass price
+     * @return a double wich represents the single price of the skipass in mid season
      */
-    public double getPrice(final int numObj, final Season season) {
-        return this.getSinglePrice(season) * numObj;
-    }
-    private double getSinglePrice(final Season season) {
-        return season.getRate() * this.getSinglePrice();
-    }
-    private double getSinglePrice() {
+    public double getPrice() {
         switch (this) {
             case HALF_DAY:          return HALF_DAY_PRICE;
             case ONE_DAY:           return ONE_DAY_PRICE;

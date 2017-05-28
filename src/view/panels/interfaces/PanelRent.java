@@ -5,7 +5,7 @@ import java.util.Map;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
-import model.admin.enums.Object2;
+import model.admin.products.Object2;
 /**
  * 
  *panel rent interface.

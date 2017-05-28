@@ -1,4 +1,4 @@
-package model.admin.enums;
+package model.admin.products;
 
 /**
  * Enumeration with all products available for buy operations.
@@ -114,14 +114,9 @@ public enum Object1 {
     /**
      * Get buy price.
      * 
-     * @param numObj
-     *          integer which represents the number of products to buy
-     * @return a double which represents the buy price
+     * @return a double which represents the buy price of a single object
      */
-    public double getBuyPrice(final int numObj) {
-        return this.getSingleBuyPrice() * numObj;
-    }
-    private double getSingleBuyPrice() {
+    public double getBuyPrice() {
         switch (this) {
             case SKIS:              return SKIS_B_PRICE;
             case SKI_BOOTS:         return SKI_BOOTS_B_PRICE;

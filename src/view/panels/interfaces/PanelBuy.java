@@ -5,7 +5,7 @@ import java.util.Map;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
-import model.admin.enums.Object1;
+import model.admin.products.Object1;
 /**
  * 
  * panel buy interface.

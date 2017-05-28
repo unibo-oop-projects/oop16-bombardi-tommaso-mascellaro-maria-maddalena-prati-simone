@@ -11,7 +11,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import controller.Controller;
-import model.admin.enums.Object1;
+import model.admin.products.Object1;
 import view.panels.interfaces.PanelBuy;
 
 /**

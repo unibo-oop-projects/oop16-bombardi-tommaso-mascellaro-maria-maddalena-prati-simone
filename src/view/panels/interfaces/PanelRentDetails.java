@@ -3,7 +3,7 @@ package view.panels.interfaces;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
-import model.admin.enums.Object2;
+import model.admin.products.Object2;
 /**
  * 
  * panel rent details interface.

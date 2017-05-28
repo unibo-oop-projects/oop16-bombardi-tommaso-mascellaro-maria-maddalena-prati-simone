@@ -10,12 +10,12 @@ import controller.interfaces.ControllerIn;
 import controller.interfaces.ControllerOut;
 import model.admin.Admin;
 import model.admin.Pair;
-import model.admin.enums.Instructor;
-import model.admin.enums.Object1;
-import model.admin.enums.Object2;
-import model.admin.enums.Operation;
-import model.admin.enums.Season;
-import model.admin.enums.Skipass;
+import model.admin.operation.Operation;
+import model.admin.products.Instructor;
+import model.admin.products.Object1;
+import model.admin.products.Object2;
+import model.admin.products.Season;
+import model.admin.products.Skipass;
 import model.user.UserImpl;
 
 /**
@@ -64,7 +64,7 @@ public final class Controller extends Utilities implements ControllerIn, Control
         }
     }
     private void addFileOperations() {
-        Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> op;
+        Map<Integer, Pair<String, Operation>> op;
         try {
             op = new HashMap<>(this.readOperations());
         } catch (UnsupportedOperationException exc) {
@@ -90,6 +90,7 @@ public final class Controller extends Utilities implements ControllerIn, Control
     public static synchronized Controller getController() {
         return SINGLETON;
     }
+
 
     @Override
     public void loginAdmin(final String username, final String password) {
@@ -146,8 +147,8 @@ public final class Controller extends Utilities implements ControllerIn, Control
         return this.ma.getSeasons();
     }
     @Override
-    public Set<Operation> getOperationTypes() {
-        return this.ma.getOperationTypes();
+    public Set<String> getOperationTypes(final Set<Integer> op) {
+        return this.ma.getOperationTypes(op);
     }
 
 
@@ -162,10 +163,6 @@ public final class Controller extends Utilities implements ControllerIn, Control
     @Override
     public Optional<Season> getSeason(final String detail) {
         return this.ma.getSeason(detail);
-    }
-    @Override
-    public Optional<Operation> getOperationType(final String description) {
-        return this.ma.getOperationType(description);
     }
 
 
@@ -285,9 +282,9 @@ public final class Controller extends Utilities implements ControllerIn, Control
 
 
     @SuppressWarnings("unchecked")
-    private Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> readOperations() {
+    private Map<Integer, Pair<String, Operation>>  readOperations() {
         if (this.readFile(this.fileOperations).isPresent()) {
-            return (Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>>) this.readFile(this.fileOperations).get();
+            return (Map<Integer, Pair<String, Operation>>) this.readFile(this.fileOperations).get();
         } else {
             throw new UnsupportedOperationException();
         }
@@ -333,34 +330,30 @@ public final class Controller extends Utilities implements ControllerIn, Control
 
 
     @Override
-    public Set<Pair<Integer, String>> getAllOperations() {
+    public Set<Integer> getAllOperations() {
         return this.ma.getAllOperations();
     }
     @Override
-    public Set<Pair<Integer, String>> getUserOperations(final String user) {
+    public Set<Integer> getUserOperations(final String user) {
         return this.ma.getUserOperations(user);
     }
     @Override
-    public Set<Pair<Integer, String>> getTypeOperations(final Operation type) {
+    public Set<Integer> getTypeOperations(final String type) {
         return this.ma.getTypeOperations(type);
     }
     @Override
-    public Set<Pair<Integer, String>> getUserAndTypeOperations(final String user, final Operation type) {
+    public Set<Integer> getUserAndTypeOperations(final String user, final String type) {
         return this.ma.getUserAndTypeOperations(user, type);
     }
 
 
     @Override
-    public String getOperationDescription(final Pair<Integer, String> operation) {
-        return this.ma.getOperationDescription(operation);
+    public Map<Integer, Pair<String, Operation>> getOperations() {
+        return this.ma.getOperations();
     }
     @Override
-    public String getOperationDetail(final Pair<Integer, String> operation) {
-        return this.ma.getOperationDetail(operation);
-    }
-    @Override
-    public Pair<String, String> getOperationGain(final Pair<Integer, String> operation) {
-        return this.ma.getOperationRoundedGain(operation);
+    public Pair<String, String> getOperationGain(final Integer operation) {
+        return this.ma.getOperationGain(operation);
     }
     @Override
     public Pair<String, String> getTotalGain() {
