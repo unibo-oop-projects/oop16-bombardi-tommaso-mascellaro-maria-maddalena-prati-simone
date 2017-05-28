@@ -2,32 +2,34 @@ package model.admin;
 
 import java.text.NumberFormat;
 import java.util.Arrays;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.function.Predicate;
 
-import model.admin.enums.Instructor;
-import model.admin.enums.Object1;
-import model.admin.enums.Object2;
-import model.admin.enums.Operation;
-import model.admin.enums.Season;
-import model.admin.enums.Skipass;
 import model.admin.interfaces.AdminLogin;
 import model.admin.interfaces.Management;
 import model.admin.interfaces.Store;
+import model.admin.operation.OperationFactory;
+import model.admin.operation.Operation;
+import model.admin.operation.Factory;
+import model.admin.products.Instructor;
+import model.admin.products.Object1;
+import model.admin.products.Object2;
+import model.admin.products.Season;
+import model.admin.products.Skipass;
 
 /**
  * Class with administrator model implementation.
  */
 public class Admin extends Demo implements AdminLogin, Management, Store {
 
+    private static final Factory OP = new OperationFactory();
     private Optional<Pair<String, String>> currentAdmin;
     private final Map<Pair<String, String>, Pair<String, String>> admins;
-    private final Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> operations;
-    private final Comparator<Pair<Integer, String>> opComp;
+    private final Map<Integer, Pair<String, Operation>> operations;
 
     /**
      * Constructor for administrator model implementation.
@@ -37,8 +39,6 @@ public class Admin extends Demo implements AdminLogin, Management, Store {
         this.currentAdmin = Optional.empty();
         this.admins = new HashMap<>(this.demoAdmins());
         this.operations = new HashMap<>(this.demoOperations());
-        this.opComp = (final Pair<Integer, String> p1, final Pair<Integer, String> p2) -> 
-                            Integer.compare(p1.getX(), p2.getX());
     }
 
 
@@ -101,10 +101,11 @@ public class Admin extends Demo implements AdminLogin, Management, Store {
         return set;
     }
     @Override
-    public Set<Operation> getOperationTypes() {
-        final Set<Operation> set = new TreeSet<>((final Operation op1, final Operation op2) ->
-            op1.getDescription().compareTo(op2.getDescription()));
-        set.addAll(Arrays.asList(Operation.values()));
+    public Set<String> getOperationTypes(final Set<Integer> op) {
+        final Set<String> set = new TreeSet<>((final String s1, final String s2) -> s1.compareTo(s2));
+        op.stream().filter(elem -> this.getAllOperations().contains(elem)
+                && !set.contains(this.getOperations().get(elem).getY().getDescription())).
+                    forEach(elem -> set.add(this.getOperations().get(elem).getY().getDescription()));
         return set;
     }
 
@@ -121,86 +122,74 @@ public class Admin extends Demo implements AdminLogin, Management, Store {
     public Optional<Season> getSeason(final String period) {
         return this.getSeasons().stream().filter(elem -> elem.getPeriod().equals(period)).findFirst();
     }
-    @Override
-    public Optional<Operation> getOperationType(final String description) {
-        return this.getOperationTypes().stream().filter(elem -> elem.getDescription().equals(description)).findFirst();
-    }
 
 
     @Override
     public String getBuyPrice(final Object1 obj, final int numObj) {
-        return this.round(obj.getBuyPrice(numObj));
+        return this.round(OP.createBuyOperation(obj, numObj).getPrice());
     }
     @Override
     public String getRentPrice(final Object2 obj, final int numObj, final int numDays, final Season season) {
-        return this.round(obj.getRentPrice(numObj, numDays, season));
+        return this.round(OP.createRentOperation(obj, numObj, numDays, season).getPrice());
     }
     @Override
     public String getInstructorPrice(final Instructor inst, final int numSkiers, final Season season) {
-        return this.round(inst.getPrice(numSkiers, season));
+        return this.round(OP.createInstructorOperation(inst, numSkiers, season).getPrice());
     }
     @Override
     public String getSkipassPrice(final Skipass skip, final int numObj, final Season season) {
-        return this.round(skip.getPrice(numObj, season));
+        return this.round(OP.createSkipassOperation(skip, numObj, season).getPrice());
     }
     @Override
     public String getStoragePrice(final Object2 obj, final int numObj, final int numDays) {
-        return this.round(obj.getStoragePrice(numObj, numDays));
+        return this.round(OP.createStorageOperation(obj, numObj, numDays).getPrice());
     }
 
 
     @Override
-    public Set<Pair<Integer, String>> getAllOperations() {
-        final TreeSet<Pair<Integer, String>> set = new TreeSet<>(this.opComp);
-        this.getOperations().keySet().stream().forEach(e -> set.add(e));
-        return set;
+    public Set<Integer> getAllOperations() {
+        return this.getSelectOperations(elem -> this.getOperations().containsKey(elem));
     }
     @Override
-    public Set<Pair<Integer, String>> getUserOperations(final String user) {
-        final TreeSet<Pair<Integer, String>> set = new TreeSet<>(this.opComp);
-        this.getOperations().keySet().stream().filter(elem -> elem.getY().equals(user)).forEach(e -> set.add(e));
-        return set;
+    public Set<Integer> getUserOperations(final String user) {
+        return this.getSelectOperations(elem -> this.getOperations().get(elem).getX().equals(user));
     }
     @Override
-    public Set<Pair<Integer, String>> getTypeOperations(final Operation type) {
-        final TreeSet<Pair<Integer, String>> set = new TreeSet<>(this.opComp);
-        this.getOperations().keySet().stream().
-            filter(elem -> this.getOperations().get(elem).getX().equals(type)).forEach(e -> set.add(e));
-        return set;
+    public Set<Integer> getTypeOperations(final String type) {
+        return this.getSelectOperations(elem -> this.getOperations().get(elem).getY().getDescription().equals(type));
     }
     @Override
-    public Set<Pair<Integer, String>> getUserAndTypeOperations(final String user, final Operation type) {
-        final TreeSet<Pair<Integer, String>> set = new TreeSet<>(this.opComp);
-        this.getOperations().keySet().stream().
-            filter(elem ->  elem.getY().equals(user) && this.getOperations().get(elem).getX().equals(type)).forEach(e -> set.add(e));
+    public Set<Integer> getUserAndTypeOperations(final String user, final String type) {
+        return this.getSelectOperations(elem -> this.getOperations().get(elem).getX().equals(user)
+                && this.getOperations().get(elem).getY().getDescription().equals(type));
+    }
+    private Set<Integer> getSelectOperations(final Predicate<Integer> pred) {
+        final Set<Integer> set = new TreeSet<>((final Integer i1, final Integer i2) -> Integer.compare(i1, i2));
+        this.getOperations().keySet().stream().filter(pred).forEach(elem -> set.add(elem));
         return set;
     }
 
 
     @Override
-    public String getOperationDescription(final Pair<Integer, String> operation) {
+    public void addOperations(final Map<Integer, Pair<String, Operation>> oper) {
+        oper.keySet().stream().filter(elem -> !this.getAllOperations().contains(elem)).
+            forEach(elem -> this.operations.put(elem, oper.get(elem)));
+    }
+    @Override
+    public void resetOperations() {
+        this.operations.clear();
+        this.operations.putAll(this.demoOperations());
+    }
+    @Override
+    public Map<Integer, Pair<String, Operation>> getOperations() {
+        return this.operations;
+    }
+
+
+    @Override
+    public Pair<String, String> getOperationGain(final Integer operation) {
         if (this.getOperations().containsKey(operation)) {
-            return this.getOperations().get(operation).getX().getDescription();
-        } else {
-            throw new IllegalArgumentException();
-        }
-    }
-    @Override
-    public String getOperationDetail(final Pair<Integer, String> operation) {
-        if (this.getOperations().containsKey(operation)) {
-            return this.getOperations().get(operation).getX().getValueDescription() 
-                    + "= " + this.getOperations().get(operation).getY().getY();
-        } else {
-            throw new IllegalArgumentException();
-        }
-    }
-    @Override
-    public Pair<String, String> getOperationRoundedGain(final Pair<Integer, String> operation) {
-        return this.round(this.getOperationGain(operation));
-    }
-    private Pair<Double, Double> getOperationGain(final Pair<Integer, String> operation) {
-        if (this.getOperations().containsKey(operation)) {
-            return this.getOperations().get(operation).getX().getGain(this.getOperations().get(operation).getY());
+            return this.round(this.getOperations().get(operation).getY().getGain());
         } else {
             throw new IllegalArgumentException();
         }
@@ -208,9 +197,9 @@ public class Admin extends Demo implements AdminLogin, Management, Store {
     @Override
     public Pair<String, String> getTotalGain() {
         double gain1 = 0.00, gain2 = 0.00;
-        for (final Pair<Integer, String> oper : getAllOperations()) {
-            gain1 = gain1 + this.getOperationGain(oper).getX();
-            gain2 = gain2 + this.getOperationGain(oper).getY();
+        for (final Integer oper : this.getAllOperations()) {
+            gain1 = gain1 + this.getOperations().get(oper).getY().getGain().getX();
+            gain2 = gain2 + this.getOperations().get(oper).getY().getGain().getY();
         }
         return this.round(new Pair<Double, Double>(gain1, gain2));
     }
@@ -222,22 +211,6 @@ public class Admin extends Demo implements AdminLogin, Management, Store {
     }
     private Pair<String, String> round(final Pair<Double, Double> value) {
         return new Pair<String, String>(this.round(value.getX()), this.round(value.getY()));
-    }
-
-
-    @Override
-    public void addOperations(final Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> oper) {
-        oper.keySet().stream().filter(elem -> !this.getAllOperations().contains(elem)).
-            forEach(elem -> this.operations.put(elem, oper.get(elem)));
-    }
-    @Override
-    public void resetOperations() {
-        this.operations.clear();
-        this.operations.putAll(this.demoOperations());
-    }
-    @Override
-    public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> getOperations() {
-        return this.operations;
     }
 
 }
