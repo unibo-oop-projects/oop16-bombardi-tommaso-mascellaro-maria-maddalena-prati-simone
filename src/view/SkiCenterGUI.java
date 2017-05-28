@@ -451,7 +451,7 @@ public class SkiCenterGUI extends JFrame {
         panelAdminOneObj.getBtnAllOperation().addActionListener(e-> {
                 for (final Integer elem : ci.getAllOperations()) {
                     panelTableObj.addTableRow(new Pair<>(elem, ci.getOperations().get(elem).getX()),
-                            ci.getOperations().get(elem).getY().getDescription(),
+                            ci.getOperations().get(elem).getY().getDetail(),
                             ci.getOperations().get(elem).getY().getInfo(), ci.getOperationGain(elem));
                 }
                 switchPanel(panelAdminOneObj.getPanelAdminOne(), panelTableObj.getPanelTable());
@@ -471,7 +471,7 @@ public class SkiCenterGUI extends JFrame {
                         JOptionPane.showMessageDialog(null, "Utente trovato");
                         for (final Integer elem : ci.getUserOperations(input)) {
                             panelTableObj.addTableRow(new Pair<>(elem, ci.getOperations().get(elem).getX()),
-                                    ci.getOperations().get(elem).getY().getDescription(),
+                                    ci.getOperations().get(elem).getY().getDetail(),
                                     ci.getOperations().get(elem).getY().getInfo(), ci.getOperationGain(elem));
                          }
                         switchPanel(panelAdminOneObj.getPanelAdminOne(), panelTableObj.getPanelTable());
@@ -488,7 +488,7 @@ public class SkiCenterGUI extends JFrame {
                 if (input != null) {
                     for (final Integer elem : ci.getTypeOperations(input.toString())) {
                         panelTableObj.addTableRow(new Pair<>(elem, ci.getOperations().get(elem).getX()),
-                                ci.getOperations().get(elem).getY().getDescription(),
+                                ci.getOperations().get(elem).getY().getDetail(),
                                 ci.getOperations().get(elem).getY().getInfo(), ci.getOperationGain(elem));
                     }
                     switchPanel(panelAdminOneObj.getPanelAdminOne(), panelTableObj.getPanelTable());
@@ -510,7 +510,7 @@ public class SkiCenterGUI extends JFrame {
                         if (input2 != null) {
                             for (final Integer elem : ci.getUserAndTypeOperations(input, input2.toString())) {
                                 panelTableObj.addTableRow(new Pair<>(elem, ci.getOperations().get(elem).getX()),
-                                        ci.getOperations().get(elem).getY().getDescription(),
+                                        ci.getOperations().get(elem).getY().getDetail(),
                                         ci.getOperations().get(elem).getY().getInfo(), ci.getOperationGain(elem));
                             }
                             switchPanel(panelAdminOneObj.getPanelAdminOne(), panelTableObj.getPanelTable());
