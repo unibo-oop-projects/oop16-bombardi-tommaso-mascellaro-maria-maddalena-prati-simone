@@ -17,9 +17,9 @@ import model.admin.products.Object1;
 import model.admin.products.Object2;
 import model.admin.products.Season;
 import model.admin.products.Skipass;
-import model.operation.Factory;
-import model.operation.Operation;
-import model.operation.OperationFactory;
+import model.operations.Factory;
+import model.operations.Operation;
+import model.operations.OperationFactory;
 
 /**
  * Class with administrator model implementation.

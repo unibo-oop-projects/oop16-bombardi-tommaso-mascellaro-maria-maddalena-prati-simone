@@ -1,4 +1,4 @@
-package model.operation;
+package model.operations;
 
 import java.io.Serializable;
 

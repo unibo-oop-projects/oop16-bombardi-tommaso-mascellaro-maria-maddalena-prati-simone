@@ -1,4 +1,4 @@
-package model.operation;
+package model.operations;
 
 import model.admin.Pair;
 import model.admin.products.Object2;

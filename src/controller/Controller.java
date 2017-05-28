@@ -15,7 +15,7 @@ import model.admin.products.Object1;
 import model.admin.products.Object2;
 import model.admin.products.Season;
 import model.admin.products.Skipass;
-import model.operation.Operation;
+import model.operations.Operation;
 import model.user.UserImpl;
 
 /**
