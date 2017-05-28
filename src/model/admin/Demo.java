@@ -3,12 +3,14 @@ package model.admin;
 import java.util.HashMap;
 import java.util.Map;
 
-import model.admin.enums.Instructor;
-import model.admin.enums.Object1;
-import model.admin.enums.Object2;
-import model.admin.enums.Operation;
-import model.admin.enums.Season;
-import model.admin.enums.Skipass;
+import model.admin.operation.OperationFactory;
+import model.admin.operation.Operation;
+import model.admin.operation.Factory;
+import model.admin.products.Instructor;
+import model.admin.products.Object1;
+import model.admin.products.Object2;
+import model.admin.products.Season;
+import model.admin.products.Skipass;
 
 /**
  * Class with the implementation of a demo for the application.
@@ -19,6 +21,7 @@ public class Demo {
     private static final String USER2 = "laura90";
     private static final String USER3 = "mario78";
     private static final String USER4 = "robi85";
+    private static final Factory OP = new OperationFactory();
 
     /**
      * Get demo administrators.
@@ -52,29 +55,19 @@ public class Demo {
      * 
      * @return a map of operations to initialize the application
      */
-    public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> demoOperations() {
+    public Map<Integer, Pair<String, Operation>> demoOperations() {
         int numOp = 1;
-        final Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> operations = new HashMap<>();
-        operations.put(new Pair<Integer, String>(numOp++, USER1), new Pair<Operation, Pair<Double, Double>>(Operation.BUY,
-                new Pair<Double, Double>(Object1.SKI_BOOTS.getBuyPrice(2), Object1.SKI_BOOTS.getBuyPrice(1))));
-        operations.put(new Pair<Integer, String>(numOp++, USER2), new Pair<Operation, Pair<Double, Double>>(Operation.RENT,
-                new Pair<Double, Double>(Object2.SKIS.getRentPrice(1, 3, Season.MID_SEASON), Object2.SKIS.getRentPrice(1, 1, Season.MID_SEASON))));
-        operations.put(new Pair<Integer, String>(numOp++, USER3), new Pair<Operation, Pair<Double, Double>>(Operation.SKIPASS,
-                new Pair<Double, Double>(Skipass.TWO_DAYS.getPrice(2, Season.HIGH_SEASON), 2.00)));
-        operations.put(new Pair<Integer, String>(numOp++, USER4), new Pair<Operation, Pair<Double, Double>>(Operation.STORAGE, 
-                new Pair<Double, Double>(Object2.SNOWBOARD.getStoragePrice(3, 4), 4.0)));
-        operations.put(new Pair<Integer, String>(numOp++, USER1), new Pair<Operation, Pair<Double, Double>>(Operation.INSTRUCTOR,
-                new Pair<Double, Double>(Instructor.SKI_2HOURS.getPrice(1, Season.OFF_SEASON), 2.00)));
-        operations.put(new Pair<Integer, String>(numOp++, USER2), new Pair<Operation, Pair<Double, Double>>(Operation.RENT,
-                new Pair<Double, Double>(Object2.SKI_POLES.getRentPrice(2, 10, Season.HIGH_SEASON), Object2.SKI_POLES.getRentPrice(2, 1, Season.HIGH_SEASON))));
-        operations.put(new Pair<Integer, String>(numOp++, USER3), new Pair<Operation, Pair<Double, Double>>(Operation.BUY, 
-                new Pair<Double, Double>(Object1.HELMET.getBuyPrice(4), Object1.HELMET.getBuyPrice(1))));
-        operations.put(new Pair<Integer, String>(numOp++, USER4), new Pair<Operation, Pair<Double, Double>>(Operation.SKIPASS,
-                new Pair<Double, Double>(Skipass.HALF_DAY.getPrice(3, Season.OFF_SEASON), 0.5)));
-        operations.put(new Pair<Integer, String>(numOp++, USER1), new Pair<Operation, Pair<Double, Double>>(Operation.INSTRUCTOR,
-                new Pair<Double, Double>(Instructor.SNOWBOARD_1HOUR.getPrice(2, Season.MID_SEASON), 1.00)));
-        operations.put(new Pair<Integer, String>(numOp++, USER4), new Pair<Operation, Pair<Double, Double>>(Operation.STORAGE, 
-                new Pair<Double, Double>(Object2.SKIS.getStoragePrice(1, 3), 3.0)));
+        final Map<Integer, Pair<String, Operation>> operations = new HashMap<>();
+        operations.put(numOp++, new Pair<>(USER1, OP.createBuyOperation(Object1.SKI_BOOTS, 2)));
+        operations.put(numOp++, new Pair<>(USER2, OP.createRentOperation(Object2.SKIS, 1, 3, Season.MID_SEASON)));
+        operations.put(numOp++, new Pair<>(USER3, OP.createSkipassOperation(Skipass.TWO_DAYS, 2, Season.HIGH_SEASON)));
+        operations.put(numOp++, new Pair<>(USER4, OP.createStorageOperation(Object2.SNOWBOARD, 3, 4)));
+        operations.put(numOp++, new Pair<>(USER1, OP.createInstructorOperation(Instructor.SKI_2HOURS, 1, Season.OFF_SEASON)));
+        operations.put(numOp++, new Pair<>(USER2, OP.createRentOperation(Object2.SKI_POLES, 2, 10, Season.HIGH_SEASON)));
+        operations.put(numOp++, new Pair<>(USER3, OP.createBuyOperation(Object1.HELMET, 4)));
+        operations.put(numOp++, new Pair<>(USER4, OP.createSkipassOperation(Skipass.HALF_DAY, 3, Season.OFF_SEASON)));
+        operations.put(numOp++, new Pair<>(USER1, OP.createInstructorOperation(Instructor.SNOWBOARD_1HOUR, 2, Season.MID_SEASON)));
+        operations.put(numOp++, new Pair<>(USER4, OP.createStorageOperation(Object2.SKIS, 1, 3)));
         return operations;
     }
 
