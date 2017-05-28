@@ -5,7 +5,9 @@ import java.io.Serializable;
 import model.admin.Pair;
 
 /**
- *
+ * Interface for a generic operation.
+ * The interface extends serializable interface,
+ *      so that an object of a class which implements this interface can be written on file.
  */
 public interface Operation extends Serializable {
 
@@ -17,7 +19,7 @@ public interface Operation extends Serializable {
     String getDescription();
 
     /**
-     * Get value description.
+     * Get information.
      * 
      * @return a string which represents the description of the operation's add value
      */
