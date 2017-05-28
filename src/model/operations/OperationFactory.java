@@ -9,31 +9,62 @@ import model.admin.products.Skipass;
 /**
  *
  */
-public class OperationFactory implements Factory {
+public interface Factory {
 
-    @Override
-    public Operation createBuyOperation(final Object1 obj, final int numObj) {
-        return new BuyOperation(obj, numObj);
-    }
-
-    @Override
-    public Operation createRentOperation(final Object2 obj, final int numObj, final int numDays, final Season season) {
-        return new RentOperation(obj, numObj, numDays, season);
-    }
-
-    @Override
-    public Operation createInstructorOperation(final Instructor inst, final int numSkiers, final Season season) {
-        return new InstructorOperation(inst, numSkiers, season);
-    }
-
-    @Override
-    public Operation createSkipassOperation(final Skipass skip, final int numObj, final Season season) {
-        return new SkipassOperation(skip, numObj, season);
-    }
-
-    @Override
-    public Operation createStorageOperation(final Object2 obj, final int numObj, final int numDays) {
-        return new StorageOperation(obj, numObj, numDays);
-    }
+    /**
+     * 
+     * @param obj
+     *              enum value which represents the type of object to buy
+     * @param numObj
+     *              integer which represents the number of objects to buy
+     * @return an object that implements the interface operation
+     */
+    Operation createBuyOperation(Object1 obj, int numObj);
+    /**
+     * 
+     * @param obj
+     *              enum value which represents the type of object to rent
+     * @param numObj
+     *              integer which represents the number of objects to rent
+     * @param numDays
+     *              integer which represents the duration of the rent (number of days)
+     * @param season
+     *              enum value which represents the season of the rent
+     * @return an object that implements the interface operation
+     */
+    Operation createRentOperation(Object2 obj, int numObj, int numDays, Season season);
+    /**
+     * 
+     * @param inst
+     *              enum value which represents the instructor's lesson
+     * @param numSkiers
+     *              integer which represents the number of skiers at the lesson
+     * @param season
+     *              enum value which represents the season of the lesson
+     * @return an object that implements the interface operation
+     */
+    Operation createInstructorOperation(Instructor inst, int numSkiers, Season season);
+    /**
+     * 
+     * @param skip
+     *              enum value which represents the skipass
+     * @param numObj
+     *              integer which represents the number of skipass
+     * @param season
+     *              enum value which represents the season of the skipass
+     * @return an object that implements the interface operation
+     */
+    Operation createSkipassOperation(Skipass skip, int numObj, Season season);
+    /**
+     * 
+     * @param obj
+     *              enum value which represents the type of object to storage
+     * @param numObj
+     *              integer which represents the number of objects to storage
+     * @param numDays
+     *              integer which represents the duration of the storage (number of days)
+     * @return an object that implements the interface operation
+     */
+    Operation createStorageOperation(Object2 obj, int numObj, int numDays);
 
 }
