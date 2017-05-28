@@ -47,6 +47,7 @@ public class PanelBuyDetailsImpl extends JPanel implements PanelBuyDetails {
     private void resetComp() {
         this.quantity.setText("1");
         this.comboSize.setSelectedIndex(0);
+        this.labPrice.setText("");
     }
     /**
      * panel buy details constructor.
@@ -91,7 +92,6 @@ public class PanelBuyDetailsImpl extends JPanel implements PanelBuyDetails {
                     setPriceLabel(ci.getBuyPrice(this.obj.get(), this.quantity.getText()));
                 } catch (IllegalArgumentException exc) {
                     JOptionPane.showMessageDialog(null, "Il numero di oggetti deve essere compreso tra 1 e 10");
-                    this.labPrice.setText("");
                     resetComp();
                 }
         });

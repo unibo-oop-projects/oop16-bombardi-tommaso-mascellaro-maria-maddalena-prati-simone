@@ -30,6 +30,9 @@ public class PanelAdminOneImpl extends JPanel implements PanelAdminOne {
     private final JButton btnOperationUserType;
     private final JButton btnLogout;
     private static final String FONT = "Tahoma";
+    private static final double FONT_LAB = 20.0;
+    private static final double FONT_LAB2 = 30.0;
+    private static final double FONT_LAB3 = 35.0;
 
     //COLORE
     private static final int C1 = 171;
@@ -55,45 +58,45 @@ public class PanelAdminOneImpl extends JPanel implements PanelAdminOne {
         this.setBorder(BorderFactory.createEmptyBorder(BOR, BOR, BOR, BOR));
 
         this.labNameAmm = new JLabel();
-        this.labNameAmm.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB.getDimension())));
+        this.labNameAmm.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / FONT_LAB)));
         pn.add(labNameAmm);
 
         final JLabel emp = new JLabel("Scegli cosa visualizzare");
-        emp.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB2.getDimension())));
+        emp.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / FONT_LAB2)));
         emp.setHorizontalAlignment(JLabel.CENTER);
         pc.add(emp);
 
         this.btnAllOperation = new JButton("Tutte le operazioni");
-        this.btnAllOperation.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB2.getDimension())));
+        this.btnAllOperation.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / FONT_LAB2)));
         this.btnAllOperation.setOpaque(true);
         pc.add(btnAllOperation);
 
         this.btnOperationType = new JButton("Le operazioni per tipo");
-        this.btnOperationType.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB2.getDimension())));
+        this.btnOperationType.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / FONT_LAB2)));
         pc.add(btnOperationType);
 
         this.btnOperationUser = new JButton("Le operazioni per utente");
-        this.btnOperationUser.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB2.getDimension())));
+        this.btnOperationUser.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / FONT_LAB2)));
         pc.add(btnOperationUser);
 
         this.btnOperationUserType = new JButton("Le operazioni per utente e per tipo");
-        this.btnOperationUserType.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB2.getDimension())));
+        this.btnOperationUserType.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / FONT_LAB2)));
         pc.add(btnOperationUserType);
 
         this.labgain = new JLabel("");
-        this.labgain.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB2.getDimension())));
+        this.labgain.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / FONT_LAB2)));
         pc.add(labgain);
 
         this.labgain1 = new JLabel("");
-        this.labgain1.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB2.getDimension())));
+        this.labgain1.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / FONT_LAB2)));
         pc.add(labgain1);
 
         this.btnRetMenu = new JButton("Torna al menu'");
-        this.btnRetMenu.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB3.getDimension())));
+        this.btnRetMenu.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / FONT_LAB3)));
         ps.add(btnRetMenu);
 
         this.btnLogout = new JButton("Logout");
-        this.btnLogout.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB3.getDimension())));
+        this.btnLogout.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / FONT_LAB3)));
         ps.add(btnLogout);
 
         final Color bluette = new Color(C1, C2, C3);

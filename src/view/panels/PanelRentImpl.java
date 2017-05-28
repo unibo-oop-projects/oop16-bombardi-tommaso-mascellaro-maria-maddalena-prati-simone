@@ -1,11 +1,14 @@
 package view.panels;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Font;
+import java.awt.GridLayout;
 import java.awt.Image;
 import java.util.HashMap;
 import java.util.Map;
 
+import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -27,49 +30,57 @@ public class PanelRentImpl extends JPanel implements PanelRent {
     private static final int C1 = 171;
     private static final int C2 = 205;
     private static final int C3 = 239;
-
+    private static final int BOR = 20;
     /**
      * panel rent impl constructor.
      */
     public PanelRentImpl() {
         super();
+        this.setLayout(new BorderLayout());
+        this.setBorder(BorderFactory.createEmptyBorder(BOR, BOR, BOR, BOR));
+        final JPanel pn = new JPanel();
+        final JPanel pc = new JPanel();
+        final JPanel ps = new JPanel();
+        this.add(pn, BorderLayout.NORTH);
+        this.add(pc, BorderLayout.CENTER);
+        this.add(ps, BorderLayout.SOUTH);
+        pc.setLayout(new GridLayout(2, 4));
         final Controller ci = Controller.getController();
         this.jbMap = new HashMap<>();
         final JLabel title = new JLabel("Scegli il prodotto che vuoi noleggiare");
-        title.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C22.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C26.getDimension()), (int) (FrameSize.WIDTH.getValue()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
-        title.setFont(new Font("Tahoma", Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB2.getDimension())));
-        this.add(title);
-        int countCol = 0;
-        int countRig = 0;
+        title.setFont(new Font("Tahoma", Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / 25)));
+        pn.add(title);
+
         for (final Object2 obj : ci.getRentAndStorageObjects()) {
             final ImageIcon icon = new ImageIcon(getClass().getResource(obj.getImage()));
             final JButton bt = new JButton(icon);
             final JLabel jl = new JLabel(obj.getDescription());
-            final Image scaledImage = icon.getImage().getScaledInstance((int) (FrameSize.WIDTH.getValue() / Dimension.W_C17.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C18.getDimension()), Image.SCALE_DEFAULT);
+            final Image scaledImage = icon.getImage().getScaledInstance((int) (FrameSize.WIDTH.getValue() / 7), (int) (FrameSize.HEIGHT.getValue() / 5), Image.SCALE_DEFAULT);
             icon.setImage(scaledImage);
-            bt.setBounds((int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()) + (FrameSize.WIDTH.getValue() / 4 * countCol), (int) (FrameSize.HEIGHT.getValue() / Dimension.W_C18.getDimension()) + (int) ((FrameSize.HEIGHT.getValue() / Dimension.H_C14.getDimension() * countRig)), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C17.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C18.getDimension()));
-            jl.setBounds((int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()) + (FrameSize.WIDTH.getValue() / 4 * countCol), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C10.getDimension()) + (int) ((FrameSize.HEIGHT.getValue() / Dimension.H_C14.getDimension() * countRig)), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C17.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C26.getDimension()));
             this.jbMap.put(bt, obj);
-            this.add(bt);
-            this.add(jl);
-            countCol++;
-            if (countCol == 4) {
-                countCol = 0;
-                countRig++;
-            }
+            bt.setOpaque(false);
+            bt.setContentAreaFilled(false);
+            bt.setBorderPainted(false);
+            pc.add(bt);
+            bt.add(jl);
+            jl.setAlignmentY(JLabel.BOTTOM_ALIGNMENT);
         }
         this.btnRetMenu = new JButton("Pagina precedente");
-        this.btnRetMenu.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C6.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C0.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
-        this.add(btnRetMenu);
+        this.btnRetMenu.setFont(new Font("Tahoma", Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / 30)));
+        ps.add(btnRetMenu);
         final ImageIcon imgCart = new ImageIcon(getClass().getResource("/carrello.gif"));
         this.btnCart = new JButton(imgCart);
         final Image scaledImage = imgCart.getImage().getScaledInstance((int) (FrameSize.WIDTH.getValue() / Dimension.W_C19.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()), Image.SCALE_DEFAULT);
         imgCart.setImage(scaledImage);
-        this.btnCart.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C1.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C0.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C19.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
-        this.add(btnCart);
+        ps.add(btnCart);
+        btnCart.setOpaque(false);
+        btnCart.setContentAreaFilled(false);
+        btnCart.setBorderPainted(false);
         final Color bluette = new Color(C1, C2, C3);
         this.setBackground(bluette);
-        this.setLayout(null);
+        pn.setBackground(bluette);
+        pc.setBackground(bluette);
+        ps.setBackground(bluette);
         this.setVisible(false);
     }
     @Override
