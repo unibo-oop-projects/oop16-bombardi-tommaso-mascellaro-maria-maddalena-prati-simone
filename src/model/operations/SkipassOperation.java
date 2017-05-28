@@ -36,8 +36,13 @@ public class SkipassOperation implements Operation {
     }
 
     @Override
+    public String getDetail() {
+        return "Skipass " + this.skip.getDescription();
+    }
+
+    @Override
     public String getInfo() {
-        return "Durata Abbonamento(Giorni) = " + this.skip.getDuration();
+        return "Quantita'= " + this.numObj + "  //  " + this.season.getDescription();
     }
 
     @Override

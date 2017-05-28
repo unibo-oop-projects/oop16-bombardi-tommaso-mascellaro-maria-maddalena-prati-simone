@@ -32,8 +32,13 @@ public class BuyOperation implements Operation {
     }
 
     @Override
+    public String getDetail() {
+        return "Acquisto " + this.obj.getDescription();
+    }
+
+    @Override
     public String getInfo() {
-        return "Prezzo Unitario(Euro) = " + this.obj.getBuyPrice();
+        return "Quantita'= " + this.numObj;
     }
 
     @Override

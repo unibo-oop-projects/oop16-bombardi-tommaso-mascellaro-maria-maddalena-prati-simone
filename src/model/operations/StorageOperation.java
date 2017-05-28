@@ -36,8 +36,13 @@ public class StorageOperation implements Operation {
     }
 
     @Override
+    public String getDetail() {
+        return "Noleggio " + this.obj.getDescription();
+    }
+
+    @Override
     public String getInfo() {
-        return "Durata Deposito(Giorni) = " + this.numDays;
+        return "Quantita'= " + this.numObj + "  //  Giorni= " + this.numDays;
     }
 
     @Override

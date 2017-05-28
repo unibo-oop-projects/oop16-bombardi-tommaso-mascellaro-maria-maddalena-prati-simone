@@ -38,8 +38,13 @@ public class InstructorOperation implements Operation {
     }
 
     @Override
+    public String getDetail() {
+        return this.inst.getDescription();
+    }
+
+    @Override
     public String getInfo() {
-        return "Durata Lezione(Ore) = " + this.inst.getDuration();
+        return "Studenti= " + this.numSkiers + "  //  " + this.season.getDescription();
     }
 
     @Override

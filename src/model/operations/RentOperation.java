@@ -42,8 +42,13 @@ public class RentOperation implements Operation {
     }
 
     @Override
+    public String getDetail() {
+        return "Noleggio " + this.obj.getDescription();
+    }
+
+    @Override
     public String getInfo() {
-        return "Costo Singola Giornata(Euro) = " + this.getSingleDayPrice();
+        return "Quantita'= " + this.numObj + "  //  Giorni= " + this.numDays + "  //  " + this.season.getDescription();
     }
 
     @Override
