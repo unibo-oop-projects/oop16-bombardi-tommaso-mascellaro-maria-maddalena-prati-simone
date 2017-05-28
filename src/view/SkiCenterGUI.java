@@ -162,7 +162,7 @@ public class SkiCenterGUI extends JFrame {
                 switchPanel(panelBasicObj.getPanelWelcome(), panelUserOneObj.getPanelUserOne());
         });
         //DA MENU USER A PANEL WELCOME
-        panelUserOneObj.getBtnTornaMenu().addActionListener(e-> {
+        panelUserOneObj.getBtnPrev().addActionListener(e-> {
                 switchPanel(panelUserOneObj.getPanelUserOne(), panelBasicObj.getPanelWelcome());
         });
         //PAGINA DI SKIPASS
@@ -170,7 +170,7 @@ public class SkiCenterGUI extends JFrame {
                 switchPanel(panelUserOneObj.getPanelUserOne(), panelSkipassObj.getPanelSkipass());
         });
         //DA SKIPASS A MENU USER
-        panelSkipassObj.getBtnReturnMenu().addActionListener(e-> {
+        panelSkipassObj.getBtnPrev().addActionListener(e-> {
                 switchPanel(panelSkipassObj.getPanelSkipass(), panelUserOneObj.getPanelUserOne());
         });
         //PAGINA DI ACQUISTI
@@ -178,7 +178,7 @@ public class SkiCenterGUI extends JFrame {
                 switchPanel(panelUserOneObj.getPanelUserOne(), panelBuyObj.getPanelBuy());
         });
         //DA ACQUISTI A MENU USER
-        panelBuyObj.getBtnRetMenu().addActionListener(e-> {
+        panelBuyObj.getBtnPrev().addActionListener(e-> {
                 switchPanel(panelBuyObj.getPanelBuy(), panelUserOneObj.getPanelUserOne());
         });
         //DETTAGLIO ACQUISTI
@@ -190,7 +190,7 @@ public class SkiCenterGUI extends JFrame {
             });
         }
         //DA DETTAGLIO ACQUISTI A MENU
-        panelBuyDetailsObj.getBtnRetMenu().addActionListener(e-> {
+        panelBuyDetailsObj.getBtnPrev().addActionListener(e-> {
                 panelBuyDetailsObj.resetObject();
                 panelBuyDetailsObj.removeDetails();
                 switchPanel(panelBuyDetailsObj.getPanelBuyDetails(), panelBuyObj.getPanelBuy());
@@ -200,7 +200,7 @@ public class SkiCenterGUI extends JFrame {
                 switchPanel(panelUserOneObj.getPanelUserOne(), panelRentObj.getPanelRent());
         });
         //DA NOLEGGIO A MENU USER
-        panelRentObj.getBtnReturnMenu().addActionListener(e-> {
+        panelRentObj.getBtnPrev().addActionListener(e-> {
                 switchPanel(panelRentObj.getPanelRent(), panelUserOneObj.getPanelUserOne());
         });
         //DETTAGLIO NOLEGGIO
@@ -212,7 +212,7 @@ public class SkiCenterGUI extends JFrame {
             });
         }
         //TORNA ALLA PAGINA DI NOLEGGIO
-        panelRentDetailsObj.getBtnRetMenu().addActionListener(e-> {
+        panelRentDetailsObj.getBtnPrev().addActionListener(e-> {
                 panelRentDetailsObj.resetObject();
                 panelRentDetailsObj.removeDetails();
                 switchPanel(panelRentDetailsObj.getPanelRentDetails(), panelRentObj.getPanelRent());
@@ -222,7 +222,7 @@ public class SkiCenterGUI extends JFrame {
                 switchPanel(panelUserOneObj.getPanelUserOne(), panelInstructorObj.getPanelInstructor());
         });
         //DA PAGINA MAESTRO A MENU
-        panelInstructorObj.getBtnRetMenu().addActionListener(e-> {
+        panelInstructorObj.getBtnPrev().addActionListener(e-> {
                 switchPanel(panelInstructorObj.getPanelInstructor(), panelUserOneObj.getPanelUserOne());
         });
         //PAGINA DI DEPOSITO
@@ -230,7 +230,7 @@ public class SkiCenterGUI extends JFrame {
                 switchPanel(panelUserOneObj.getPanelUserOne(), panelStorageObj.getPanelStorage());
         });
         //DA DEPOSITO AL MENU USER
-        panelStorageObj.getBtnReturnMenu().addActionListener(e-> {
+        panelStorageObj.getBtnPrev().addActionListener(e-> {
                 switchPanel(panelStorageObj.getPanelStorage(), panelUserOneObj.getPanelUserOne());
         });
         //DETTAGLIO DEPOSITO
@@ -242,7 +242,7 @@ public class SkiCenterGUI extends JFrame {
             });
         }
         //DA DETTAGLIO DEPOSITO A MENU DEPOSITO
-        panelStorageDetailsObj.getBtnRetMenu().addActionListener(e-> {
+        panelStorageDetailsObj.getBtnPrev().addActionListener(e-> {
                 panelStorageDetailsObj.resetObject();
                 panelStorageDetailsObj.removeDetails();
                 switchPanel(panelStorageDetailsObj.getPanelStorageDetails(), panelStorageObj.getPanelStorage());
@@ -287,7 +287,7 @@ public class SkiCenterGUI extends JFrame {
                 panelStorageDetailsObj.removeDetails();
                 switchPanel(panelStorageDetailsObj.getPanelStorageDetails(), panelCartObj.getPanelCart());
         });
-        panelCartObj.getBtnRetMenu().addActionListener(e-> {
+        panelCartObj.getBtnPrev().addActionListener(e-> {
                 panelCartObj.deleteTable();
                 switchPanel(panelCartObj.getPanelCart(), panelUserOneObj.getPanelUserOne());
         });
@@ -315,7 +315,7 @@ public class SkiCenterGUI extends JFrame {
                 switchPanel(panelCartObj.getPanelCart(), panelPurchaseObj.getPanelPurchase());
         });
         //DA PAGINA DI ACQUISTO A CARRELLO
-        panelPurchaseObj.getBtnRetMenu().addActionListener(e-> {
+        panelPurchaseObj.getBtnPrev().addActionListener(e-> {
                 switchPanel(panelPurchaseObj.getPanelPurchase(), panelCartObj.getPanelCart());
                 enableComp();
                 setTextEmpty(panelPurchaseObj.getTextUser());
@@ -440,11 +440,11 @@ public class SkiCenterGUI extends JFrame {
                 switchPanel(panelAdminOneObj.getPanelAdminOne(), panelBasicObj.getPanelWelcome());
         });
         //TORNA AL MENU
-        panelLoginAdminObj.getBtnReturnMenu().addActionListener(e-> {
+        panelLoginAdminObj.getBtnPrev().addActionListener(e-> {
                 switchPanel(panelLoginAdminObj.getLoginAdminPanel(), panelBasicObj.getPanelWelcome());
         });
         //POST LOGIN TORNA AL MENU
-        panelAdminOneObj.getBtnRetMenu().addActionListener(e-> {
+        panelAdminOneObj.getBtnPrev().addActionListener(e-> {
                 switchPanel(panelAdminOneObj.getPanelAdminOne(), panelBasicObj.getPanelWelcome());
         });
         //VAI ALLA TABELLA DELLE OPERAZIONI
@@ -456,7 +456,7 @@ public class SkiCenterGUI extends JFrame {
                 }
                 switchPanel(panelAdminOneObj.getPanelAdminOne(), panelTableObj.getPanelTable());
         });
-        panelTableObj.getBtnRetMenu().addActionListener(e-> {
+        panelTableObj.getBtnPrev().addActionListener(e-> {
                 switchPanel(panelTableObj.getPanelTable(), panelAdminOneObj.getPanelAdminOne());
                 panelTableObj.deleteTable();
         });
