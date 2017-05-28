@@ -4,7 +4,7 @@ import java.util.Map;
 import java.util.Set;
 
 import model.admin.Pair;
-import model.admin.operation.Operation;
+import model.operation.Operation;
 
 /**
  * Interface for administrator management.

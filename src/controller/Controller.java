@@ -10,12 +10,12 @@ import controller.interfaces.ControllerIn;
 import controller.interfaces.ControllerOut;
 import model.admin.Admin;
 import model.admin.Pair;
-import model.admin.operation.Operation;
 import model.admin.products.Instructor;
 import model.admin.products.Object1;
 import model.admin.products.Object2;
 import model.admin.products.Season;
 import model.admin.products.Skipass;
+import model.operation.Operation;
 import model.user.UserImpl;
 
 /**

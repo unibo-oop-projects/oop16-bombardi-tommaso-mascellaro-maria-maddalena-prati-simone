@@ -12,14 +12,14 @@ import java.util.function.Predicate;
 import model.admin.interfaces.AdminLogin;
 import model.admin.interfaces.Management;
 import model.admin.interfaces.Store;
-import model.admin.operation.OperationFactory;
-import model.admin.operation.Operation;
-import model.admin.operation.Factory;
 import model.admin.products.Instructor;
 import model.admin.products.Object1;
 import model.admin.products.Object2;
 import model.admin.products.Season;
 import model.admin.products.Skipass;
+import model.operation.Factory;
+import model.operation.Operation;
+import model.operation.OperationFactory;
 
 /**
  * Class with administrator model implementation.

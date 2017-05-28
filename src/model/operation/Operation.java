@@ -1,4 +1,4 @@
-package model.admin.operation;
+package model.operation;
 
 import java.io.Serializable;
 

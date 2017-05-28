@@ -3,14 +3,14 @@ package model.admin;
 import java.util.HashMap;
 import java.util.Map;
 
-import model.admin.operation.OperationFactory;
-import model.admin.operation.Operation;
-import model.admin.operation.Factory;
 import model.admin.products.Instructor;
 import model.admin.products.Object1;
 import model.admin.products.Object2;
 import model.admin.products.Season;
 import model.admin.products.Skipass;
+import model.operation.Factory;
+import model.operation.Operation;
+import model.operation.OperationFactory;
 
 /**
  * Class with the implementation of a demo for the application.
