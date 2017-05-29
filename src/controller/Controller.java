@@ -318,7 +318,7 @@ public final class Controller extends Utilities implements ControllerIn, Control
         if (!this.writeFile(MA.getOperations(), FILE_OPERATIONS).isPresent()) {
             throw new UnsupportedOperationException();
         }
-        //MU.resetUsers();
+        MU.resetUsers();
         if (!this.writeFile(MU.getUsers(), FILE_USERS).isPresent()) {
             throw new UnsupportedOperationException();
         }
