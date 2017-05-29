@@ -1,4 +1,4 @@
-package test;
+package test.user;
 //CHECKSTYLE:OFF
 import static org.junit.Assert.*;
 
