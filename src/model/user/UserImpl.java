@@ -19,13 +19,11 @@ import model.admin.products.Object1;
 import model.admin.products.Object2;
 import model.admin.products.Season;
 import model.admin.products.Skipass;
-import model.user.interfaces.LoginUser;
-import model.user.interfaces.ShoppingCart;
-import model.user.interfaces.Account;
+import model.user.interfaces.User;
 /**
  * 
  */
-public class UserImpl extends Demo implements Account, ShoppingCart, LoginUser {
+public class UserImpl extends Demo implements User {
 
     //CARRELLO
     private final Map<Integer, Operation> cart = new HashMap<>();
@@ -39,7 +37,7 @@ public class UserImpl extends Demo implements Account, ShoppingCart, LoginUser {
      */
     public static final int MONTHS = 12;
     /**
-     * String that repeats. 
+     * String that repeats.
      */
     public static final String QUANTITY = "Quantita' : ";
 
