@@ -8,14 +8,9 @@ import java.util.Optional;
 
 import model.admin.Demo;
 import model.admin.Pair;
-import model.operations.BuyOperation;
-import model.operations.InstructorOperation;
 import model.operations.Operation;
 import model.operations.OperationFactory;
 import model.operations.OperationFactoryImpl;
-import model.operations.RentOperation;
-import model.operations.SkipassOperation;
-import model.operations.StorageOperation;
 import model.admin.products.Instructor;
 import model.admin.products.Object1;
 import model.admin.products.Object2;
@@ -129,32 +124,27 @@ public class UserImpl extends Demo implements User {
     //CARRELLO
     @Override
     public void buyProduct(final int quantity, final Object1 obj) {
-        final Operation buy = new BuyOperation(obj, quantity);
-        cart.put(this.count, buy);
+        cart.put(this.count, OPFAC.createBuyOperation(obj, quantity));
         this.count++;
     }
     @Override
     public void rentProduct(final int quantity, final Object2 obj, final int duration, final Season season) {
-        final Operation rent = new RentOperation(obj, quantity, duration, season);
-        cart.put(this.count, rent);
+        cart.put(this.count, OPFAC.createRentOperation(obj, quantity, duration, season));
         this.count++;
     }
     @Override
     public void depositProduct(final int numObj, final int duration, final Object2 obj) {
-        final Operation storage = new StorageOperation(obj, numObj, duration);
-        cart.put(this.count, storage);
+        cart.put(this.count, OPFAC.createStorageOperation(obj, numObj, duration));
         this.count++;
     }
     @Override
     public void bookLesson(final int numStudents, final Season season, final Instructor instructor) {
-        final Operation lesson = new InstructorOperation(instructor, numStudents, season);
-        cart.put(this.count, lesson);
+        cart.put(this.count, OPFAC.createInstructorOperation(instructor, numStudents, season));
         this.count++;
     }
     @Override
     public void buySkiPass(final int quantity, final Skipass skipass, final Season season) {
-        final Operation pass = new SkipassOperation(skipass, quantity, season);
-        cart.put(this.count, pass);
+        cart.put(this.count, OPFAC.createSkipassOperation(skipass, quantity, season));
         this.count++;
     }
     @Override
