@@ -31,6 +31,7 @@ public class PanelRentImpl extends JPanel implements PanelRent {
     private static final int C2 = 205;
     private static final int C3 = 239;
     private static final int BOR = 20;
+    private static final int LAB = 30;
     /**
      * panel rent impl constructor.
      */
@@ -48,14 +49,15 @@ public class PanelRentImpl extends JPanel implements PanelRent {
         final Controller ci = Controller.getController();
         this.jbMap = new HashMap<>();
         final JLabel title = new JLabel("Scegli il prodotto che vuoi noleggiare");
-        title.setFont(new Font("Tahoma", Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / 25)));
+        title.setForeground(Color.RED);
+        title.setFont(new Font("Tahoma", Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / LAB)));
         pn.add(title);
 
         for (final Object2 obj : ci.getRentAndStorageObjects()) {
             final ImageIcon icon = new ImageIcon(getClass().getResource(obj.getImage()));
             final JButton bt = new JButton(icon);
             final JLabel jl = new JLabel(obj.getDescription());
-            final Image scaledImage = icon.getImage().getScaledInstance((int) (FrameSize.WIDTH.getValue() / 7), (int) (FrameSize.HEIGHT.getValue() / 5), Image.SCALE_DEFAULT);
+            final Image scaledImage = icon.getImage().getScaledInstance((int) (FrameSize.WIDTH.getValue() / 6), (int) (FrameSize.HEIGHT.getValue() / 4), Image.SCALE_DEFAULT);
             icon.setImage(scaledImage);
             this.jbMap.put(bt, obj);
             bt.setOpaque(false);
@@ -65,17 +67,23 @@ public class PanelRentImpl extends JPanel implements PanelRent {
             bt.add(jl);
             jl.setAlignmentY(JLabel.BOTTOM_ALIGNMENT);
         }
-        this.btnRetMenu = new JButton("Pagina precedente");
-        this.btnRetMenu.setFont(new Font("Tahoma", Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / 30)));
-        ps.add(btnRetMenu);
         final ImageIcon imgCart = new ImageIcon(getClass().getResource("/carrello.gif"));
         this.btnCart = new JButton(imgCart);
-        final Image scaledImage = imgCart.getImage().getScaledInstance((int) (FrameSize.WIDTH.getValue() / Dimension.W_C19.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()), Image.SCALE_DEFAULT);
+        final Image scaledImage = imgCart.getImage().getScaledInstance((int) (FrameSize.WIDTH.getValue() / 6), (int) (FrameSize.HEIGHT.getValue() / 4), Image.SCALE_DEFAULT);
         imgCart.setImage(scaledImage);
-        ps.add(btnCart);
+        pc.add(btnCart);
+        final JLabel labCart = new JLabel("Visualizza il carrello");
+        labCart.setAlignmentY(JLabel.BOTTOM_ALIGNMENT);
+        labCart.setForeground(Color.blue);
+        btnCart.add(labCart);
         btnCart.setOpaque(false);
         btnCart.setContentAreaFilled(false);
         btnCart.setBorderPainted(false);
+
+        this.btnRetMenu = new JButton("Pagina precedente");
+        this.btnRetMenu.setFont(new Font("Tahoma", Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / LAB)));
+        ps.add(btnRetMenu);
+
         final Color bluette = new Color(C1, C2, C3);
         this.setBackground(bluette);
         pn.setBackground(bluette);
