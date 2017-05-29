@@ -199,6 +199,14 @@ public final class AdminImpl extends Demo implements Admin {
         }
     }
     @Override
+    public Pair<String, String> getCartOperationGain(final Integer operation, final Map<Integer, Operation> cart) {
+        if (cart.containsKey(operation)) {
+            return this.round(cart.get(operation).getGain());
+        } else {
+            throw new IllegalArgumentException();
+        }
+    }
+    @Override
     public Pair<String, String> getTotalGain() {
         double gain1 = 0.00, gain2 = 0.00;
         for (final Integer oper : this.getAllOperations()) {
