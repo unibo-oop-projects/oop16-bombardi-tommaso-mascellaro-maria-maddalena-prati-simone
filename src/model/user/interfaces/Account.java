@@ -28,6 +28,10 @@ public interface Account {
      * @return the map of users registered
      */
     Map<Pair<String, String>, Pair<String, String>> getUsers();
+    /**
+     * reset the users map and initialize it to demo status.
+     */
+    void resetUsers();
 
     //PAYMENT
     /**
