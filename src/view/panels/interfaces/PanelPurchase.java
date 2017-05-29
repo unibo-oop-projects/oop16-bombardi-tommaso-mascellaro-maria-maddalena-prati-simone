@@ -1,24 +1,13 @@
 package view.panels.interfaces;
 
 import javax.swing.JButton;
-import javax.swing.JPanel;
 import javax.swing.JTextField;
 /**
  * 
  * panel purchase interface.
  *
  */
-public interface PanelPurchase {
-    /**
-     * 
-     * @return panel purchase
-     */
-    JPanel getPanelPurchase();
-    /**
-     * 
-     * @return button for the previous panel
-     */
-    JButton getBtnPrev();
+public interface PanelPurchase extends Panel {
     /**
      * 
      * @return button login

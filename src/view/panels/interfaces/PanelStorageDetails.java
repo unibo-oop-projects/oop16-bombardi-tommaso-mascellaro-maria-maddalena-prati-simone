@@ -1,7 +1,6 @@
 package view.panels.interfaces;
 
 import javax.swing.JButton;
-import javax.swing.JPanel;
 
 import model.admin.products.Object2;
 /**
@@ -9,17 +8,7 @@ import model.admin.products.Object2;
  * panel storage interface.
  *
  */
-public interface PanelStorageDetails {
-    /**
-     * 
-     * @return panel storage details
-     */
-    JPanel getPanelStorageDetails();
-    /**
-     * 
-     * @return button for previous panel
-     */
-    JButton getBtnPrev();
+public interface PanelStorageDetails extends Panel {
     /**
      * 
      * @return button for panel cart

@@ -1,7 +1,6 @@
 package view.panels.interfaces;
 
 import javax.swing.JButton;
-import javax.swing.JPanel;
 
 import model.admin.Pair;
 /**
@@ -9,17 +8,7 @@ import model.admin.Pair;
  * panel administrator one interface.
  *
  */
-public interface PanelAdminOne {
-    /**
-     * 
-     * @return panelAdminOne
-     */
-    JPanel getPanelAdminOne();
-    /**
-     * 
-     * @return button for the previous panel 
-     */
-    JButton getBtnPrev();
+public interface PanelAdminOne extends Panel {
     /**
      * 
      * @return button for the all operation table

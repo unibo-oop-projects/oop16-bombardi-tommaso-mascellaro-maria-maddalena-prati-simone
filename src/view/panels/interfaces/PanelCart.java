@@ -1,7 +1,6 @@
 package view.panels.interfaces;
 
 import javax.swing.JButton;
-import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import model.admin.Pair;
@@ -10,18 +9,7 @@ import model.admin.Pair;
  * panel cart interface.
  *
  */
-public interface PanelCart {
-
-    /**
-     * 
-     * @return panel cart
-     */
-    JPanel getPanelCart();
-    /**
-     * 
-     * @return button for the previous panel
-     */
-    JButton getBtnPrev();
+public interface PanelCart extends Panel {
     /**
      * 
      * @return button for finish operation

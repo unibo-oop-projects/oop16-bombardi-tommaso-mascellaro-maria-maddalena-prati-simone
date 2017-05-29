@@ -1,23 +1,12 @@
 package view.panels.interfaces;
 
 import javax.swing.JButton;
-import javax.swing.JPanel;
 /**
  * 
  * panel user one interface.
  *
  */
-public interface PanelUserOne {
-    /**
-     * 
-     * @return panel user one
-     */
-    JPanel getPanelUserOne();
-    /**
-     * 
-     * @return button for previous panel
-     */
-    JButton getBtnPrev();
+public interface PanelUserOne  extends Panel {
     /**
      * 
      * @return button for panel skipass

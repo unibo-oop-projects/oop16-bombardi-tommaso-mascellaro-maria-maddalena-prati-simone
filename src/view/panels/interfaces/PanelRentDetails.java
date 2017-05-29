@@ -1,7 +1,6 @@
 package view.panels.interfaces;
 
 import javax.swing.JButton;
-import javax.swing.JPanel;
 
 import model.admin.products.Object2;
 /**
@@ -9,17 +8,7 @@ import model.admin.products.Object2;
  * panel rent details interface.
  *
  */
-public interface PanelRentDetails {
-    /**
-     * 
-     * @return panel rent details
-     */
-    JPanel getPanelRentDetails();
-    /**
-     * 
-     * @return button for the previous panel
-     */
-    JButton getBtnPrev();
+public interface PanelRentDetails  extends Panel {
     /**
      * 
      * @return button for the panel cart

@@ -3,25 +3,13 @@ package view.panels.interfaces;
 import java.util.Map;
 
 import javax.swing.JButton;
-import javax.swing.JPanel;
-
 import model.admin.products.Object2;
 /**
  * 
  *panel rent interface.
  *
  */
-public interface PanelRent {
-    /**
-     * 
-     * @return panel rent
-     */
-    JPanel getPanelRent();
-    /**
-     * 
-     * @return button for the previous panel
-     */
-    JButton getBtnPrev();
+public interface PanelRent extends Panel {
     /**
      * 
      * @return button for panel cart

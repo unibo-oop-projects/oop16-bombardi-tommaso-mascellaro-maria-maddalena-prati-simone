@@ -1,7 +1,6 @@
 package view.panels.interfaces;
 
 import javax.swing.JButton;
-import javax.swing.JPanel;
 
 import model.admin.products.Object1;
 /**
@@ -9,17 +8,7 @@ import model.admin.products.Object1;
  * panel by details interface.
  *
  */
-public interface PanelBuyDetails {
-    /**
-     * 
-     * @return panel whit details of buy
-     */
-    JPanel getPanelBuyDetails();
-    /**
-     * 
-     * @return button for the previous panel
-     */
-    JButton getBtnPrev();
+public interface PanelBuyDetails extends Panel {
     /**
      * 
      * @return button for the panel cart

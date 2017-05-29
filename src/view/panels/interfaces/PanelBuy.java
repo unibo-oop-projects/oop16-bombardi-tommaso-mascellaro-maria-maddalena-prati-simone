@@ -3,7 +3,6 @@ package view.panels.interfaces;
 import java.util.Map;
 
 import javax.swing.JButton;
-import javax.swing.JPanel;
 
 import model.admin.products.Object1;
 /**
@@ -11,17 +10,7 @@ import model.admin.products.Object1;
  * panel buy interface.
  *
  */
-public interface PanelBuy {
-    /**
-     * 
-     * @return panelBuy
-     */
-    JPanel getPanelBuy();
-    /**
-     * 
-     * @return button for the previous panel
-     */
-    JButton getBtnPrev();
+public interface PanelBuy extends Panel {
     /**
      * 
      * @return button for the panel cart

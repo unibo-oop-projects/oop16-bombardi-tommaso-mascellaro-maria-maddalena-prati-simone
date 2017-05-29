@@ -1,8 +1,5 @@
 package view.panels.interfaces;
 
-import javax.swing.JButton;
-import javax.swing.JPanel;
-
 import model.admin.Pair;
 
 /**
@@ -10,7 +7,7 @@ import model.admin.Pair;
  * panel table interface.
  *
  */
-public interface PanelTable {
+public interface PanelTable extends Panel {
     /**
      * 
      * @param oper
@@ -27,14 +24,4 @@ public interface PanelTable {
      * delete table.
      */
     void deleteTable();
-    /**
-     * 
-     * @return panel table
-     */
-    JPanel getPanelTable();
-    /**
-     * 
-     * @return button for previous panel
-     */
-    JButton getBtnPrev();
 }
