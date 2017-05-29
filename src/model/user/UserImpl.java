@@ -103,6 +103,11 @@ public class UserImpl extends Demo implements Account, ShoppingCart, LoginUser {
     public Map<Pair<String, String>, Pair<String, String>> getUsers() {
         return users;
     }
+    @Override
+    public void resetUsers() {
+        this.users.clear();
+        this.users.putAll(super.demoUsers());
+    }
 
     //UTENTE
     @Override
