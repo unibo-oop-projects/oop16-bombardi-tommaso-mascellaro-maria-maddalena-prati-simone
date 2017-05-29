@@ -16,13 +16,13 @@ import javax.swing.JPanel;
 
 import controller.Controller;
 import model.admin.products.RentObject;
-import view.panels.interfaces.PanelRent;
+import view.panels.interfaces.PanelRentStorage;
 /**
  * 
  * panel rent impl class.
  *
  */
-public class PanelRentImpl extends JPanel implements PanelRent {
+public class PanelRentImpl extends JPanel implements PanelRentStorage {
     private static final long serialVersionUID = 1L;
     private final JButton btnRetMenu;
     private final JButton btnCart;
