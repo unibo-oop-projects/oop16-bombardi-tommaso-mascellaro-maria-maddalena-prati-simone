@@ -24,7 +24,7 @@ import model.operations.OperationFactoryImpl;
  */
 public final class AdminImpl extends Demo implements Admin {
 
-    private static final OperationFactory OP = new OperationFactoryImpl();
+    private static final OperationFactory OP = OperationFactoryImpl.getOperationFactory();
     private static final Admin SINGLETON = new AdminImpl();
     private final Map<Pair<String, String>, Pair<String, String>> admins = new HashMap<>(this.demoAdmins());
     private final Map<Integer, Pair<String, Operation>> operations = new HashMap<>(this.demoOperations());

@@ -21,7 +21,7 @@ public class Demo {
     private static final String USER2 = "laura90";
     private static final String USER3 = "mario78";
     private static final String USER4 = "robi85";
-    private static final OperationFactory OP = new OperationFactoryImpl();
+    private static final OperationFactory OP = OperationFactoryImpl.getOperationFactory();
 
     /**
      * Get demo administrators.
