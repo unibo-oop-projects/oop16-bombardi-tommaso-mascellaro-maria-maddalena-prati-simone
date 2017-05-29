@@ -9,7 +9,7 @@ import model.admin.products.RentObject;
  *panel rent interface.
  *
  */
-public interface PanelRent extends Panel {
+public interface PanelRentStorage extends Panel {
     /**
      * 
      * @return button for panel cart
