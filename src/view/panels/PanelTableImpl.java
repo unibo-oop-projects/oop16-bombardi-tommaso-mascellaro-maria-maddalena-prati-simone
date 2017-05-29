@@ -71,7 +71,7 @@ public class PanelTableImpl extends JPanel implements PanelTable {
         this.count = 0;
     }
     @Override
-    public JPanel getPanelTable() {
+    public JPanel getPanel() {
         return this;
     }
     @Override

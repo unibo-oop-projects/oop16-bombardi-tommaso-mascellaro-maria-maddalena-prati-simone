@@ -79,7 +79,7 @@ public class PanelUserOneImpl extends JPanel implements PanelUserOne {
     }
 
     @Override
-    public JPanel getPanelUserOne() {
+    public JPanel getPanel() {
         return this;
     }
     @Override

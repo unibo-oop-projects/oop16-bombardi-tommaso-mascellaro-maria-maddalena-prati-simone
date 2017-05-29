@@ -190,7 +190,7 @@ public class PanelStorageDetailsImpl extends JPanel implements PanelStorageDetai
         return this.btnCart;
     }
     @Override
-    public JPanel getPanelStorageDetails() {
+    public JPanel getPanel() {
         return this;
     }
 }

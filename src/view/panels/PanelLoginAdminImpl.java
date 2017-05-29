@@ -90,7 +90,7 @@ public class PanelLoginAdminImpl extends JPanel implements PanelLoginAdmin {
         this.setVisible(false);
     }
     @Override
-    public JPanel getLoginAdminPanel() {
+    public JPanel getPanel() {
         return this;
     }
     @Override

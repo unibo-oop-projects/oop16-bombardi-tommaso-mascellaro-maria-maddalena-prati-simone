@@ -171,7 +171,7 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
         this.setVisible(false);
     }
     @Override
-    public JPanel getPanelInstructor() {
+    public JPanel getPanel() {
         return this;
     }
     @Override

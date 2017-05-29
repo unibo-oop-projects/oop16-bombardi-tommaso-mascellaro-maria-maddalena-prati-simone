@@ -215,7 +215,7 @@ public class PanelRentDetailsImpl extends JPanel implements PanelRentDetails {
         this.obj = Optional.empty();
     }
     @Override
-    public JPanel getPanelRentDetails() {
+    public JPanel getPanel() {
         return this;
     }
     @Override

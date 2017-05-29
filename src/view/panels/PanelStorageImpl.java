@@ -93,7 +93,7 @@ public class PanelStorageImpl extends JPanel implements PanelStorage {
         this.setVisible(false);
     }
     @Override
-    public JPanel getPanelStorage() {
+    public JPanel getPanel() {
         return this;
     }
     @Override

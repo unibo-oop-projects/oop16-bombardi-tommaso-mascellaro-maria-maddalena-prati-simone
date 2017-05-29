@@ -120,7 +120,7 @@ public class PanelAdminOneImpl extends JPanel implements PanelAdminOne {
         this.labNameAmm.setText("Benvenuto " + name);
     }
     @Override
-    public JPanel getPanelAdminOne() {
+    public JPanel getPanel() {
         return this;
     }
 

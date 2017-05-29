@@ -165,7 +165,7 @@ public class PanelSkipassImpl extends JPanel implements PanelSkipass {
         this.setVisible(false);
     }
     @Override
-    public JPanel getPanelSkipass() {
+    public JPanel getPanel() {
         return this;
     }
     @Override

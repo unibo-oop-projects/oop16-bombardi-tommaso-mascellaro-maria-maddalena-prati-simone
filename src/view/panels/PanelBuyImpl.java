@@ -88,7 +88,7 @@ public class PanelBuyImpl extends JPanel implements PanelBuy {
         this.setVisible(false);
     }
     @Override
-    public JPanel getPanelBuy() {
+    public JPanel getPanel() {
         return this;
     }
     @Override

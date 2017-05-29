@@ -211,7 +211,7 @@ public class PanelPurchaseImpl extends JPanel implements PanelPurchase {
 
     }
     @Override
-    public JPanel getPanelPurchase() {
+    public JPanel getPanel() {
         return this;
     }
     @Override

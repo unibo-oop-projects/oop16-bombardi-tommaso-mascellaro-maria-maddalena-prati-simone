@@ -191,7 +191,7 @@ public class PanelBuyDetailsImpl extends JPanel implements PanelBuyDetails {
         this.obj = Optional.empty();
     }
     @Override
-    public JPanel getPanelBuyDetails() {
+    public JPanel getPanel() {
         return this;
     }
     @Override

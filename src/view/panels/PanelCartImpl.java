@@ -159,7 +159,7 @@ public class PanelCartImpl extends JPanel implements PanelCart {
         this.labPrice.setText(price + " Euro");
     }
     @Override
-    public JPanel getPanelCart() {
+    public JPanel getPanel() {
         return this;
     }
     @Override

@@ -92,7 +92,7 @@ public class PanelRentImpl extends JPanel implements PanelRent {
         this.setVisible(false);
     }
     @Override
-    public JPanel getPanelRent() {
+    public JPanel getPanel() {
         return this;
     }
 
