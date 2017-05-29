@@ -6,7 +6,7 @@ import model.admin.Pair;
 /**
  * 
  */
-public interface LoginUser {
+public interface User extends Account, ShoppingCart {
     //USER LOGIN
     /**
      * register a new user.
