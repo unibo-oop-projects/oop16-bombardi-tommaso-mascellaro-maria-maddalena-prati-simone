@@ -24,7 +24,7 @@ public class Utilities implements Check, Save {
     private static final int MAX_DAYS = 20;
     private static final int MAX_STUDENTS = 4;
     private static final int MIN_NAME_LETTERS = 3;
-    private static final int MAX_NAME_LETTERS = 20;
+    private static final int MAX_NAME_LETTERS = 40;
     private static final int MIN_USER_LETTERS = 5;
     private static final int MAX_USER_LETTERS = 8;
     private static final int CARD_NUMBER_LENGTH = 16;
