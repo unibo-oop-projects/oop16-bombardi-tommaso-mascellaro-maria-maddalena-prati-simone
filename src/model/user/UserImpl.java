@@ -20,7 +20,7 @@ import model.user.interfaces.User;
 /**
  * Class model User, using SINGLETON pattern.
  */
-public class UserImpl extends Demo implements User {
+public final class UserImpl extends Demo implements User {
 
     /**
      * singleton pattern.
@@ -46,9 +46,16 @@ public class UserImpl extends Demo implements User {
     /**
      * initialize users map with demo users.
      */
-    public UserImpl() {
+    private UserImpl() {
         super();
         this.users = super.demoUsers();
+    }
+    /**
+     * Get an instance of model user class.
+     * @return the only one instance of user model
+     */
+    public static synchronized User getModelUser() {
+        return SINGLETON;
     }
 
     //LOGIN UTENTE
