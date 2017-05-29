@@ -68,12 +68,24 @@ public interface Management {
      * Get operation gain.
      * 
      * @param operation
-     *              key of the operation
+     *              key of the operation in done operations map
      * @return a pair with operation's proceeds and operation's gain
      * @throws IllegalArgumentException
      *              if the key doesn't match any operation done in the store
      */
     Pair<String, String> getOperationGain(Integer operation) throws IllegalArgumentException;
+    /**
+     * Get cart operation gain.
+     * 
+     * @param operation
+     *              key of the operation in cart operations map
+     * @param cart
+     *              map of all the cart operations
+     * @return a pair with operation's proceeds and operation's gain
+     * @throws IllegalArgumentException
+     *              if the key doesn't match any operation in the cart
+     */
+    Pair<String, String> getCartOperationGain(Integer operation, Map<Integer, Operation> cart) throws IllegalArgumentException;
     /**
      * Get total gain.
      * 
