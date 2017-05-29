@@ -34,14 +34,11 @@ import view.panels.interfaces.PanelBase;
 import view.panels.interfaces.PanelBuy;
 import view.panels.interfaces.PanelBuyDetails;
 import view.panels.interfaces.PanelCart;
-import view.panels.interfaces.PanelInstructor;
 import view.panels.interfaces.PanelLoginAdmin;
 import view.panels.interfaces.PanelPurchase;
-import view.panels.interfaces.PanelRent;
-import view.panels.interfaces.PanelRentDetails;
-import view.panels.interfaces.PanelSkipass;
-import view.panels.interfaces.PanelStorage;
-import view.panels.interfaces.PanelStorageDetails;
+import view.panels.interfaces.PanelRentStorage;
+import view.panels.interfaces.PanelRentStorageDetails;
+import view.panels.interfaces.PanelSkipassInstructor;
 import view.panels.interfaces.PanelTable;
 import view.panels.interfaces.PanelUserOne;
 
@@ -55,18 +52,18 @@ public class SkiCenterGUI extends JFrame {
     private final PanelBase panelBasicObj;
     private final PanelLoginAdmin panelLoginAdminObj;
     private final PanelUserOne panelUserOneObj;
-    private final PanelSkipass panelSkipassObj;
+    private final PanelSkipassInstructor panelSkipassObj;
     private final PanelAdminOne panelAdminOneObj;
     private final PanelBuy panelBuyObj;
-    private final PanelRent panelRentObj;
-    private final PanelInstructor panelInstructorObj;
-    private final PanelStorage panelStorageObj;
+    private final PanelRentStorage panelRentObj;
+    private final PanelSkipassInstructor panelInstructorObj;
+    private final PanelRentStorage panelStorageObj;
     private final PanelTable panelTableObj;
     private final PanelCart panelCartObj;
     private final PanelPurchase panelPurchaseObj;
     private final PanelBuyDetails panelBuyDetailsObj;
-    private final PanelRentDetails panelRentDetailsObj;
-    private final PanelStorageDetails panelStorageDetailsObj;
+    private final PanelRentStorageDetails panelRentDetailsObj;
+    private final PanelRentStorageDetails panelStorageDetailsObj;
     //CAMBIA PANNELLI rp PANNELLO DA RIMUOVERE, ap DA AGGIUNGERE
     private void switchPanel(final JPanel rp, final JPanel ap) {
         panelBasicObj.getPanelBase().remove(rp);
