@@ -74,14 +74,17 @@ public class PanelPurchaseImpl extends JPanel implements PanelPurchase {
         pan3.setLayout(new GridLayout(8, 2));
         final TitledBorder titleBorder = new TitledBorder(new LineBorder(Color.BLACK), "Sei già registrato? Accedi");
         titleBorder.setTitleJustification(TitledBorder.CENTER);
+        titleBorder.setTitleColor(Color.RED);
         titleBorder.setTitleFont(new Font(Font.SANS_SERIF, Font.BOLD, FONT_LAB));
         pan1.setBorder(titleBorder);
         final TitledBorder titleBorder2 = new TitledBorder(new LineBorder(Color.BLACK), "Nuovo utente? Registrati ora");
+        titleBorder2.setTitleColor(Color.RED);
         titleBorder2.setTitleJustification(TitledBorder.CENTER);
         titleBorder2.setTitleFont(new Font(Font.SANS_SERIF, Font.BOLD, FONT_LAB));
         pan2.setBorder(titleBorder2);
         final TitledBorder titleBorder3 = new TitledBorder(new LineBorder(Color.BLACK), "Procedi con il pagamento");
         titleBorder3.setTitleJustification(TitledBorder.CENTER);
+        titleBorder3.setTitleColor(Color.RED);
         titleBorder3.setTitleFont(new Font(Font.SANS_SERIF, Font.BOLD, FONT_LAB));
         pan3.setBorder(titleBorder3);
 
@@ -132,6 +135,8 @@ public class PanelPurchaseImpl extends JPanel implements PanelPurchase {
 
         final JLabel lab = new JLabel("Attenzione: per accedere devi inserire");
         final JLabel lab1 = new JLabel("username e password da 5 a 8 caratteri");
+        lab.setForeground(Color.blue);
+        lab1.setForeground(Color.blue);
         pan1.add(lab);
         pan1.add(lab1);
 
