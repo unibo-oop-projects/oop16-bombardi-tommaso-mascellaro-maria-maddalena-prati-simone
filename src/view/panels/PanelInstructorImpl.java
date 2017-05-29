@@ -1,9 +1,12 @@
 package view.panels;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Font;
+import java.awt.GridLayout;
 import java.awt.Image;
 
+import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -32,6 +35,9 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
     private static final int C1 = 171;
     private static final int C2 = 205;
     private static final int C3 = 239;
+    private static final int BOR = 20;
+    private static final int LAB = 17;
+    private static final String MYFONT = "Tahoma";
 
     private void resetComp() {
         listSeason.setSelectedIndex(0);
@@ -46,42 +52,53 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
     public PanelInstructorImpl() {
         super();
         final Controller ci = Controller.getController();
+        this.setLayout(new BorderLayout());
+        this.setBorder(BorderFactory.createEmptyBorder(BOR, BOR, BOR, BOR));
+        final JPanel pn = new JPanel();
+        final JPanel pc = new JPanel();
+        final JPanel ps = new JPanel();
+        this.add(pn, BorderLayout.NORTH);
+        this.add(pc, BorderLayout.CENTER);
+        this.add(ps, BorderLayout.SOUTH);
+        pc.setLayout(new GridLayout(6, 2, 25, 25));
+
         //TITOLO
         final JLabel title = new JLabel("Scegli il maestro per la tua lezione di sci o snowboard");
-        title.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C22.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()), (int) (FrameSize.WIDTH.getValue()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
         title.setFont(new Font("Tahoma", Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB1.getDimension())));
-        this.add(title);
+        title.setForeground(Color.RED);
+        pn.add(title);
         //ORARI LEZIONI
+        final JLabel emp = new JLabel("");
+        pc.add(emp);
+        final JLabel emp1 = new JLabel("");
+        pc.add(emp1);
         final JLabel hours = new JLabel("Scegli il tipo di lezione");
-        hours.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C16.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C18.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        this.add(hours);
+        hours.setFont(new Font("Tahoma", Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / 35)));
+        pc.add(hours);
         this.listHours = new JComboBox<String>();
         for (final Instructor elem : ci.getInstructors()) {
             this.listHours.addItem(elem.getDescription());
         }
-        this.listHours.setBounds((int) (FrameSize.WIDTH.getValue() / 2), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C18.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        this.add(listHours);
+        pc.add(listHours);
         //STAGIONE
         final JLabel season = new JLabel("Scegli il periodo");
-        season.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C16.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C13.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        this.add(season);
+        season.setFont(new Font("Tahoma", Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / 35)));
+        pc.add(season);
         this.listSeason = new JComboBox<String>();
         for (final Season elem : ci.getSeasons()) {
             this.listSeason.addItem(elem.getPeriod());
         }
-        this.listSeason.setBounds((int) (FrameSize.WIDTH.getValue() / 2), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C13.getDimension()), FrameSize.WIDTH.getValue() / 4, (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        this.add(listSeason);
+        pc.add(listSeason);
         //NUMERO PARTECIPANTI
         final JLabel person = new JLabel("Numero di partecipanti (1-4)");
-        person.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C16.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C8.getDimension()), FrameSize.WIDTH.getValue() / 4, (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        this.add(person);
+        person.setFont(new Font("Tahoma", Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / 35)));
+        pc.add(person);
         this.numPerson = new JTextField("1");
-        this.numPerson.setBounds((int) (FrameSize.WIDTH.getValue() / 2), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C8.getDimension()), FrameSize.WIDTH.getValue() / 4, (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        this.add(numPerson);
+        pc.add(numPerson);
         //AGGIUNGI AL CARRELLO
         final JButton btnAddCart = new JButton("Aggiungi al carrello");
-        btnAddCart.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C21.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C14.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
-        add(btnAddCart);
+        btnAddCart.setFont(new Font(MYFONT, Font.PLAIN, LAB));
+        ps.add(btnAddCart);
         btnAddCart.addActionListener(e-> {
             final Instructor ore = ci.getInstructor(this.listHours.getSelectedItem().toString()).get();
             final Season s = ci.getSeason(this.listSeason.getSelectedItem().toString()).get();
@@ -94,14 +111,15 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
             resetComp();
         });
         //PREZZO
+        final JLabel emp2 = new JLabel("");
+        pc.add(emp2);
         this.labPrice = new JLabel();
-        this.labPrice.setBounds((int) (FrameSize.WIDTH.getValue() / 2), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C7.getDimension()), FrameSize.WIDTH.getValue() / 2, (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
         this.labPrice.setFont(new Font("Tahoma", Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB1.getDimension())));
-        this.add(labPrice);
+        pc.add(labPrice);
         //BOTTONE CALCOLA PREZZO
         final JButton btnPrice = new JButton("Calcola prezzo");
-        btnPrice.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C11.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C14.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
-        this.add(btnPrice);
+        btnPrice.setFont(new Font(MYFONT, Font.PLAIN, LAB));
+        ps.add(btnPrice);
         btnPrice.addActionListener(e-> {
                 boolean exc = false;
                 String price = null;
@@ -121,8 +139,8 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
         });
         //BOTTONE RITORNA AL MENU
         this.btnRetMenu = new JButton("Pagina precedente");
-        this.btnRetMenu.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C6.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C14.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
-        this.add(btnRetMenu);
+        this.btnRetMenu.setFont(new Font(MYFONT, Font.PLAIN, LAB));
+        ps.add(btnRetMenu);
         this.btnRetMenu.addActionListener(e-> {
                 resetComp();
         });
@@ -131,15 +149,19 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
         this.btnCart = new JButton(imgCart);
         final Image scaledImage = imgCart.getImage().getScaledInstance((int) (FrameSize.WIDTH.getValue() / Dimension.W_C19.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()), Image.SCALE_DEFAULT);
         imgCart.setImage(scaledImage);
-        this.btnCart.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C1.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C19.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
-        this.add(btnCart);
+        ps.add(btnCart);
+        btnCart.setOpaque(false);
+        btnCart.setContentAreaFilled(false);
+        btnCart.setBorderPainted(false);
         this.btnCart.addActionListener(e-> {
                 resetComp();
         });
         //SFONDO
         final Color bluette = new Color(C1, C2, C3);
         this.setBackground(bluette);
-        this.setLayout(null);
+        pn.setBackground(bluette);
+        ps.setBackground(bluette);
+        pc.setBackground(bluette);
         this.setVisible(false);
     }
     @Override
