@@ -104,7 +104,7 @@ public class PanelRentDetailsImpl extends JPanel implements PanelRentDetails {
         ps.add(btnAddCart);
         btnAddCart.addActionListener(e-> {
             try {
-                ci.addRentObject(this.obj.get(), this.quantity.getText(), this.days.getText(), ci.getSeason(this.comboSeason.getSelectedItem().toString()).get());
+                ci.addRent(this.obj.get(), this.quantity.getText(), this.days.getText(), ci.getSeason(this.comboSeason.getSelectedItem().toString()).get());
                 JOptionPane.showMessageDialog(null, "Prodotto aggiunto al carrello");
             } catch (IllegalArgumentException exc) {
                 JOptionPane.showMessageDialog(null, "Il numero di oggetti deve essere compreso tra 1 e 10 e il numero di giorni tra 1 e 20");

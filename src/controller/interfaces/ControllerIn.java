@@ -49,7 +49,7 @@ public interface ControllerIn {
 
 
     /**
-     * Add buy object.
+     * Add buy object to cart.
      * 
      * @param obj
      *              enum value which represents the object
@@ -58,9 +58,9 @@ public interface ControllerIn {
      * @throws IllegalArgumentException
      *              if the string which represents the number of objects is not valid
      */
-    void addBuyObject(BuyObject obj, String numObj) throws IllegalArgumentException; 
+    void addBuy(BuyObject obj, String numObj) throws IllegalArgumentException; 
     /**
-     * Add rent object.
+     * Add rent object to cart.
      * 
      * @param obj
     *              enum value which represents the object
@@ -73,9 +73,9 @@ public interface ControllerIn {
      * @throws IllegalArgumentException
     *              if the string which represents the number of objects and the one which represents the number of days aren't both valid
      */
-    void addRentObject(RentObject obj, String numObj, String numDays, Season season) throws IllegalArgumentException;
+    void addRent(RentObject obj, String numObj, String numDays, Season season) throws IllegalArgumentException;
     /**
-     * Add instructor's lesson.
+     * Add instructor's lesson to cart.
      * 
      * @param type
      *              enum value which represents the instructor's lesson
@@ -88,7 +88,7 @@ public interface ControllerIn {
      */
     void addInstructor(Instructor type, String numStudents, Season season) throws IllegalArgumentException;
     /**
-     * Add skipass.
+     * Add skipass to cart.
      * 
      * @param type
      *              enum value which represents the skipass
@@ -101,7 +101,7 @@ public interface ControllerIn {
      */
     void addSkipass(Skipass type, String numObj, Season season) throws IllegalArgumentException;
     /**
-     * Add storage object.
+     * Add storage object to cart.
      * 
      * @param obj
      *              enum value which represents the object

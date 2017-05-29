@@ -80,10 +80,10 @@ public class Test {
         final Controller ci = Controller.getController();
 
         //buy an object
-        ci.addBuyObject(BuyObject.GLOVES, "5");
+        ci.addBuy(BuyObject.GLOVES, "5");
         //test buyObject checks
         try {
-            ci.addBuyObject(BuyObject.GLOVES, "11");
+            ci.addBuy(BuyObject.GLOVES, "11");
             fail("cannot buy more then 10 objects together");
         } catch (IllegalArgumentException e) {
             assertTrue(e.getClass().equals(IllegalArgumentException.class));
@@ -93,12 +93,12 @@ public class Test {
         assertEquals(ci.getCartPrice(), "99,50");
 
         //rent an object
-        ci.addRentObject(RentObject.SKIS, "3", "1", Season.MID_SEASON);
+        ci.addRent(RentObject.SKIS, "3", "1", Season.MID_SEASON);
         //test rentObject checks
         try {
-            ci.addRentObject(RentObject.SKIS, "11", "4", Season.MID_SEASON);
+            ci.addRent(RentObject.SKIS, "11", "4", Season.MID_SEASON);
             fail("cannot rent more then 10 objects together");
-            ci.addRentObject(RentObject.SKIS, "3", "21", Season.MID_SEASON);
+            ci.addRent(RentObject.SKIS, "3", "21", Season.MID_SEASON);
             fail("cannot rent for more than 20 days");
         } catch (IllegalArgumentException e) {
             assertTrue(e.getClass().equals(IllegalArgumentException.class));

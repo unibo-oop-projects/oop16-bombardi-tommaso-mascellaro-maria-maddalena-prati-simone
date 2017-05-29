@@ -203,7 +203,7 @@ public final class Controller extends Utilities implements ControllerIn, Control
 
 
     @Override
-    public void addBuyObject(final BuyObject obj, final String numObj) {
+    public void addBuy(final BuyObject obj, final String numObj) {
         if (this.checkObjects(numObj).isPresent()) {
             MU.buyProduct(this.checkObjects(numObj).get(), obj);
         } else {
@@ -211,7 +211,7 @@ public final class Controller extends Utilities implements ControllerIn, Control
         }
     }
     @Override
-    public void addRentObject(final RentObject obj, final String numObj, final String numDays, final Season season) {
+    public void addRent(final RentObject obj, final String numObj, final String numDays, final Season season) {
         if (this.checkObjects(numObj).isPresent() && this.checkDays(numDays).isPresent()) {
             MU.rentProduct(this.checkObjects(numObj).get(), obj, this.checkDays(numDays).get(), season);
         } else {

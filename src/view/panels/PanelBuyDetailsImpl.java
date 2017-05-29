@@ -115,7 +115,7 @@ public class PanelBuyDetailsImpl extends JPanel implements PanelBuyDetails {
         //AGGIUNGI AL CARRELLO
         btnAddCart.addActionListener(e-> {
             try {
-                ci.addBuyObject(this.obj.get(), this.quantity.getText());
+                ci.addBuy(this.obj.get(), this.quantity.getText());
                 JOptionPane.showMessageDialog(null, "Prodotto aggiunto al carrello");
             } catch (IllegalArgumentException exc) {
                 JOptionPane.showMessageDialog(null, "Il numero di oggetti deve essere compreso tra 1 e 10");
