@@ -18,7 +18,6 @@ import model.admin.products.Season;
 import model.admin.products.Skipass;
 import model.operations.Operation;
 import model.user.UserImpl;
-import model.user.interfaces.User;
 
 /**
  * Class with controller implementation, designed using singleton pattern.
@@ -30,7 +29,7 @@ public final class Controller extends Utilities implements ControllerIn, Control
     private static final File FILE_USERS = new File(DIR + System.getProperty("file.separator") + "fileUsers.dat");
     private static final File FILE_OPERATIONS =  new File(DIR + System.getProperty("file.separator") + "fileOperations.dat");
     private static final Admin MA = AdminImpl.getModelAdmin();
-    private static final User MU = new UserImpl();
+    private static final UserImpl MU = new UserImpl();
     private static final Controller SINGLETON = new Controller();
 
     /**
@@ -248,8 +247,8 @@ public final class Controller extends Utilities implements ControllerIn, Control
 
 
     @Override
-    public Map<Integer, Pair<String, Pair<String, String>>> getCart() {
-        return MU.getCartDetails();
+    public Map<Integer, Operation> getCart() {
+        return MU.getCart();
     }
     @Override
     public String getCartPrice() {
@@ -351,6 +350,10 @@ public final class Controller extends Utilities implements ControllerIn, Control
     @Override
     public Pair<String, String> getOperationGain(final Integer operation) {
         return MA.getOperationGain(operation);
+    }
+    @Override
+    public Pair<String, String> getCartOperationGain(final Integer operation) {
+        return MA.getCartOperationGain(operation, MU.getCart());
     }
     @Override
     public Pair<String, String> getTotalGain() {
