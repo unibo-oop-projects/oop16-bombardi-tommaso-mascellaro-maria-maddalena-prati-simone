@@ -1,0 +1,98 @@
+package test.admin;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
+
+import java.util.Optional;
+
+import org.junit.Test;
+import controller.Controller;
+import model.admin.products.Instructor;
+import model.admin.products.Object1;
+import model.admin.products.Object2;
+import model.admin.products.Season;
+import model.admin.products.Skipass;
+
+/**
+ * Junit tests for store functions.
+ */
+public class StoreTest {
+
+    private static final Controller CON = Controller.getController();
+
+    /**
+     * Test sets with all available products. 
+     */
+    @Test
+    public void testProductsSet() {
+        //Check presence, order and size in buy objects returned set
+        assertTrue(CON.getBuyObjects().contains(Object1.SKI_POLES));
+        assertNotEquals(Object1.SNOW_PANTS, CON.getBuyObjects().iterator().next());
+        assertEquals(Object1.values().length, CON.getBuyObjects().size());
+        //Check presence, order and size in rent and storage objects returned set
+        assertTrue(CON.getRentAndStorageObjects().contains(Object2.SNOWBOARD));
+        assertEquals(Object2.HELMET, CON.getRentAndStorageObjects().iterator().next());
+        assertNotEquals(1, CON.getRentAndStorageObjects().size());
+        //Check presence, order and size in instructors returned set
+        assertTrue(CON.getInstructors().contains(Instructor.SNOWBOARD_2HOURS));
+        assertNotEquals(Instructor.SKI_3HOURS, CON.getInstructors().iterator().next());
+        assertNotEquals(0, CON.getInstructors().size());
+        //Check presence, order and size in skipass returned set
+        assertTrue(CON.getSkipass().contains(Skipass.FIVE_DAYS));
+        assertEquals(Skipass.HALF_DAY, CON.getSkipass().iterator().next());
+        assertEquals(Skipass.values().length, CON.getSkipass().size());
+        //Check presence, order and size in seasons returned set
+        assertTrue(CON.getSeasons().contains(Season.OFF_SEASON));
+        assertEquals(Season.HIGH_SEASON, CON.getSeasons().iterator().next());
+        assertNotEquals(2, CON.getSeasons().size());
+    }
+
+    /**
+     * Test functions that find product type.
+     */
+    @Test
+    public void testProductsSearch() {
+        //Check the optional returned by find instructor function
+        assertEquals(Optional.of(Instructor.SKI_3HOURS), CON.getInstructor("Maestro Di Sci (3 Ore)"));
+        assertEquals(Optional.empty(), CON.getInstructor("Maestro"));
+        //Check the optional returned by find skipass function
+        assertNotEquals(Optional.of(Skipass.TWO_DAYS), CON.getSkipass("Una Settimana"));
+        assertNotEquals(Optional.empty(), CON.getSkipass("Dieci Giorni"));
+        //Check the optional returned by find season function
+        assertEquals(Optional.of(Season.MID_SEASON), CON.getSeason("Febbraio-Marzo"));
+        assertNotEquals(Optional.of(Season.HIGH_SEASON), CON.getSeason("Alta Stagione"));
+    }
+
+    /**
+     * Test functions that return product price.
+     */
+    @Test
+    public void testProductsPrice() {
+        //Check buy price with wrong and correct inputs
+        try {
+            CON.getBuyPrice(Object1.GLOVES, "11");
+            fail("It's not possible to buy more than ten objects");
+        } catch (Exception e) {
+            assertTrue(e.getClass().equals(IllegalArgumentException.class));
+        }
+        assertEquals("219,80", CON.getBuyPrice(Object1.SNOWBOARD_BOOTS, "2"));
+        //Check buy price with wrong and correct inputs
+        try {
+            CON.getBuyPrice(Object1.GLOVES, "11");
+            fail("It's not possible to buy more than ten objects");
+        } catch (Exception e) {
+            assertTrue(e.getClass().equals(IllegalArgumentException.class));
+        }
+        assertEquals("219,80", CON.getBuyPrice(Object1.SNOWBOARD_BOOTS, "2"));
+        //Check buy price with wrong and correct inputs
+        try {
+            CON.getBuyPrice(Object1.GLOVES, "11");
+            fail("It's not possible to buy more than ten objects");
+        } catch (Exception e) {
+            assertTrue(e.getClass().equals(IllegalArgumentException.class));
+        }
+        assertEquals("219,80", CON.getBuyPrice(Object1.SNOWBOARD_BOOTS, "2"));
+    }
+}
