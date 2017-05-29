@@ -142,7 +142,7 @@ public class PanelCartImpl extends JPanel implements PanelCart {
         return this;
     }
     @Override
-    public JButton getBtnRetMenu() {
+    public JButton getBtnPrev() {
         return this.btnRetMenu;
     }
     @Override

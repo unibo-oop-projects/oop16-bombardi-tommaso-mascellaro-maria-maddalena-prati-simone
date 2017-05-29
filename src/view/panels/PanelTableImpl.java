@@ -72,7 +72,7 @@ public class PanelTableImpl extends JPanel implements PanelTable {
         return this;
     }
     @Override
-    public JButton getBtnRetMenu() {
+    public JButton getBtnPrev() {
         return this.btnRetMenu;
     }
 }

@@ -18,7 +18,7 @@ public interface PanelPurchase {
      * 
      * @return button for the previous panel
      */
-    JButton getBtnRetMenu();
+    JButton getBtnPrev();
     /**
      * 
      * @return button login

@@ -17,7 +17,7 @@ public interface PanelUserOne {
      * 
      * @return button for previous panel
      */
-    JButton getBtnTornaMenu();
+    JButton getBtnPrev();
     /**
      * 
      * @return button for panel skipass

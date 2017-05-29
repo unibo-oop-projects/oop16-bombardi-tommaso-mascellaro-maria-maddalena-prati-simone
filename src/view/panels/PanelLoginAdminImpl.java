@@ -89,7 +89,7 @@ public class PanelLoginAdminImpl extends JPanel implements PanelLoginAdmin {
         return this.login;
     }
     @Override
-    public JButton getBtnReturnMenu() {
+    public JButton getBtnPrev() {
         return this.btnReturnMenu;
     }
 

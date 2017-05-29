@@ -69,7 +69,7 @@ public class PanelUserOneImpl extends JPanel implements PanelUserOne {
         return this;
     }
     @Override
-    public JButton getBtnTornaMenu() {
+    public JButton getBtnPrev() {
         return this.btnTornaMenu;
     }
     @Override

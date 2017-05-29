@@ -33,5 +33,5 @@ public interface PanelLoginAdmin {
      * 
      * @return button for the previous panel
      */
-    JButton getBtnReturnMenu();
+    JButton getBtnPrev();
 }

@@ -36,5 +36,5 @@ public interface PanelTable {
      * 
      * @return button for previous panel
      */
-    JButton getBtnRetMenu();
+    JButton getBtnPrev();
 }
