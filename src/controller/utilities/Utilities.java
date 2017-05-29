@@ -8,16 +8,16 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.Optional;
 
-import controller.utilities.check.CheckGenerator;
-import controller.utilities.check.CheckGeneratorImpl;
-import controller.utilities.check.CheckGenerator.StringType;
+import controller.utilities.check.CheckFactory;
+import controller.utilities.check.CheckFactoryImpl;
+import controller.utilities.check.CheckString.CheckType;;
 
 /**
  * Class with utilities (check and save) implementation.
  */
 public class Utilities implements Check, Save {
 
-    private static final CheckGenerator CS = CheckGeneratorImpl.getCheckStrategy();
+    private static final CheckFactory CF = CheckFactoryImpl.getCheckFactory();
     private static final int MAX_OBJECTS = 10;
     private static final int MAX_DAYS = 20;
     private static final int MAX_STUDENTS = 4;
@@ -31,40 +31,40 @@ public class Utilities implements Check, Save {
 
     @Override
     public Optional<Integer> checkObjects(final String num) {
-        return CS.checkNumber(num, MAX_OBJECTS);
+        return CF.getCheckNum().check(num, MAX_OBJECTS);
     }
     @Override
     public Optional<Integer> checkDays(final String num) {
-        return CS.checkNumber(num, MAX_DAYS);
+        return CF.getCheckNum().check(num, MAX_DAYS);
     }
     @Override
     public Optional<Integer> checkStudents(final String num) {
-        return CS.checkNumber(num, MAX_STUDENTS);
+        return CF.getCheckNum().check(num, MAX_STUDENTS);
     }
     @Override
     public Optional<Integer> checkIndex(final String num) {
-        return CS.checkNumber(num, -1);
+        return CF.getCheckNum().check(num, -1);
     }
     @Override
     public Optional<String> checkName(final String str) {
-        return CS.checkString(StringType.NAME, str, MIN_NAME_LETTERS, MAX_NAME_LETTERS);
+        return CF.getCheckStr().check(CheckType.NAME, str, MIN_NAME_LETTERS, MAX_NAME_LETTERS);
     }
     @Override
     public Optional<String> checkUsers(final String str) {
-        return CS.checkString(StringType.STRING, str, MIN_USER_LETTERS, MAX_USER_LETTERS);
+        return CF.getCheckStr().check(CheckType.STRING, str, MIN_USER_LETTERS, MAX_USER_LETTERS);
     }
     @Override
     public Optional<String> checkCardNumber(final String str) {
-        return CS.checkString(StringType.LENGTH, str, CARD_NUMBER_LENGTH, CARD_NUMBER_LENGTH);
+        return CF.getCheckStr().check(CheckType.LENGTH, str, CARD_NUMBER_LENGTH, CARD_NUMBER_LENGTH);
     }
     @Override
     public Optional<String> checkCardDate(final String str) {
-        return CS.checkString(StringType.LENGTH, str, CARD_DATE_LENGTH, CARD_DATE_LENGTH);
+        return CF.getCheckStr().check(CheckType.LENGTH, str, CARD_DATE_LENGTH, CARD_DATE_LENGTH);
     }
     @Override
     public Optional<Integer> checkCardCvc(final String num) {
-        if (CS.checkString(StringType.LENGTH, num, CARD_CVC_LENGTH, CARD_CVC_LENGTH).isPresent()) {
-            return CS.checkNumber(num, -1);
+        if (CF.getCheckStr().check(CheckType.LENGTH, num, CARD_CVC_LENGTH, CARD_CVC_LENGTH).isPresent()) {
+            return CF.getCheckNum().check(num, -1);
         } else {
             return Optional.empty();
         }
