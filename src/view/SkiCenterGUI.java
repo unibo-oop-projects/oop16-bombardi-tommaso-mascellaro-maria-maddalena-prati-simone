@@ -411,8 +411,10 @@ public class SkiCenterGUI extends JFrame {
         panelBasicObj.getBtnAdminPanel().addActionListener(e-> {
                 if (ci.getCurrentAdmin().isPresent()) {
                     switchPanel(panelBasicObj.getPanelWelcome(), panelAdminOneObj.getPanelAdminOne());
+                    panelAdminOneObj.setLabel(ci.getTotalGain());
                 } else {
                     switchPanel(panelBasicObj.getPanelWelcome(), panelLoginAdminObj.getLoginAdminPanel());
+                    panelAdminOneObj.setLabel(ci.getTotalGain());
                 }
         });
         //EFFETTUA LOGIN E VA AL PANNELLO AMMINISTRATORE
