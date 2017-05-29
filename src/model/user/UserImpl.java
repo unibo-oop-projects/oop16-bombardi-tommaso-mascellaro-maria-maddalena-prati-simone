@@ -8,21 +8,27 @@ import java.util.Optional;
 
 import model.admin.Demo;
 import model.admin.Pair;
-import model.admin.enums.Instructor;
-import model.admin.enums.Object1;
-import model.admin.enums.Object2;
-import model.admin.enums.Operation;
-import model.admin.enums.Season;
-import model.admin.enums.Skipass;
-import model.user.interfaces.User;
+import model.operations.BuyOperation;
+import model.operations.InstructorOperation;
+import model.operations.Operation;
+import model.operations.RentOperation;
+import model.operations.SkipassOperation;
+import model.operations.StorageOperation;
+import model.admin.products.Instructor;
+import model.admin.products.Object1;
+import model.admin.products.Object2;
+import model.admin.products.Season;
+import model.admin.products.Skipass;
+import model.user.interfaces.LoginUser;
+import model.user.interfaces.ShoppingCart;
+import model.user.interfaces.Account;
 /**
  * 
  */
-public class UserImpl extends Demo implements User {
+public class UserImpl extends Demo implements Account, ShoppingCart, LoginUser {
 
     //CARRELLO
-    private final Map<Integer, Pair<Operation, Pair<Double, Double>>> cart = new HashMap<>();
-    private final Map<Integer, Pair<Double, Pair<String, String>>> cartDetails = new HashMap<>();
+    private final Map<Integer, Operation> cart = new HashMap<>();
     private int count = 1; 
     //UTENTE
     private final Map<Pair<String, String>, Pair<String, String>> users;
@@ -100,10 +106,10 @@ public class UserImpl extends Demo implements User {
 
     //UTENTE
     @Override
-    public Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> checkout(final int savedOps) {
-        final Map<Pair<Integer, String>, Pair<Operation, Pair<Double, Double>>> completedOps = new HashMap<>();
+    public Map<Integer, Pair<String, Operation>> checkout(final int savedOps) {
+        final Map<Integer, Pair<String, Operation>> completedOps = new HashMap<>();
         for (final int i : this.cart.keySet()) {
-            completedOps.put(new Pair<>(i + savedOps, this.currentUser.get().getX()), this.cart.get(i));
+            completedOps.put(i + savedOps, new Pair<>(this.currentUser.get().getX(), this.cart.get(i)));
         }
         this.currentUser = Optional.empty();
         this.emptyCart();
@@ -113,42 +119,32 @@ public class UserImpl extends Demo implements User {
     //CARRELLO
     @Override
     public void buyProduct(final int quantity, final Object1 obj) {
-        cart.put(this.count, new Pair<>(Operation.BUY, 
-                new Pair<>(obj.getBuyPrice(quantity), obj.getBuyPrice(1))));
-        cartDetails.put(this.count, new Pair<>(obj.getBuyPrice(quantity), 
-                new Pair<>("Acquisto " + obj.getDescription(), QUANTITY + quantity)));
+        final Operation buy = new BuyOperation(obj, quantity);
+        cart.put(this.count, buy);
         this.count++;
     }
     @Override
     public void rentProduct(final int quantity, final Object2 obj, final int duration, final Season season) {
-        cart.put(this.count, new Pair<>(Operation.RENT, 
-                new Pair<>(obj.getRentPrice(quantity, duration, season), obj.getRentPrice(quantity, 1, season))));
-        cartDetails.put(this.count, new Pair<>(obj.getRentPrice(quantity, duration, season), 
-                new Pair<>("Noleggio " + obj.getDescription(), QUANTITY + quantity + "  //  Numero Giorni : " + duration)));
+        final Operation rent = new RentOperation(obj, quantity, duration, season);
+        cart.put(this.count, rent);
         this.count++;
     }
     @Override
     public void depositProduct(final int numObj, final int duration, final Object2 obj) {
-        cart.put(this.count, new Pair<>(Operation.STORAGE, 
-                new Pair<>(obj.getStoragePrice(numObj, duration), (double) duration)));
-        cartDetails.put(this.count, new Pair<>(obj.getStoragePrice(numObj, duration), 
-                new Pair<>("Deposito " + obj.getDescription(), QUANTITY + numObj + "  //  Numero Giorni : " + duration)));
+        final Operation storage = new StorageOperation(obj, numObj, duration);
+        cart.put(this.count, storage);
         this.count++;
     }
     @Override
     public void bookLesson(final int numStudents, final Season season, final Instructor instructor) {
-        cart.put(this.count, new Pair<>(Operation.INSTRUCTOR, 
-                new Pair<>(instructor.getPrice(numStudents, season), instructor.getDuration())));
-        cartDetails.put(this.count, new Pair<>(instructor.getPrice(numStudents, season), 
-                new Pair<>("Lezione con " + instructor.getDescription(), "Numero studenti : " + numStudents)));
+        final Operation lesson = new InstructorOperation(instructor, numStudents, season);
+        cart.put(this.count, lesson);
         this.count++;
     }
     @Override
     public void buySkiPass(final int quantity, final Skipass skipass, final Season season) {
-        cart.put(this.count, new Pair<>(Operation.SKIPASS, 
-                new Pair<>(skipass.getPrice(quantity, season), skipass.getDuration())));
-        cartDetails.put(this.count, new Pair<>(skipass.getPrice(quantity, season), 
-                new Pair<>("Acquisto Skipass per " + skipass.getDescription(), QUANTITY + quantity)));
+        final Operation pass = new SkipassOperation(skipass, quantity, season);
+        cart.put(this.count, pass);
         this.count++;
     }
     @Override
@@ -156,34 +152,27 @@ public class UserImpl extends Demo implements User {
         if (index <= cart.size()) {
             for (int i = index; i < cart.keySet().size(); i++) {
                 cart.replace(i, cart.get(i), cart.get(i + 1));
-                cartDetails.replace(i, cartDetails.get(i), cartDetails.get(i + 1));
             }
             cart.remove(cart.keySet().size());
-            cartDetails.remove(cartDetails.keySet().size());
             this.count--;
         } else {
             throw new IllegalArgumentException();
         }
     }
     @Override
-    public Map<Integer, Pair<String, Pair<String, String>>> getCartDetails() {
-        final Map<Integer, Pair<String, Pair<String, String>>> cd = new HashMap<>();
-        for (final int i : this.cartDetails.keySet()) {
-            cd.put(i, new Pair<>(this.round(this.cartDetails.get(i).getX()), this.cartDetails.get(i).getY()));
-        }
-        return cd;
+    public Map<Integer, Operation> getCart() {
+        return this.cart;
     }
     @Override
     public void emptyCart() {
         this.count = 1;
         this.cart.clear();
-        this.cartDetails.clear();
     }
     @Override
     public String getCartTotalPrice() {
         double totalPrice = 0;
-        for (final int i : this.cartDetails.keySet()) {
-            totalPrice = totalPrice + this.cartDetails.get(i).getX();
+        for (final int i : this.cart.keySet()) {
+            totalPrice = totalPrice + this.cart.get(i).getPrice();
         }
         return this.round(totalPrice);
     }
