@@ -30,8 +30,8 @@ public class PanelRentImpl extends JPanel implements PanelRent {
     private static final int C1 = 171;
     private static final int C2 = 205;
     private static final int C3 = 239;
-    private static final int BOR = 20;
-    private static final int LAB = 30;
+    private static final int BOR = FrameSize.WIDTH.getValue() / 40;
+    private static final int LAB = FrameSize.WIDTH.getValue() / 30;
     /**
      * panel rent impl constructor.
      */
@@ -50,7 +50,7 @@ public class PanelRentImpl extends JPanel implements PanelRent {
         this.jbMap = new HashMap<>();
         final JLabel title = new JLabel("Scegli il prodotto che vuoi noleggiare");
         title.setForeground(Color.RED);
-        title.setFont(new Font("Tahoma", Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / LAB)));
+        title.setFont(new Font("Tahoma", Font.PLAIN, LAB));
         pn.add(title);
 
         for (final Object2 obj : ci.getRentAndStorageObjects()) {
@@ -81,7 +81,7 @@ public class PanelRentImpl extends JPanel implements PanelRent {
         btnCart.setBorderPainted(false);
 
         this.btnRetMenu = new JButton("Pagina precedente");
-        this.btnRetMenu.setFont(new Font("Tahoma", Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / LAB)));
+        this.btnRetMenu.setFont(new Font("Tahoma", Font.PLAIN, LAB));
         ps.add(btnRetMenu);
 
         final Color bluette = new Color(C1, C2, C3);

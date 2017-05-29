@@ -45,9 +45,10 @@ public class PanelStorageDetailsImpl extends JPanel implements PanelStorageDetai
     private static final int C1 = 171;
     private static final int C2 = 205;
     private static final int C3 = 239;
-    private static final int BOR = 20;
+    private static final int BOR = FrameSize.WIDTH.getValue() / 40;
     private static final int NUM_RIG = 9;
-    private static final int LAB = 17;
+    private static final int LAB = FrameSize.WIDTH.getValue() / 40;
+    private static final int LAB2 = FrameSize.WIDTH.getValue() / 30;
     private static final String MYFONT = "Tahoma";
    /**
     * reset component after error or add cart.
@@ -81,7 +82,7 @@ public class PanelStorageDetailsImpl extends JPanel implements PanelStorageDetai
         this.add(pn, BorderLayout.NORTH);
         this.add(x, BorderLayout.CENTER);
         this.add(ps, BorderLayout.SOUTH);
-        x.setLayout(new GridLayout(1, 2, 10, 10));
+        x.setLayout(new GridLayout(1, 2));
         x.add(p1);
         x.add(p2);
         this.p2.setLayout(new GridLayout(NUM_RIG, 1));
@@ -119,7 +120,7 @@ public class PanelStorageDetailsImpl extends JPanel implements PanelStorageDetai
 
         final ImageIcon imgCart = new ImageIcon(getClass().getResource("/carrello.gif"));
         this.btnCart = new JButton(imgCart);
-        final Image scaledImage = imgCart.getImage().getScaledInstance((int) (FrameSize.WIDTH.getValue() / Dimension.W_C19.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()), Image.SCALE_DEFAULT);
+        final Image scaledImage = imgCart.getImage().getScaledInstance((int) (FrameSize.WIDTH.getValue() / 12), (int) (FrameSize.HEIGHT.getValue() / 10), Image.SCALE_DEFAULT);
 
         imgCart.setImage(scaledImage);
         ps.add(btnCart);
@@ -144,7 +145,7 @@ public class PanelStorageDetailsImpl extends JPanel implements PanelStorageDetai
         this.labImg = new JLabel(img);
         this.p1.add(labImg);
         this.labTitle = new JLabel(obj.get().getDescription());
-        this.labTitle.setFont(new Font(MYFONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB.getDimension())));
+        this.labTitle.setFont(new Font(MYFONT, Font.PLAIN, LAB2));
         this.labTitle.setForeground(Color.RED);
         this.pn.add(labTitle);
         this.labQuantity = new JLabel("Numero di articoli (1-10)");
@@ -158,7 +159,7 @@ public class PanelStorageDetailsImpl extends JPanel implements PanelStorageDetai
         this.emp = new JLabel("");
         this.p2.add(emp);
         this.labPrice = new JLabel();
-        this.labPrice.setFont(new Font(MYFONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB3.getDimension())));
+        this.labPrice.setFont(new Font(MYFONT, Font.PLAIN, LAB2));
         this.p2.add(labPrice);
     }
     @Override

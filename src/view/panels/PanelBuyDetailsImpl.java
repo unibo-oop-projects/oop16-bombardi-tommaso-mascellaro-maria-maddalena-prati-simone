@@ -48,9 +48,11 @@ public class PanelBuyDetailsImpl extends JPanel implements PanelBuyDetails {
     private static final int C1 = 171;
     private static final int C2 = 205;
     private static final int C3 = 239;
-    private static final int BOR = 20;
+    private static final int BOR = FrameSize.WIDTH.getValue() / 40;
+    private static final int GAP = FrameSize.WIDTH.getValue() / 15;
     private static final int NUM_RIG = 9;
-    private static final int LAB = 17;
+    private static final int LAB = FrameSize.WIDTH.getValue() / 40;
+    private static final int LAB2 = FrameSize.WIDTH.getValue() / 30;
     private static final String MYFONT = "Tahoma";
     /**
      * set price of object.
@@ -85,7 +87,7 @@ public class PanelBuyDetailsImpl extends JPanel implements PanelBuyDetails {
         this.add(pn, BorderLayout.NORTH);
         this.add(x, BorderLayout.CENTER);
         this.add(ps, BorderLayout.SOUTH);
-        x.setLayout(new GridLayout(1, 2, 10, 10));
+        x.setLayout(new GridLayout(1, 2, GAP, GAP));
         x.add(p1);
         x.add(p2);
         this.p2.setLayout(new GridLayout(NUM_RIG, 1));
@@ -104,7 +106,7 @@ public class PanelBuyDetailsImpl extends JPanel implements PanelBuyDetails {
         //BOTTONE CARRELLO
         final ImageIcon imgCart = new ImageIcon(getClass().getResource("/carrello.gif"));
         this.btnCart = new JButton(imgCart);
-        final Image scaledImage = imgCart.getImage().getScaledInstance((int) (FrameSize.WIDTH.getValue() / Dimension.W_C19.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()), Image.SCALE_DEFAULT);
+        final Image scaledImage = imgCart.getImage().getScaledInstance((int) (FrameSize.WIDTH.getValue() / 12), (int) (FrameSize.HEIGHT.getValue() / 10), Image.SCALE_DEFAULT);
         imgCart.setImage(scaledImage);
         ps.add(btnCart);
         btnCart.setOpaque(false);
@@ -149,7 +151,7 @@ public class PanelBuyDetailsImpl extends JPanel implements PanelBuyDetails {
         p1.add(labImg);
         //LABEL TITOLO
         this.labTitle = new JLabel(obj.get().getDescription());
-        this.labTitle.setFont(new Font(MYFONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB.getDimension())));
+        this.labTitle.setFont(new Font(MYFONT, Font.PLAIN, LAB2));
         this.labTitle.setForeground(Color.RED);
         pn.add(labTitle);
         //TAGLIE
@@ -166,7 +168,7 @@ public class PanelBuyDetailsImpl extends JPanel implements PanelBuyDetails {
         this.emp = new JLabel("");
         p2.add(emp);
         this.labPrice = new JLabel();
-        this.labPrice.setFont(new Font(MYFONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB2.getDimension())));
+        this.labPrice.setFont(new Font(MYFONT, Font.PLAIN, LAB2));
         p2.add(labPrice);
     }
     @Override

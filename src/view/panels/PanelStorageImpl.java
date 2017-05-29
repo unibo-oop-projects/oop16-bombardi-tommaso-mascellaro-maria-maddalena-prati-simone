@@ -31,8 +31,8 @@ public class PanelStorageImpl extends JPanel implements PanelStorage {
     private static final int C1 = 171;
     private static final int C2 = 205;
     private static final int C3 = 239;
-    private static final int BOR = 20;
-    private static final int LAB = 30;
+    private static final int BOR = FrameSize.WIDTH.getValue() / 40;
+    private static final int LAB = FrameSize.WIDTH.getValue() / 30;
     /**
      * panel storage constructor.
      */
@@ -50,7 +50,7 @@ public class PanelStorageImpl extends JPanel implements PanelStorage {
         final Controller ci = Controller.getController();
         this.jbMap = new HashMap<>();
         final JLabel title = new JLabel("Scegli il prodotto che vuoi depositare");
-        title.setFont(new Font("Tahoma", Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / LAB)));
+        title.setFont(new Font("Tahoma", Font.PLAIN, LAB));
         title.setForeground(Color.RED);
         pn.add(title);
 
@@ -82,7 +82,7 @@ public class PanelStorageImpl extends JPanel implements PanelStorage {
         btnCart.setBorderPainted(false);
 
         this.btnRetMenu = new JButton("Pagina precedente");
-        this.btnRetMenu.setFont(new Font("Tahoma", Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / LAB)));
+        this.btnRetMenu.setFont(new Font("Tahoma", Font.PLAIN, LAB));
         ps.add(btnRetMenu);
 
         final Color bluette = new Color(C1, C2, C3);

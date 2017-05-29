@@ -38,7 +38,7 @@ public class PanelPurchaseImpl extends JPanel implements PanelPurchase {
     private final JButton btnRetMenu;
     private final JLabel labWelcome;
     private final JLabel labPurchase;
-    private static final int FONT_LAB = 15;
+    private static final int FONT_LAB = FrameSize.WIDTH.getValue() / 40;
 
   //COLORE
     private static final int C1 = 171;
@@ -130,7 +130,6 @@ public class PanelPurchaseImpl extends JPanel implements PanelPurchase {
 
         //BOOTTONE LOGIN
         this.btnLogin = new JButton("Login");
-        this.btnLogin.setBounds((int) (FrameSize.WIDTH.getValue() /  Dimension.W_C15.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C11.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C16.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C22.getDimension()));
         pan1.add(btnLogin);
 
         final JLabel lab = new JLabel("Attenzione: per accedere devi inserire");
@@ -142,7 +141,6 @@ public class PanelPurchaseImpl extends JPanel implements PanelPurchase {
 
         //BOTTONE REGISTRATI
         this.btnReg = new JButton("Registrati e accedi");
-        this.btnReg.setBounds((int) (FrameSize.WIDTH.getValue() /  Dimension.W_C5.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C11.getDimension()), FrameSize.WIDTH.getValue() / 4, (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C22.getDimension()));
         pan2.add(btnReg);
 
         //LABEL BENVENUTO
@@ -201,9 +199,9 @@ public class PanelPurchaseImpl extends JPanel implements PanelPurchase {
     @Override
     public void addLabel(final String n) {
         this.labWelcome.setText("Benvenuto " + n + ", concludi il tuo acquisto");
-        this.labWelcome.setForeground(Color.RED);
+        this.labWelcome.setForeground(Color.blue);
         this.labPurchase.setText("Inserisci i dati della tua carta di credito");
-        this.labPurchase.setForeground(Color.RED);
+        this.labPurchase.setForeground(Color.blue);
 
     }
     @Override

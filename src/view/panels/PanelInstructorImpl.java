@@ -35,8 +35,14 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
     private static final int C1 = 171;
     private static final int C2 = 205;
     private static final int C3 = 239;
+
     private static final int BOR = 20;
-    private static final int LAB = 17;
+    private static final int LAB = FrameSize.WIDTH.getValue() / 40;
+    private static final int LAB1 = FrameSize.WIDTH.getValue() / 25;
+    private static final int LAB2 = FrameSize.WIDTH.getValue() / 35;
+    private static final int GAP = FrameSize.WIDTH.getValue() / 45;
+    private static final int ROWS = 6;
+    private static final int COL = 2;
     private static final String MYFONT = "Tahoma";
 
     private void resetComp() {
@@ -60,11 +66,11 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
         this.add(pn, BorderLayout.NORTH);
         this.add(pc, BorderLayout.CENTER);
         this.add(ps, BorderLayout.SOUTH);
-        pc.setLayout(new GridLayout(6, 2, 25, 25));
+        pc.setLayout(new GridLayout(ROWS, COL, GAP, GAP));
 
         //TITOLO
         final JLabel title = new JLabel("Scegli il maestro per la tua lezione di sci o snowboard");
-        title.setFont(new Font("Tahoma", Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB1.getDimension())));
+        title.setFont(new Font(MYFONT, Font.PLAIN, LAB1));
         title.setForeground(Color.RED);
         pn.add(title);
         //ORARI LEZIONI
@@ -73,7 +79,7 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
         final JLabel emp1 = new JLabel("");
         pc.add(emp1);
         final JLabel hours = new JLabel("Scegli il tipo di lezione");
-        hours.setFont(new Font("Tahoma", Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / 35)));
+        hours.setFont(new Font(MYFONT, Font.PLAIN, LAB2));
         pc.add(hours);
         this.listHours = new JComboBox<String>();
         for (final Instructor elem : ci.getInstructors()) {
@@ -82,7 +88,7 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
         pc.add(listHours);
         //STAGIONE
         final JLabel season = new JLabel("Scegli il periodo");
-        season.setFont(new Font("Tahoma", Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / 35)));
+        season.setFont(new Font(MYFONT, Font.PLAIN, LAB2));
         pc.add(season);
         this.listSeason = new JComboBox<String>();
         for (final Season elem : ci.getSeasons()) {
@@ -91,7 +97,7 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
         pc.add(listSeason);
         //NUMERO PARTECIPANTI
         final JLabel person = new JLabel("Numero di partecipanti (1-4)");
-        person.setFont(new Font("Tahoma", Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / 35)));
+        person.setFont(new Font(MYFONT, Font.PLAIN, LAB2));
         pc.add(person);
         this.numPerson = new JTextField("1");
         pc.add(numPerson);
@@ -114,7 +120,7 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
         final JLabel emp2 = new JLabel("");
         pc.add(emp2);
         this.labPrice = new JLabel();
-        this.labPrice.setFont(new Font("Tahoma", Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB1.getDimension())));
+        this.labPrice.setFont(new Font(MYFONT, Font.PLAIN, LAB1));
         pc.add(labPrice);
         //BOTTONE CALCOLA PREZZO
         final JButton btnPrice = new JButton("Calcola prezzo");
@@ -147,7 +153,7 @@ public class PanelInstructorImpl extends JPanel implements PanelInstructor {
         //CARRELLO
         final ImageIcon imgCart = new ImageIcon(getClass().getResource("/carrello.gif"));
         this.btnCart = new JButton(imgCart);
-        final Image scaledImage = imgCart.getImage().getScaledInstance((int) (FrameSize.WIDTH.getValue() / Dimension.W_C19.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()), Image.SCALE_DEFAULT);
+        final Image scaledImage = imgCart.getImage().getScaledInstance((int) (FrameSize.WIDTH.getValue() / 12), (int) (FrameSize.HEIGHT.getValue() / 10), Image.SCALE_DEFAULT);
         imgCart.setImage(scaledImage);
         ps.add(btnCart);
         btnCart.setOpaque(false);

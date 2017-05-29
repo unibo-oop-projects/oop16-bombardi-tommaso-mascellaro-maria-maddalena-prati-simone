@@ -30,16 +30,19 @@ public class PanelAdminOneImpl extends JPanel implements PanelAdminOne {
     private final JButton btnOperationUserType;
     private final JButton btnLogout;
     private static final String FONT = "Tahoma";
-    private static final double FONT_LAB = 20.0;
-    private static final double FONT_LAB2 = 30.0;
-    private static final double FONT_LAB3 = 35.0;
+    private static final int FONT_LAB = FrameSize.WIDTH.getValue() / 20;
+    private static final int FONT_LAB2 = FrameSize.WIDTH.getValue() / 30;
+    private static final int FONT_LAB3 = FrameSize.WIDTH.getValue() / 35;
 
     //COLORE
     private static final int C1 = 171;
     private static final int C2 = 205;
     private static final int C3 = 239;
-    private static final int BOR = 20;
-    private static final int BOR1 = 15;
+    private static final int ROWS = 8;
+    private static final int COL = 1;
+    private static final int HGAP = FrameSize.HEIGHT.getValue() / 45;
+    private static final int VGAP = FrameSize.WIDTH.getValue() / 40;
+    private static final int BOR = FrameSize.WIDTH.getValue() / 40;
     /**
      * panel admin one constructor.
      */
@@ -54,48 +57,48 @@ public class PanelAdminOneImpl extends JPanel implements PanelAdminOne {
         this.add(pc, BorderLayout.CENTER);
         this.add(ps, BorderLayout.SOUTH);
 
-        pc.setLayout(new GridLayout(8, 1, BOR, BOR1));
+        pc.setLayout(new GridLayout(ROWS, COL, HGAP, VGAP));
         this.setBorder(BorderFactory.createEmptyBorder(BOR, BOR, BOR, BOR));
 
         this.labNameAmm = new JLabel();
-        this.labNameAmm.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / FONT_LAB)));
+        this.labNameAmm.setFont(new Font(FONT, Font.PLAIN, FONT_LAB));
         pn.add(labNameAmm);
 
         final JLabel emp = new JLabel("Scegli cosa visualizzare");
-        emp.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / FONT_LAB2)));
+        emp.setFont(new Font(FONT, Font.PLAIN, FONT_LAB2));
         emp.setHorizontalAlignment(JLabel.CENTER);
         pc.add(emp);
 
         this.btnAllOperation = new JButton("Tutte le operazioni");
-        this.btnAllOperation.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / FONT_LAB2)));
+        this.btnAllOperation.setFont(new Font(FONT, Font.PLAIN, FONT_LAB2));
         this.btnAllOperation.setOpaque(true);
         pc.add(btnAllOperation);
 
         this.btnOperationType = new JButton("Le operazioni per tipo");
-        this.btnOperationType.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / FONT_LAB2)));
+        this.btnOperationType.setFont(new Font(FONT, Font.PLAIN, FONT_LAB2));
         pc.add(btnOperationType);
 
         this.btnOperationUser = new JButton("Le operazioni per utente");
-        this.btnOperationUser.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / FONT_LAB2)));
+        this.btnOperationUser.setFont(new Font(FONT, Font.PLAIN, FONT_LAB2));
         pc.add(btnOperationUser);
 
         this.btnOperationUserType = new JButton("Le operazioni per utente e per tipo");
-        this.btnOperationUserType.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / FONT_LAB2)));
+        this.btnOperationUserType.setFont(new Font(FONT, Font.PLAIN, FONT_LAB2));
         pc.add(btnOperationUserType);
 
         this.labgain = new JLabel("");
-        this.labgain.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / FONT_LAB2)));
+        this.labgain.setFont(new Font(FONT, Font.PLAIN, FONT_LAB2));
         pc.add(labgain);
 
         this.labgain1 = new JLabel("");
-        this.labgain1.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / FONT_LAB2)));
+        this.labgain1.setFont(new Font(FONT, Font.PLAIN, FONT_LAB2));
         pc.add(labgain1);
 
         this.btnRetMenu = new JButton("Torna al menu'");
-        this.btnRetMenu.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / FONT_LAB3)));
+        this.btnRetMenu.setFont(new Font(FONT, Font.PLAIN, FONT_LAB3));
 
         this.btnLogout = new JButton("Logout");
-        this.btnLogout.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / FONT_LAB3)));
+        this.btnLogout.setFont(new Font(FONT, Font.PLAIN, FONT_LAB3));
         ps.add(btnLogout);
         ps.add(btnRetMenu);
 
