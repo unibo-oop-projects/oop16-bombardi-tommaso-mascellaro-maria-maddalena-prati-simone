@@ -30,7 +30,7 @@ public final class Controller extends Utilities implements ControllerIn, Control
     private static final File FILE_USERS = new File(DIR + System.getProperty("file.separator") + "fileUsers.dat");
     private static final File FILE_OPERATIONS =  new File(DIR + System.getProperty("file.separator") + "fileOperations.dat");
     private static final Admin MA = AdminImpl.getModelAdmin();
-    private static final User MU = new UserImpl();
+    private static final User MU = UserImpl.getModelUser();
     private static final Controller SINGLETON = new Controller();
 
     /**
