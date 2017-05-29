@@ -11,6 +11,8 @@ import model.admin.Pair;
 import model.operations.BuyOperation;
 import model.operations.InstructorOperation;
 import model.operations.Operation;
+import model.operations.OperationFactory;
+import model.operations.OperationFactoryImpl;
 import model.operations.RentOperation;
 import model.operations.SkipassOperation;
 import model.operations.StorageOperation;
@@ -21,10 +23,15 @@ import model.admin.products.Season;
 import model.admin.products.Skipass;
 import model.user.interfaces.User;
 /**
- * 
+ * Class model User, using SINGLETON pattern.
  */
 public class UserImpl extends Demo implements User {
 
+    /**
+     * singleton pattern.
+     */
+    public static final User SINGLETON = new UserImpl();
+    private static final OperationFactory OPFAC = OperationFactoryImpl.getOperationFactory();
     //CARRELLO
     private final Map<Integer, Operation> cart = new HashMap<>();
     private int count = 1; 
