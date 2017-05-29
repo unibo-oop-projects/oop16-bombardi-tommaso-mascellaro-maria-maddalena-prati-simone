@@ -3,25 +3,25 @@ package controller.check;
 import java.util.Optional;
 
 /**
- * Implementation for check functions, designed using singleton and strategy pattern.
+ * Class create to generate check functions, designed using singleton and strategy pattern.
  */
-public final class CheckStrategyImpl implements CheckStrategy {
+public final class CheckGeneratorImpl implements CheckGenerator {
 
-    private static final CheckStrategy SINGLETON = new CheckStrategyImpl();
+    private static final CheckGenerator SINGLETON = new CheckGeneratorImpl();
 
     /**
-     * Private constructor for check strategy implementation.
+     * Private constructor for check generator.
      */
-    private CheckStrategyImpl() {
+    private CheckGeneratorImpl() {
         super();
     }
 
     /**
-     * Get check strategy implementation.
+     * Get check generator.
      * 
-     * @return the only one instance of check strategy implementation
+     * @return the only one instance of check generator implementation
      */
-    public static synchronized CheckStrategy getCheckStrategy() {
+    public static synchronized CheckGenerator getCheckStrategy() {
         return SINGLETON;
     }
 

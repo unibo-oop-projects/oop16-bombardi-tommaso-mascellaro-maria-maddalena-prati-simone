@@ -3,9 +3,9 @@ package controller.check;
 import java.util.Optional;
 
 /**
- * Interface for check functions, designed using strategy pattern.
+ * Interface create to generate check functions, designed using strategy pattern.
  */
-public interface CheckStrategy {
+public interface CheckGenerator {
 
     /**
      * Check number.

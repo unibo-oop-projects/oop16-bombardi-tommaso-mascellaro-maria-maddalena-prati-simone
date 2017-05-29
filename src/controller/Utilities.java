@@ -8,9 +8,9 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.Optional;
 
-import controller.check.CheckStrategy;
-import controller.check.CheckStrategyImpl;
-import controller.check.CheckStrategy.StringType;
+import controller.check.CheckGenerator;
+import controller.check.CheckGeneratorImpl;
+import controller.check.CheckGenerator.StringType;
 import controller.interfaces.Check;
 import controller.interfaces.Save;
 
@@ -19,7 +19,7 @@ import controller.interfaces.Save;
  */
 public class Utilities implements Check, Save {
 
-    private static final CheckStrategy CS = CheckStrategyImpl.getCheckStrategy();
+    private static final CheckGenerator CS = CheckGeneratorImpl.getCheckStrategy();
     private static final int MAX_OBJECTS = 10;
     private static final int MAX_DAYS = 20;
     private static final int MAX_STUDENTS = 4;
