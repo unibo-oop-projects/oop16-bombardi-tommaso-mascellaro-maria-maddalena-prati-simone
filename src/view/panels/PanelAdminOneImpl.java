@@ -93,11 +93,12 @@ public class PanelAdminOneImpl extends JPanel implements PanelAdminOne {
 
         this.btnRetMenu = new JButton("Torna al menu'");
         this.btnRetMenu.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / FONT_LAB3)));
-        ps.add(btnRetMenu);
 
         this.btnLogout = new JButton("Logout");
         this.btnLogout.setFont(new Font(FONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / FONT_LAB3)));
         ps.add(btnLogout);
+        ps.add(btnRetMenu);
+
 
         final Color bluette = new Color(C1, C2, C3);
         pn.setBackground(bluette);
