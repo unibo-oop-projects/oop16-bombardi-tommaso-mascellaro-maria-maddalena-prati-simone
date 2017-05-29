@@ -77,7 +77,9 @@ public class SkiCenterGUI extends JFrame {
     //STAMPA CARRELLO
     private void printCart() {
         for (final Integer i : ci.getCart().keySet()) {
-            panelCartObj.addTableRow(i, ci.getCart().get(i));
+            panelCartObj.addTableRow(i, new Pair<String, Pair<String, String>>(
+                    ci.getCartOperationGain(i).getX(), new Pair<>(ci.getCart().get(i).getDetail(),
+                            ci.getCart().get(i).getInfo())));
             panelCartObj.addLabelPrice(ci.getCartPrice());
             panelCartObj.getBtnDeleteCart().setEnabled(true);
             panelCartObj.getBtnDeleteOperation().setEnabled(true);
