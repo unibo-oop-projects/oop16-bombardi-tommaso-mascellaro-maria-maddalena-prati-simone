@@ -37,7 +37,7 @@ public class StorageOperation implements Operation {
 
     @Override
     public String getDetail() {
-        return "Noleggio " + this.obj.getDescription();
+        return "Deposito " + this.obj.getDescription();
     }
 
     @Override
