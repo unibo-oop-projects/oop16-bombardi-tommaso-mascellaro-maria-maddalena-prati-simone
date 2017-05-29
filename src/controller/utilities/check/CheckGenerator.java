@@ -1,4 +1,4 @@
-package controller.check;
+package controller.utilities.check;
 
 import java.util.Optional;
 

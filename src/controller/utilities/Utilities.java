@@ -1,4 +1,4 @@
-package controller;
+package controller.utilities;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -8,11 +8,9 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.Optional;
 
-import controller.check.CheckGenerator;
-import controller.check.CheckGeneratorImpl;
-import controller.check.CheckGenerator.StringType;
-import controller.interfaces.Check;
-import controller.interfaces.Save;
+import controller.utilities.check.CheckGenerator;
+import controller.utilities.check.CheckGeneratorImpl;
+import controller.utilities.check.CheckGenerator.StringType;
 
 /**
  * Class with utilities (check and save) implementation.
