@@ -7,9 +7,27 @@ import model.admin.products.Season;
 import model.admin.products.Skipass;
 
 /**
- * Interface for a factory where it's possible to create operations in different ways.
+ * Implementation for operation factory, designed using singleton pattern.
  */
-public class OperationFactoryImpl implements OperationFactory {
+public final class OperationFactoryImpl implements OperationFactory {
+
+    private static final OperationFactory SINGLETON = new OperationFactoryImpl();
+
+    /**
+     * Private constructor for operation factory.
+     */
+    private OperationFactoryImpl() {
+        super();
+    }
+
+    /**
+     * Get operation factory.
+     * 
+     * @return the only one instance of operation factory
+     */
+    public static synchronized OperationFactory getOperationFactory() {
+        return SINGLETON;
+    }
 
     @Override
     public Operation createBuyOperation(final Object1 obj, final int numObj) {
