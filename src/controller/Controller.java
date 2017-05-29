@@ -12,8 +12,8 @@ import model.admin.AdminImpl;
 import model.admin.Pair;
 import model.admin.interfaces.Admin;
 import model.admin.products.Instructor;
-import model.admin.products.Object1;
-import model.admin.products.Object2;
+import model.admin.products.BuyObject;
+import model.admin.products.RentObject;
 import model.admin.products.Season;
 import model.admin.products.Skipass;
 import model.operations.Operation;
@@ -124,11 +124,11 @@ public final class Controller extends Utilities implements ControllerIn, Control
 
 
     @Override
-    public Set<Object1> getBuyObjects() {
+    public Set<BuyObject> getBuyObjects() {
         return MA.getBuyObjects();
     }
     @Override
-    public Set<Object2> getRentAndStorageObjects() {
+    public Set<RentObject> getRentAndStorageObjects() {
         return MA.getRentAndStorageObjects();
     }
     @Override
@@ -160,7 +160,7 @@ public final class Controller extends Utilities implements ControllerIn, Control
 
 
     @Override
-    public String getBuyPrice(final Object1 obj, final String numObj) {
+    public String getBuyPrice(final BuyObject obj, final String numObj) {
         if (this.checkObjects(numObj).isPresent()) {
             return MA.getBuyPrice(obj, this.checkObjects(numObj).get());
         } else {
@@ -168,7 +168,7 @@ public final class Controller extends Utilities implements ControllerIn, Control
         }
     }
     @Override
-    public String getRentPrice(final Object2 obj, final String numObj, final String numDays, final Season season) {
+    public String getRentPrice(final RentObject obj, final String numObj, final String numDays, final Season season) {
         if (this.checkObjects(numObj).isPresent() && this.checkDays(numDays).isPresent()) {
             return MA.getRentPrice(obj, this.checkObjects(numObj).get(), this.checkDays(numDays).get(), season);
         } else {
@@ -192,7 +192,7 @@ public final class Controller extends Utilities implements ControllerIn, Control
         }
     }
     @Override
-    public String getStoragePrice(final Object2 obj, final String numObj, final String numDays) {
+    public String getStoragePrice(final RentObject obj, final String numObj, final String numDays) {
         if (this.checkObjects(numObj).isPresent() && this.checkDays(numDays).isPresent()) {
             return MA.getStoragePrice(obj, this.checkObjects(numObj).get(), this.checkDays(numDays).get());
         } else {
@@ -202,7 +202,7 @@ public final class Controller extends Utilities implements ControllerIn, Control
 
 
     @Override
-    public void addBuyObject(final Object1 obj, final String numObj) {
+    public void addBuyObject(final BuyObject obj, final String numObj) {
         if (this.checkObjects(numObj).isPresent()) {
             MU.buyProduct(this.checkObjects(numObj).get(), obj);
         } else {
@@ -210,7 +210,7 @@ public final class Controller extends Utilities implements ControllerIn, Control
         }
     }
     @Override
-    public void addRentObject(final Object2 obj, final String numObj, final String numDays, final Season season) {
+    public void addRentObject(final RentObject obj, final String numObj, final String numDays, final Season season) {
         if (this.checkObjects(numObj).isPresent() && this.checkDays(numDays).isPresent()) {
             MU.rentProduct(this.checkObjects(numObj).get(), obj, this.checkDays(numDays).get(), season);
         } else {
@@ -234,7 +234,7 @@ public final class Controller extends Utilities implements ControllerIn, Control
         }
     }
     @Override
-    public void addStorage(final Object2 obj, final String numObj, final String numDays) {
+    public void addStorage(final RentObject obj, final String numObj, final String numDays) {
         if (this.checkObjects(numObj).isPresent() && this.checkDays(numDays).isPresent()) {
             MU.depositProduct(this.checkObjects(numObj).get(), this.checkDays(numDays).get(), obj);
         } else {

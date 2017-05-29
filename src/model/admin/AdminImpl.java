@@ -11,8 +11,8 @@ import java.util.function.Predicate;
 
 import model.admin.interfaces.Admin;
 import model.admin.products.Instructor;
-import model.admin.products.Object1;
-import model.admin.products.Object2;
+import model.admin.products.BuyObject;
+import model.admin.products.RentObject;
 import model.admin.products.Season;
 import model.admin.products.Skipass;
 import model.operations.OperationFactory;
@@ -70,17 +70,17 @@ public final class AdminImpl extends Demo implements Admin {
 
 
     @Override
-    public Set<Object1> getBuyObjects() {
-        final Set<Object1> set = new TreeSet<>((final Object1 o1, final Object1 o2) ->
+    public Set<BuyObject> getBuyObjects() {
+        final Set<BuyObject> set = new TreeSet<>((final BuyObject o1, final BuyObject o2) ->
                 o1.getDescription().compareTo(o2.getDescription()));
-        set.addAll(Arrays.asList(Object1.values()));
+        set.addAll(Arrays.asList(BuyObject.values()));
         return set;
     }
     @Override
-    public Set<Object2> getRentAndStorageObjects() {
-        final Set<Object2> set = new TreeSet<>((final Object2 o1, final Object2 o2) ->
+    public Set<RentObject> getRentAndStorageObjects() {
+        final Set<RentObject> set = new TreeSet<>((final RentObject o1, final RentObject o2) ->
                 o1.getDescription().compareTo(o2.getDescription()));
-        set.addAll(Arrays.asList(Object2.values()));
+        set.addAll(Arrays.asList(RentObject.values()));
         return set;
     }
     @Override
@@ -121,11 +121,11 @@ public final class AdminImpl extends Demo implements Admin {
 
 
     @Override
-    public String getBuyPrice(final Object1 obj, final int numObj) {
+    public String getBuyPrice(final BuyObject obj, final int numObj) {
         return this.round(OP.createBuyOperation(obj, numObj).getPrice());
     }
     @Override
-    public String getRentPrice(final Object2 obj, final int numObj, final int numDays, final Season season) {
+    public String getRentPrice(final RentObject obj, final int numObj, final int numDays, final Season season) {
         return this.round(OP.createRentOperation(obj, numObj, numDays, season).getPrice());
     }
     @Override
@@ -137,7 +137,7 @@ public final class AdminImpl extends Demo implements Admin {
         return this.round(OP.createSkipassOperation(skip, numObj, season).getPrice());
     }
     @Override
-    public String getStoragePrice(final Object2 obj, final int numObj, final int numDays) {
+    public String getStoragePrice(final RentObject obj, final int numObj, final int numDays) {
         return this.round(OP.createStorageOperation(obj, numObj, numDays).getPrice());
     }
 

@@ -15,7 +15,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import controller.Controller;
-import model.admin.products.Object2;
+import model.admin.products.RentObject;
 import view.panels.interfaces.PanelStorage;
 /**
  * 
@@ -27,7 +27,7 @@ public class PanelStorageImpl extends JPanel implements PanelStorage {
     private static final long serialVersionUID = 1L;
     private final JButton btnRetMenu;
     private final JButton btnCart;
-    private final Map<JButton, Object2> jbMap;
+    private final Map<JButton, RentObject> jbMap;
     private static final int C1 = 171;
     private static final int C2 = 205;
     private static final int C3 = 239;
@@ -54,7 +54,7 @@ public class PanelStorageImpl extends JPanel implements PanelStorage {
         title.setForeground(Color.RED);
         pn.add(title);
 
-        for (final Object2 obj : ci.getRentAndStorageObjects()) {
+        for (final RentObject obj : ci.getRentAndStorageObjects()) {
             final ImageIcon icon = new ImageIcon(getClass().getResource(obj.getImage()));
             final JButton bt = new JButton(icon);
             final JLabel jl = new JLabel(obj.getDescription());
@@ -105,7 +105,7 @@ public class PanelStorageImpl extends JPanel implements PanelStorage {
         return this.btnCart;
     }
     @Override
-    public Map<JButton, Object2> getBtnObj() {
+    public Map<JButton, RentObject> getBtnObj() {
         return this.jbMap;
     }
 }

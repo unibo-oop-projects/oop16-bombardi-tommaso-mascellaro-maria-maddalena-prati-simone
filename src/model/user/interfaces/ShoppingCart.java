@@ -4,8 +4,8 @@ import java.util.Map;
 
 import model.operations.Operation;
 import model.admin.products.Instructor;
-import model.admin.products.Object1;
-import model.admin.products.Object2;
+import model.admin.products.BuyObject;
+import model.admin.products.RentObject;
 import model.admin.products.Season;
 import model.admin.products.Skipass;
 /**
@@ -18,7 +18,7 @@ public interface ShoppingCart {
      * @param quantity number of object that user want to buy
      * @param obj which object user want to buy
      */
-    void buyProduct(int quantity, Object1 obj);
+    void buyProduct(int quantity, BuyObject obj);
     /**
      * rent an object.
      * @param quantity number of object that user want to rent
@@ -26,14 +26,14 @@ public interface ShoppingCart {
      * @param duration duration of the rent
      * @param season the season chosen by user
      */
-    void rentProduct(int quantity, Object2 obj, int duration, Season season);
+    void rentProduct(int quantity, RentObject obj, int duration, Season season);
     /**
      * deposit an object.
      * @param numObj number of objects that user want to deposit in storage
      * @param duration duration of the deposit
      * @param obj which object user want to deposit
      */
-    void depositProduct(int numObj, int duration, Object2 obj);
+    void depositProduct(int numObj, int duration, RentObject obj);
     /**
      * book a lesson.
      * @param numStudents number of students who want to join the lesson

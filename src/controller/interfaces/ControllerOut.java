@@ -6,8 +6,8 @@ import java.util.Set;
 
 import model.admin.Pair;
 import model.admin.products.Instructor;
-import model.admin.products.Object1;
-import model.admin.products.Object2;
+import model.admin.products.BuyObject;
+import model.admin.products.RentObject;
 import model.admin.products.Season;
 import model.admin.products.Skipass;
 import model.operations.Operation;
@@ -40,13 +40,13 @@ public interface ControllerOut {
      * 
      * @return a set with all products available for buy operations (enum values) in alphabetical order
      */
-    Set<Object1> getBuyObjects();
+    Set<BuyObject> getBuyObjects();
     /**
      * Get all objects for rent or storage operations.
      * 
      * @return a set with all products available for rent or storage operations (enum values) in alphabetical order
      */
-    Set<Object2> getRentAndStorageObjects();
+    Set<RentObject> getRentAndStorageObjects();
     /**
      * Get all available instructor's lessons.
      * 
@@ -110,7 +110,7 @@ public interface ControllerOut {
      * @throws IllegalArgumentException
      *              if the string which represents the number of objects is not valid
      */
-    String getBuyPrice(Object1 obj, String numObj) throws IllegalArgumentException;
+    String getBuyPrice(BuyObject obj, String numObj) throws IllegalArgumentException;
      /**
       * Get rent price.
      * 
@@ -126,7 +126,7 @@ public interface ControllerOut {
      * @throws IllegalArgumentException
      *              if the string which represents the number of objects and the one which represents the number of days aren't both valid
      */
-    String getRentPrice(Object2 obj, String numObj, String numDays, Season season) throws IllegalArgumentException;
+    String getRentPrice(RentObject obj, String numObj, String numDays, Season season) throws IllegalArgumentException;
     /**
      * Get instructor price.
      * 
@@ -168,7 +168,7 @@ public interface ControllerOut {
      * @throws IllegalArgumentException
      *              if the string which represents the number of objects and the one which represents the number of days aren't both valid
      */
-    String getStoragePrice(Object2 obj, String numObj, String numDays) throws IllegalArgumentException;
+    String getStoragePrice(RentObject obj, String numObj, String numDays) throws IllegalArgumentException;
 
 
     /**

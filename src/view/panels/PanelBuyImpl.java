@@ -15,7 +15,7 @@ import javax.swing.JPanel;
 import javax.swing.border.TitledBorder;
 
 import controller.Controller;
-import model.admin.products.Object1;
+import model.admin.products.BuyObject;
 import view.panels.interfaces.PanelBuy;
 
 /**
@@ -27,7 +27,7 @@ public class PanelBuyImpl extends JPanel implements PanelBuy {
     private static final long serialVersionUID = 1L;
     private final JButton btnRetMenu;
     private final JButton btnCart;
-    private final Map<JButton, Object1> jbMap;
+    private final Map<JButton, BuyObject> jbMap;
     //COLORE
     private static final int C1 = 171;
     private static final int C2 = 205;
@@ -56,7 +56,7 @@ public class PanelBuyImpl extends JPanel implements PanelBuy {
         pc.setLayout(new GridLayout(3, 4));
         this.jbMap = new HashMap<>();
 
-        for (final Object1 obj : ci.getBuyObjects()) {
+        for (final BuyObject obj : ci.getBuyObjects()) {
             final ImageIcon icon = new ImageIcon(getClass().getResource(obj.getImage()));
             final JButton bt = new JButton(icon);
             final JLabel jl = new JLabel(obj.getDescription());
@@ -100,7 +100,7 @@ public class PanelBuyImpl extends JPanel implements PanelBuy {
         return this.btnCart;
     }
     @Override
-    public Map<JButton, Object1> getBtnObj() {
+    public Map<JButton, BuyObject> getBtnObj() {
         return this.jbMap;
     }
 }

@@ -4,8 +4,8 @@ import java.util.Optional;
 import java.util.Set;
 
 import model.admin.products.Instructor;
-import model.admin.products.Object1;
-import model.admin.products.Object2;
+import model.admin.products.BuyObject;
+import model.admin.products.RentObject;
 import model.admin.products.Season;
 import model.admin.products.Skipass;
 
@@ -19,13 +19,13 @@ public interface Store {
      * 
      * @return a set with all products available for buy operations (enum values) in alphabetical order
      */
-    Set<Object1> getBuyObjects();
+    Set<BuyObject> getBuyObjects();
     /**
      * Get all objects for rent or storage operations.
      * 
      * @return a set with all products available for rent or storage operations (enum values) in alphabetical order
      */
-    Set<Object2> getRentAndStorageObjects();
+    Set<RentObject> getRentAndStorageObjects();
     /**
      * Get all available instructor's lessons.
      * 
@@ -88,7 +88,7 @@ public interface Store {
      *              integer which represents the number of objects
      * @return a string with the rounded price of the buy operation
      */
-    String getBuyPrice(Object1 obj, int numObj);
+    String getBuyPrice(BuyObject obj, int numObj);
     /**
      * Get rent price.
      * 
@@ -102,7 +102,7 @@ public interface Store {
      *              enum value which represents the season of the rent
      * @return a string with the rounded price of the rent operation
      */
-    String getRentPrice(Object2 obj, int numObj, int numDays, Season season);
+    String getRentPrice(RentObject obj, int numObj, int numDays, Season season);
     /**
      * Get instructor price.
      * 
@@ -138,6 +138,6 @@ public interface Store {
      *              integer which represents the duration of the storage (number of days)
      * @return a string with the rounded price of the storage operation
      */
-    String getStoragePrice(Object2 obj, int numObj, int numDays);
+    String getStoragePrice(RentObject obj, int numObj, int numDays);
 
 }

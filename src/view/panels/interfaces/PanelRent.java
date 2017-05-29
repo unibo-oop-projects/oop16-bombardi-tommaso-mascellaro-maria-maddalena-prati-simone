@@ -3,7 +3,7 @@ package view.panels.interfaces;
 import java.util.Map;
 
 import javax.swing.JButton;
-import model.admin.products.Object2;
+import model.admin.products.RentObject;
 /**
  * 
  *panel rent interface.
@@ -19,5 +19,5 @@ public interface PanelRent extends Panel {
      * 
      * @return map with buttons of the items to rent
      */
-    Map<JButton, Object2> getBtnObj();
+    Map<JButton, RentObject> getBtnObj();
 }

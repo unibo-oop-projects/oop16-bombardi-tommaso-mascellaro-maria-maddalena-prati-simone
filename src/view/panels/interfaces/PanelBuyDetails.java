@@ -2,7 +2,7 @@ package view.panels.interfaces;
 
 import javax.swing.JButton;
 
-import model.admin.products.Object1;
+import model.admin.products.BuyObject;
 /**
  * 
  * panel by details interface.
@@ -19,7 +19,7 @@ public interface PanelBuyDetails extends Panel {
      * @param ob
      *          object to buy
      */
-    void setObject(Object1 ob);
+    void setObject(BuyObject ob);
     /**
      * reset object.
      */

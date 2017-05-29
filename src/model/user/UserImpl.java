@@ -12,8 +12,8 @@ import model.operations.Operation;
 import model.operations.OperationFactory;
 import model.operations.OperationFactoryImpl;
 import model.admin.products.Instructor;
-import model.admin.products.Object1;
-import model.admin.products.Object2;
+import model.admin.products.BuyObject;
+import model.admin.products.RentObject;
 import model.admin.products.Season;
 import model.admin.products.Skipass;
 import model.user.interfaces.User;
@@ -130,17 +130,17 @@ public final class UserImpl extends Demo implements User {
 
     //CARRELLO
     @Override
-    public void buyProduct(final int quantity, final Object1 obj) {
+    public void buyProduct(final int quantity, final BuyObject obj) {
         cart.put(this.count, OPFAC.createBuyOperation(obj, quantity));
         this.count++;
     }
     @Override
-    public void rentProduct(final int quantity, final Object2 obj, final int duration, final Season season) {
+    public void rentProduct(final int quantity, final RentObject obj, final int duration, final Season season) {
         cart.put(this.count, OPFAC.createRentOperation(obj, quantity, duration, season));
         this.count++;
     }
     @Override
-    public void depositProduct(final int numObj, final int duration, final Object2 obj) {
+    public void depositProduct(final int numObj, final int duration, final RentObject obj) {
         cart.put(this.count, OPFAC.createStorageOperation(obj, numObj, duration));
         this.count++;
     }

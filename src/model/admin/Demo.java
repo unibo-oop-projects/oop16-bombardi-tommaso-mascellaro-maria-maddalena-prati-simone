@@ -4,8 +4,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 import model.admin.products.Instructor;
-import model.admin.products.Object1;
-import model.admin.products.Object2;
+import model.admin.products.BuyObject;
+import model.admin.products.RentObject;
 import model.admin.products.Season;
 import model.admin.products.Skipass;
 import model.operations.OperationFactory;
@@ -58,16 +58,16 @@ public class Demo {
     public Map<Integer, Pair<String, Operation>> demoOperations() {
         int numOp = 1;
         final Map<Integer, Pair<String, Operation>> operations = new HashMap<>();
-        operations.put(numOp++, new Pair<>(USER1, OP.createBuyOperation(Object1.SKI_BOOTS, 2)));
-        operations.put(numOp++, new Pair<>(USER2, OP.createRentOperation(Object2.SKIS, 1, 3, Season.MID_SEASON)));
+        operations.put(numOp++, new Pair<>(USER1, OP.createBuyOperation(BuyObject.SKI_BOOTS, 2)));
+        operations.put(numOp++, new Pair<>(USER2, OP.createRentOperation(RentObject.SKIS, 1, 3, Season.MID_SEASON)));
         operations.put(numOp++, new Pair<>(USER3, OP.createSkipassOperation(Skipass.TWO_DAYS, 2, Season.HIGH_SEASON)));
-        operations.put(numOp++, new Pair<>(USER4, OP.createStorageOperation(Object2.SNOWBOARD, 3, 4)));
+        operations.put(numOp++, new Pair<>(USER4, OP.createStorageOperation(RentObject.SNOWBOARD, 3, 4)));
         operations.put(numOp++, new Pair<>(USER1, OP.createInstructorOperation(Instructor.SKI_2HOURS, 1, Season.OFF_SEASON)));
-        operations.put(numOp++, new Pair<>(USER2, OP.createRentOperation(Object2.SKI_POLES, 2, 10, Season.HIGH_SEASON)));
-        operations.put(numOp++, new Pair<>(USER3, OP.createBuyOperation(Object1.HELMET, 4)));
+        operations.put(numOp++, new Pair<>(USER2, OP.createRentOperation(RentObject.SKI_POLES, 2, 10, Season.HIGH_SEASON)));
+        operations.put(numOp++, new Pair<>(USER3, OP.createBuyOperation(BuyObject.HELMET, 4)));
         operations.put(numOp++, new Pair<>(USER4, OP.createSkipassOperation(Skipass.HALF_DAY, 3, Season.OFF_SEASON)));
         operations.put(numOp++, new Pair<>(USER1, OP.createInstructorOperation(Instructor.SNOWBOARD_1HOUR, 2, Season.MID_SEASON)));
-        operations.put(numOp++, new Pair<>(USER4, OP.createStorageOperation(Object2.SKIS, 1, 3)));
+        operations.put(numOp++, new Pair<>(USER4, OP.createStorageOperation(RentObject.SKIS, 1, 3)));
         return operations;
     }
 

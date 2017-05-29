@@ -1,8 +1,8 @@
 package model.operations;
 
 import model.admin.products.Instructor;
-import model.admin.products.Object1;
-import model.admin.products.Object2;
+import model.admin.products.BuyObject;
+import model.admin.products.RentObject;
 import model.admin.products.Season;
 import model.admin.products.Skipass;
 
@@ -30,12 +30,12 @@ public final class OperationFactoryImpl implements OperationFactory {
     }
 
     @Override
-    public Operation createBuyOperation(final Object1 obj, final int numObj) {
+    public Operation createBuyOperation(final BuyObject obj, final int numObj) {
         return new BuyOperation(obj, numObj);
     }
 
     @Override
-    public Operation createRentOperation(final Object2 obj, final int numObj, final int numDays, final Season season) {
+    public Operation createRentOperation(final RentObject obj, final int numObj, final int numDays, final Season season) {
         return new RentOperation(obj, numObj, numDays, season);
     }
 
@@ -50,7 +50,7 @@ public final class OperationFactoryImpl implements OperationFactory {
     }
 
     @Override
-    public Operation createStorageOperation(final Object2 obj, final int numObj, final int numDays) {
+    public Operation createStorageOperation(final RentObject obj, final int numObj, final int numDays) {
         return new StorageOperation(obj, numObj, numDays);
     }
 

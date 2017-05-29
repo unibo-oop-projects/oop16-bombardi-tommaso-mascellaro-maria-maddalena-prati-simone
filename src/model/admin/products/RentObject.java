@@ -3,7 +3,7 @@ package model.admin.products;
 /**
  * Enumeration with all products available for rent or storage operations.
  */
-public enum Object2 {
+public enum RentObject {
 
     /**
      * Skis.
@@ -57,13 +57,13 @@ public enum Object2 {
      */
     public String getDescription() {
         switch (this) {
-            case SKIS:              return Object1.SKIS.getDescription();
-            case SKI_BOOTS:         return Object1.SKI_BOOTS.getDescription();
-            case SKI_POLES:         return Object1.SKI_POLES.getDescription();
-            case SNOWBOARD:         return Object1.SNOWBOARD.getDescription();
-            case SNOWBOARD_BOOTS:   return Object1.SNOWBOARD_BOOTS.getDescription();
-            case HELMET:            return Object1.HELMET.getDescription();
-            default:                return Object1.SNOW_MASK.getDescription();
+            case SKIS:              return BuyObject.SKIS.getDescription();
+            case SKI_BOOTS:         return BuyObject.SKI_BOOTS.getDescription();
+            case SKI_POLES:         return BuyObject.SKI_POLES.getDescription();
+            case SNOWBOARD:         return BuyObject.SNOWBOARD.getDescription();
+            case SNOWBOARD_BOOTS:   return BuyObject.SNOWBOARD_BOOTS.getDescription();
+            case HELMET:            return BuyObject.HELMET.getDescription();
+            default:                return BuyObject.SNOW_MASK.getDescription();
         }
     }
 
@@ -74,13 +74,13 @@ public enum Object2 {
      */
     public String getImage() {
         switch (this) {
-            case SKIS:              return Object1.SKIS.getImage();
-            case SKI_BOOTS:         return Object1.SKI_BOOTS.getImage();
-            case SKI_POLES:         return Object1.SKI_POLES.getImage();
-            case SNOWBOARD:         return Object1.SNOWBOARD.getImage();
-            case SNOWBOARD_BOOTS:   return Object1.SNOWBOARD_BOOTS.getImage();
-            case HELMET:            return Object1.HELMET.getImage();
-            default:                return Object1.SNOW_MASK.getImage();
+            case SKIS:              return BuyObject.SKIS.getImage();
+            case SKI_BOOTS:         return BuyObject.SKI_BOOTS.getImage();
+            case SKI_POLES:         return BuyObject.SKI_POLES.getImage();
+            case SNOWBOARD:         return BuyObject.SNOWBOARD.getImage();
+            case SNOWBOARD_BOOTS:   return BuyObject.SNOWBOARD_BOOTS.getImage();
+            case HELMET:            return BuyObject.HELMET.getImage();
+            default:                return BuyObject.SNOW_MASK.getImage();
         }
     }
 

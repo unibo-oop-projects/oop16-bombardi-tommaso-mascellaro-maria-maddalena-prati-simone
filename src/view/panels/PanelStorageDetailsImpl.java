@@ -17,7 +17,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import controller.Controller;
-import model.admin.products.Object2;
+import model.admin.products.RentObject;
 import view.panels.interfaces.PanelStorageDetails;
 /**
  * panel storage details class.
@@ -36,7 +36,7 @@ public class PanelStorageDetailsImpl extends JPanel implements PanelStorageDetai
     private JLabel labDays;
     private JTextField days;
     private JTextField quantity;
-    private Optional<Object2> obj;
+    private Optional<RentObject> obj;
     private final JPanel pn;
     private final JPanel p1;
     private final JPanel p2;
@@ -174,7 +174,7 @@ public class PanelStorageDetailsImpl extends JPanel implements PanelStorageDetai
         this.p2.remove(emp);
     }
     @Override
-    public void setObject(final Object2 ob) {
+    public void setObject(final RentObject ob) {
         this.obj = Optional.of(ob);
     }
     @Override

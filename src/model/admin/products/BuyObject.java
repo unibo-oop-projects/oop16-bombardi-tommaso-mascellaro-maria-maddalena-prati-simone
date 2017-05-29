@@ -3,7 +3,7 @@ package model.admin.products;
 /**
  * Enumeration with all products available for buy operations.
  */
-public enum Object1 {
+public enum BuyObject {
 
     /**
      * Skis.

@@ -18,7 +18,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import controller.Controller;
-import model.admin.products.Object2;
+import model.admin.products.RentObject;
 import model.admin.products.Season;
 import view.panels.interfaces.PanelRentDetails;
 /**
@@ -49,7 +49,7 @@ public class PanelRentDetailsImpl extends JPanel implements PanelRentDetails {
     private JLabel emp;
     private JLabel emp1;
     private final String[] size = new String[] {"Small", "Medium", "Large"};
-    private transient Optional<Object2> obj;
+    private transient Optional<RentObject> obj;
     private static final int C1 = 171;
     private static final int C2 = 205;
     private static final int C3 = 239;
@@ -207,7 +207,7 @@ public class PanelRentDetailsImpl extends JPanel implements PanelRentDetails {
         this.p2.remove(emp1);
     }
     @Override
-    public void setObject(final Object2 ob) {
+    public void setObject(final RentObject ob) {
         this.obj = Optional.of(ob);
     }
     @Override

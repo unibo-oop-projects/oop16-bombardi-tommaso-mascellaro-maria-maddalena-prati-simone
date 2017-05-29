@@ -4,7 +4,7 @@ import java.util.Map;
 
 import javax.swing.JButton;
 
-import model.admin.products.Object1;
+import model.admin.products.BuyObject;
 /**
  * 
  * panel buy interface.
@@ -20,5 +20,5 @@ public interface PanelBuy extends Panel {
      * 
      * @return map with buttons of the items to buy
      */
-    Map<JButton, Object1> getBtnObj();
+    Map<JButton, BuyObject> getBtnObj();
 }

@@ -18,7 +18,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import controller.Controller;
-import model.admin.products.Object1;
+import model.admin.products.BuyObject;
 import view.panels.interfaces.PanelBuyDetails;
 /**
  * 
@@ -38,7 +38,7 @@ public class PanelBuyDetailsImpl extends JPanel implements PanelBuyDetails {
     private JComboBox<String> comboSize;
     private JTextField quantity;
     private final String[] size = new String[] {"Small", "Medium", "Large"};
-    private Optional<Object1> obj;
+    private Optional<BuyObject> obj;
     private final Controller ci;
     private final JPanel pn;
     private final JPanel p1;
@@ -183,7 +183,7 @@ public class PanelBuyDetailsImpl extends JPanel implements PanelBuyDetails {
         this.p2.remove(emp);
     }
     @Override
-    public void setObject(final Object1 ob) {
+    public void setObject(final BuyObject ob) {
         this.obj = Optional.of(ob);
     }
     @Override

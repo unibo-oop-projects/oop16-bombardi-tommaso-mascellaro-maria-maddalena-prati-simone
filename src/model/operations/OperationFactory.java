@@ -1,8 +1,8 @@
 package model.operations;
 
 import model.admin.products.Instructor;
-import model.admin.products.Object1;
-import model.admin.products.Object2;
+import model.admin.products.BuyObject;
+import model.admin.products.RentObject;
 import model.admin.products.Season;
 import model.admin.products.Skipass;
 
@@ -20,7 +20,7 @@ public interface OperationFactory {
      *              integer which represents the number of objects to buy
      * @return an object that implements the interface operation
      */
-    Operation createBuyOperation(Object1 obj, int numObj);
+    Operation createBuyOperation(BuyObject obj, int numObj);
     /**
      * Create rent operation.
      * 
@@ -34,7 +34,7 @@ public interface OperationFactory {
      *              enum value which represents the season of the rent
      * @return an object that implements the interface operation
      */
-    Operation createRentOperation(Object2 obj, int numObj, int numDays, Season season);
+    Operation createRentOperation(RentObject obj, int numObj, int numDays, Season season);
     /**
      * Create instructor operation.
      * 
@@ -70,6 +70,6 @@ public interface OperationFactory {
      *              integer which represents the duration of the storage (number of days)
      * @return an object that implements the interface operation
      */
-    Operation createStorageOperation(Object2 obj, int numObj, int numDays);
+    Operation createStorageOperation(RentObject obj, int numObj, int numDays);
 
 }

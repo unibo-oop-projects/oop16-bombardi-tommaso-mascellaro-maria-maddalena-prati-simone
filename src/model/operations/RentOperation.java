@@ -1,7 +1,7 @@
 package model.operations;
 
 import model.admin.Pair;
-import model.admin.products.Object2;
+import model.admin.products.RentObject;
 import model.admin.products.Season;
 
 /**
@@ -12,7 +12,7 @@ public class RentOperation implements Operation {
     private static final long serialVersionUID = 1L;
     private static final double MAINTENANCE_RATE = 0.40;
     private static final double REBATE_RATE = 0.05;
-    private final Object2 obj;
+    private final RentObject obj;
     private final int numObj;
     private final int numDays;
     private final Season season;
@@ -29,7 +29,7 @@ public class RentOperation implements Operation {
      * @param s
      *              enum value which represents the season of the rent
      */
-    public RentOperation(final Object2 object, final int numObjects, final int duration, final Season s) {
+    public RentOperation(final RentObject object, final int numObjects, final int duration, final Season s) {
         this.obj = object;
         this.numObj = numObjects;
         this.numDays = duration;

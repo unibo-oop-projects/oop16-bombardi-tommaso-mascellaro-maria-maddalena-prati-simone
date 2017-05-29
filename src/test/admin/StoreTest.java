@@ -10,8 +10,8 @@ import java.util.Optional;
 import org.junit.Test;
 import controller.Controller;
 import model.admin.products.Instructor;
-import model.admin.products.Object1;
-import model.admin.products.Object2;
+import model.admin.products.BuyObject;
+import model.admin.products.RentObject;
 import model.admin.products.Season;
 import model.admin.products.Skipass;
 
@@ -28,12 +28,12 @@ public class StoreTest {
     @Test
     public void testProductsSet() {
         //Check presence, order and size in buy objects returned set
-        assertTrue(CON.getBuyObjects().contains(Object1.SKI_POLES));
-        assertNotEquals(Object1.SNOW_PANTS, CON.getBuyObjects().iterator().next());
-        assertEquals(Object1.values().length, CON.getBuyObjects().size());
+        assertTrue(CON.getBuyObjects().contains(BuyObject.SKI_POLES));
+        assertNotEquals(BuyObject.SNOW_PANTS, CON.getBuyObjects().iterator().next());
+        assertEquals(BuyObject.values().length, CON.getBuyObjects().size());
         //Check presence, order and size in rent and storage objects returned set
-        assertTrue(CON.getRentAndStorageObjects().contains(Object2.SNOWBOARD));
-        assertEquals(Object2.HELMET, CON.getRentAndStorageObjects().iterator().next());
+        assertTrue(CON.getRentAndStorageObjects().contains(RentObject.SNOWBOARD));
+        assertEquals(RentObject.HELMET, CON.getRentAndStorageObjects().iterator().next());
         assertNotEquals(1, CON.getRentAndStorageObjects().size());
         //Check presence, order and size in instructors returned set
         assertTrue(CON.getInstructors().contains(Instructor.SNOWBOARD_2HOURS));
@@ -72,27 +72,27 @@ public class StoreTest {
     public void testProductsPrice() {
         //Check buy price with wrong and correct inputs
         try {
-            CON.getBuyPrice(Object1.GLOVES, "11");
+            CON.getBuyPrice(BuyObject.GLOVES, "11");
             fail("It's not possible to buy more than ten objects");
         } catch (Exception e) {
             assertTrue(e.getClass().equals(IllegalArgumentException.class));
         }
-        assertEquals("219,80", CON.getBuyPrice(Object1.SNOWBOARD_BOOTS, "2"));
+        assertEquals("219,80", CON.getBuyPrice(BuyObject.SNOWBOARD_BOOTS, "2"));
         //Check buy price with wrong and correct inputs
         try {
-            CON.getBuyPrice(Object1.GLOVES, "11");
+            CON.getBuyPrice(BuyObject.GLOVES, "11");
             fail("It's not possible to buy more than ten objects");
         } catch (Exception e) {
             assertTrue(e.getClass().equals(IllegalArgumentException.class));
         }
-        assertEquals("219,80", CON.getBuyPrice(Object1.SNOWBOARD_BOOTS, "2"));
+        assertEquals("219,80", CON.getBuyPrice(BuyObject.SNOWBOARD_BOOTS, "2"));
         //Check buy price with wrong and correct inputs
         try {
-            CON.getBuyPrice(Object1.GLOVES, "11");
+            CON.getBuyPrice(BuyObject.GLOVES, "11");
             fail("It's not possible to buy more than ten objects");
         } catch (Exception e) {
             assertTrue(e.getClass().equals(IllegalArgumentException.class));
         }
-        assertEquals("219,80", CON.getBuyPrice(Object1.SNOWBOARD_BOOTS, "2"));
+        assertEquals("219,80", CON.getBuyPrice(BuyObject.SNOWBOARD_BOOTS, "2"));
     }
 }

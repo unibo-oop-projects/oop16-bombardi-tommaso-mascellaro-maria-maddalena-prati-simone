@@ -2,8 +2,8 @@ package controller.interfaces;
 
 import model.admin.Pair;
 import model.admin.products.Instructor;
-import model.admin.products.Object1;
-import model.admin.products.Object2;
+import model.admin.products.BuyObject;
+import model.admin.products.RentObject;
 import model.admin.products.Season;
 import model.admin.products.Skipass;
 
@@ -58,7 +58,7 @@ public interface ControllerIn {
      * @throws IllegalArgumentException
      *              if the string which represents the number of objects is not valid
      */
-    void addBuyObject(Object1 obj, String numObj) throws IllegalArgumentException; 
+    void addBuyObject(BuyObject obj, String numObj) throws IllegalArgumentException; 
     /**
      * Add rent object.
      * 
@@ -73,7 +73,7 @@ public interface ControllerIn {
      * @throws IllegalArgumentException
     *              if the string which represents the number of objects and the one which represents the number of days aren't both valid
      */
-    void addRentObject(Object2 obj, String numObj, String numDays, Season season) throws IllegalArgumentException;
+    void addRentObject(RentObject obj, String numObj, String numDays, Season season) throws IllegalArgumentException;
     /**
      * Add instructor's lesson.
      * 
@@ -112,7 +112,7 @@ public interface ControllerIn {
      * @throws IllegalArgumentException
      *              if the string which represents the number of objects and the one which represents the number of days aren't both valid
      */
-    void addStorage(Object2 obj, String numObj, String numDays) throws IllegalArgumentException;
+    void addStorage(RentObject obj, String numObj, String numDays) throws IllegalArgumentException;
 
 
     /**

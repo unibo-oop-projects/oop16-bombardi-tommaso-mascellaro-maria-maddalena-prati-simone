@@ -2,7 +2,7 @@ package view.panels.interfaces;
 
 import javax.swing.JButton;
 
-import model.admin.products.Object2;
+import model.admin.products.RentObject;
 /**
  * 
  * panel storage interface.
@@ -19,7 +19,7 @@ public interface PanelStorageDetails extends Panel {
      * @param ob
      *          object
      */
-    void setObject(Object2 ob);
+    void setObject(RentObject ob);
     /**
      * delete object.
      */

@@ -1,7 +1,7 @@
 package model.operations;
 
 import model.admin.Pair;
-import model.admin.products.Object1;
+import model.admin.products.BuyObject;
 
 /**
  * Class with the implementation  of a buy operation.
@@ -10,7 +10,7 @@ public class BuyOperation implements Operation {
 
     private static final long serialVersionUID = 1L;
     private static final double BUY_GAIN_RATE = 0.65;
-    private final Object1 obj;
+    private final BuyObject obj;
     private final int numObj;
 
     /**
@@ -21,7 +21,7 @@ public class BuyOperation implements Operation {
      * @param numObjects
      *              integer which represents the number of objects to buy
      */
-    public BuyOperation(final Object1 object, final int numObjects) {
+    public BuyOperation(final BuyObject object, final int numObjects) {
         this.obj = object;
         this.numObj = numObjects;
     }

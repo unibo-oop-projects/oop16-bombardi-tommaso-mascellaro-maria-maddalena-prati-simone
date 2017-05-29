@@ -7,8 +7,8 @@ import java.util.*;
 import controller.Controller;
 import model.admin.Pair;
 import model.admin.products.Instructor;
-import model.admin.products.Object1;
-import model.admin.products.Object2;
+import model.admin.products.BuyObject;
+import model.admin.products.RentObject;
 import model.admin.products.Season;
 import model.admin.products.Skipass;
 
@@ -80,10 +80,10 @@ public class Test {
         final Controller ci = Controller.getController();
 
         //buy an object
-        ci.addBuyObject(Object1.GLOVES, "5");
+        ci.addBuyObject(BuyObject.GLOVES, "5");
         //test buyObject checks
         try {
-            ci.addBuyObject(Object1.GLOVES, "11");
+            ci.addBuyObject(BuyObject.GLOVES, "11");
             fail("cannot buy more then 10 objects together");
         } catch (IllegalArgumentException e) {
             assertTrue(e.getClass().equals(IllegalArgumentException.class));
@@ -93,12 +93,12 @@ public class Test {
         assertEquals(ci.getCartPrice(), "99,50");
 
         //rent an object
-        ci.addRentObject(Object2.SKIS, "3", "1", Season.MID_SEASON);
+        ci.addRentObject(RentObject.SKIS, "3", "1", Season.MID_SEASON);
         //test rentObject checks
         try {
-            ci.addRentObject(Object2.SKIS, "11", "4", Season.MID_SEASON);
+            ci.addRentObject(RentObject.SKIS, "11", "4", Season.MID_SEASON);
             fail("cannot rent more then 10 objects together");
-            ci.addRentObject(Object2.SKIS, "3", "21", Season.MID_SEASON);
+            ci.addRentObject(RentObject.SKIS, "3", "21", Season.MID_SEASON);
             fail("cannot rent for more than 20 days");
         } catch (IllegalArgumentException e) {
             assertTrue(e.getClass().equals(IllegalArgumentException.class));
@@ -108,12 +108,12 @@ public class Test {
         assertEquals(ci.getCartPrice(), "174,50");
 
         //deposit an object
-        ci.addStorage(Object2.HELMET, "3", "1");
+        ci.addStorage(RentObject.HELMET, "3", "1");
         //test storage checks
         try {
-            ci.addStorage(Object2.HELMET, "11", "4");
+            ci.addStorage(RentObject.HELMET, "11", "4");
             fail("cannot deposit more then 10 objects together");
-            ci.addStorage(Object2.HELMET, "3", "21");
+            ci.addStorage(RentObject.HELMET, "3", "21");
             fail("cannot deposit for more then 20 days");
         } catch (IllegalArgumentException e) {
             assertTrue(e.getClass().equals(IllegalArgumentException.class));

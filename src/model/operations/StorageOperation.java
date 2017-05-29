@@ -1,7 +1,7 @@
 package model.operations;
 
 import model.admin.Pair;
-import model.admin.products.Object2;
+import model.admin.products.RentObject;
 
 /**
  * Class with the implementation  of a storage operation.
@@ -10,7 +10,7 @@ public class StorageOperation implements Operation {
 
     private static final long serialVersionUID = 1L;
     private static final double REBATE_RATE = 0.05;
-    private final Object2 obj;
+    private final RentObject obj;
     private final int numObj;
     private final int numDays;
 
@@ -24,7 +24,7 @@ public class StorageOperation implements Operation {
      * @param duration
      *              integer which represents the duration of the storage (number of days)
      */
-    public StorageOperation(final Object2 object, final int numObjects, final int duration) {
+    public StorageOperation(final RentObject object, final int numObjects, final int duration) {
         this.obj = object;
         this.numObj = numObjects;
         this.numDays = duration;
