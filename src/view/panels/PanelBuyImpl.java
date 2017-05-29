@@ -29,6 +29,16 @@ public class PanelBuyImpl extends JPanel implements PanelBuy {
     private static final int C2 = 205;
     private static final int C3 = 239;
 
+    private static final int HC = FrameSize.HEIGHT.getValue() / 20;
+    private static final int WC = FrameSize.WIDTH.getValue() / 4;
+    private static final int WC1 = FrameSize.WIDTH.getValue() / 7;
+    private static final int HC1 = FrameSize.HEIGHT.getValue() / 4;
+    private static final int HC2 = FrameSize.HEIGHT.getValue() / 25;
+    private static final int HC3 = FrameSize.HEIGHT.getValue() / 5;
+    private static final int HC4 = FrameSize.HEIGHT.getValue() / 40;
+
+
+
     /**
      * panel buy constructor.
      */
@@ -42,10 +52,10 @@ public class PanelBuyImpl extends JPanel implements PanelBuy {
             final ImageIcon icon = new ImageIcon(getClass().getResource(obj.getImage()));
             final JButton bt = new JButton(icon);
             final JLabel jl = new JLabel(obj.getDescription());
-            final Image scaledImage = icon.getImage().getScaledInstance((int) (FrameSize.WIDTH.getValue() / Dimension.W_C17.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C18.getDimension()), Image.SCALE_DEFAULT);
+            final Image scaledImage = icon.getImage().getScaledInstance(WC1, HC3, Image.SCALE_DEFAULT);
             icon.setImage(scaledImage);
-            bt.setBounds((int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()) + (FrameSize.WIDTH.getValue() / 4 * countCol), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C24.getDimension()) + (FrameSize.HEIGHT.getValue() / 4 * countRig), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C17.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C18.getDimension()));
-            jl.setBounds((int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()) + (FrameSize.WIDTH.getValue() / 4 * countCol), FrameSize.HEIGHT.getValue() / 4 + (int) ((FrameSize.HEIGHT.getValue() / 4 * countRig)), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C17.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C26.getDimension()));
+            bt.setBounds(HC + (WC * countCol), HC2 + (HC1 * countRig), WC1, HC3);
+            jl.setBounds(HC + (WC * countCol), HC1 + (int) ((HC1 * countRig)), WC1, HC4);
             this.jbMap.put(bt, obj);
             this.add(bt);
             this.add(jl);

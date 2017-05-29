@@ -22,6 +22,12 @@ public class PanelTableImpl extends JPanel implements PanelTable {
     private final JButton btnRetMenu;
     private final DefaultTableModel model;
     private int count;
+    private static final int COL1 = FrameSize.WIDTH.getValue() / 12;
+    private static final int COL2 = FrameSize.WIDTH.getValue() / 10;
+    private static final int COL3 = FrameSize.WIDTH.getValue() / 5;
+    private static final int COL4 = (int) (FrameSize.WIDTH.getValue() / 3.1);
+    private static final int COL5 = FrameSize.WIDTH.getValue() / 7;
+
 
     /**
      * panel table constructor.
@@ -32,7 +38,6 @@ public class PanelTableImpl extends JPanel implements PanelTable {
         final BorderLayout bl = new BorderLayout();
         this.setLayout(bl);
         this.btnRetMenu = new JButton("Pagina precedente");
-        this.btnRetMenu.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C3.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
         this.add(btnRetMenu, BorderLayout.SOUTH);
         this.model = new DefaultTableModel();
         model.addColumn("Num op.");
@@ -43,16 +48,14 @@ public class PanelTableImpl extends JPanel implements PanelTable {
         model.addColumn("Guadagno op.");
         final JTable table = new JTable(model);
         table.setEnabled(false);
-        table.getColumn("Num op.").setPreferredWidth((int) (FrameSize.WIDTH.getValue() / Dimension.W_C19.getDimension()));
-        table.getColumn("Username").setPreferredWidth((int) (FrameSize.WIDTH.getValue() / Dimension.H_C21.getDimension()));
-        table.getColumn("Tipo op.").setPreferredWidth((int) (FrameSize.WIDTH.getValue() / Dimension.W_C15.getDimension()));
-        table.getColumn("Dettaglio op.").setPreferredWidth((int) (FrameSize.WIDTH.getValue() / Dimension.W_C10.getDimension()));
-        table.getColumn("Incasso op.").setPreferredWidth((int) (FrameSize.WIDTH.getValue() / Dimension.W_C17.getDimension()));
-        table.getColumn("Guadagno op.").setPreferredWidth((int) (FrameSize.WIDTH.getValue() / Dimension.W_C17.getDimension()));
-        table.setBounds(0, 0, FrameSize.WIDTH.getValue() * 2, (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C24.getDimension()));
+        table.getColumn("Num op.").setPreferredWidth(COL1);
+        table.getColumn("Username").setPreferredWidth(COL2);
+        table.getColumn("Tipo op.").setPreferredWidth(COL3);
+        table.getColumn("Dettaglio op.").setPreferredWidth(COL4);
+        table.getColumn("Incasso op.").setPreferredWidth(COL5);
+        table.getColumn("Guadagno op.").setPreferredWidth(COL5);
         final JScrollPane sp = new JScrollPane(table);
         this.add(sp, BorderLayout.CENTER);
-        this.setBounds(0, 0, FrameSize.WIDTH.getValue(), FrameSize.HEIGHT.getValue());
         this.setVisible(false);
     }
     @Override

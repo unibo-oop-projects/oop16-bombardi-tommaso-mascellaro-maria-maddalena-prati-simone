@@ -38,6 +38,27 @@ public class PanelCartImpl extends JPanel implements PanelCart {
     private static final int C2 = 205;
     private static final int C3 = 239;
 
+    private static final int COL1 = FrameSize.WIDTH.getValue() / 12;
+    private static final int COL2 = FrameSize.WIDTH.getValue() / 4;
+    private static final int COL3 = (int) (FrameSize.WIDTH.getValue() / 4.1);
+    private static final int COL4 = FrameSize.WIDTH.getValue() / 7;
+    private static final int LIM = (int) (FrameSize.HEIGHT.getValue() / 1.5);
+    private static final int WC = FrameSize.WIDTH.getValue() / 4;
+    private static final int WC1 = FrameSize.WIDTH.getValue() / 15;
+    private static final int WC2 = FrameSize.WIDTH.getValue() / 20;
+    private static final int WC3 = (int) (FrameSize.WIDTH.getValue() / 3.65);
+    private static final int WC4 = (int) (FrameSize.WIDTH.getValue() / 2.8);
+    private static final int WC5 = (int) (FrameSize.WIDTH.getValue() / 1.5);
+
+    private static final int HC = FrameSize.HEIGHT.getValue() / 15;
+    private static final int HC1 = FrameSize.HEIGHT.getValue() / 60;
+    private static final int HC2 = FrameSize.HEIGHT.getValue() / 8;
+
+    private static final int FONT1 = FrameSize.WIDTH.getValue() / 50;
+    private static final int FONT2 = FrameSize.WIDTH.getValue() / 35;
+
+
+
     /**
      * panel cart constructor.
      */
@@ -56,10 +77,10 @@ public class PanelCartImpl extends JPanel implements PanelCart {
         model.addColumn("Costo op.");
         final JTable table = new JTable(model);
         table.setEnabled(false);
-        table.getColumn("Num op.").setPreferredWidth((int) (FrameSize.WIDTH.getValue() / Dimension.W_C19.getDimension()));
-        table.getColumn("Tipo op.").setPreferredWidth((int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()));
-        table.getColumn("Dettaglio op.").setPreferredWidth((int) (FrameSize.WIDTH.getValue() / Dimension.W_C13.getDimension()));
-        table.getColumn("Costo op.").setPreferredWidth((int) (FrameSize.WIDTH.getValue() / Dimension.W_C17.getDimension()));
+        table.getColumn("Num op.").setPreferredWidth(COL1);
+        table.getColumn("Tipo op.").setPreferredWidth(COL2);
+        table.getColumn("Dettaglio op.").setPreferredWidth(COL3);
+        table.getColumn("Costo op.").setPreferredWidth(COL4);
         final JScrollPane sp = new JScrollPane(table);
         final Component c0 = sp;
         lim.gridx = 0;
@@ -67,7 +88,7 @@ public class PanelCartImpl extends JPanel implements PanelCart {
         lim.weightx = 1;
         lim.weighty = 1;
         lim.ipadx = FrameSize.WIDTH.getValue();
-        lim.ipady = (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C4.getDimension());
+        lim.ipady = LIM;
         lim.fill = GridBagConstraints.NONE;
         lim.anchor = GridBagConstraints.NORTH;
         layout.setConstraints(c0, lim);
@@ -77,39 +98,39 @@ public class PanelCartImpl extends JPanel implements PanelCart {
         this.setBackground(bluette);
         //OPERAZIONE DA ELIMINARE
         final JLabel lab = new JLabel("Operazione da eliminare");
-        lab.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C21.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C27.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C22.getDimension()));
-        lab.setFont(new Font("Tahoma", Font.PLAIN,  (int) (FrameSize.WIDTH.getValue() / Dimension.W_C23.getDimension())));
+        lab.setBounds(WC2, HC1, WC, HC);
+        lab.setFont(new Font("Tahoma", Font.PLAIN,  FONT1));
         panelSouth.add(lab);
         this.text = new JTextField();
-        this.text.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.H_C16.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C27.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C20.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C22.getDimension()));
+        this.text.setBounds(WC3, HC1, WC1, HC);
         panelSouth.add(text);
         this.btnDeleteOp = new JButton("Elimina operazione");
-        this.btnDeleteOp.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C9.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C27.getDimension()), FrameSize.WIDTH.getValue() / 4, (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C22.getDimension()));
+        this.btnDeleteOp.setBounds(WC4, HC1, WC, HC);
         panelSouth.add(btnDeleteOp);
         //BOTTONE SVUOTA VARRELLO
         this.btnEmptyCart = new JButton("Svuota il carrello");
-        this.btnEmptyCart.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C3.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C27.getDimension()), FrameSize.WIDTH.getValue() / 4, (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C22.getDimension()));
+        this.btnEmptyCart.setBounds(WC5, HC1, WC, HC);
         panelSouth.add(btnEmptyCart);
         //LABEL PREZZO
         this.labPrice = new JLabel();
-        this.labPrice.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C21.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.W_C18.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C22.getDimension()));
-        this.labPrice.setFont(new Font("Tahoma", Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB3.getDimension())));
+        this.labPrice.setBounds(WC2, HC2, WC, HC);
+        this.labPrice.setFont(new Font("Tahoma", Font.PLAIN, FONT2));
         panelSouth.add(labPrice);
         //BOTTONE CONCLUDI ACQUISTO
         this.btnFinishOp = new JButton("Concludi l'acquisto");
-        this.btnFinishOp.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C9.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.W_C18.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C22.getDimension()));
+        this.btnFinishOp.setBounds(WC4, HC2, WC, HC);
         panelSouth.add(btnFinishOp);
         //BOTTONE PAGINA PRECEDENTE
         this.btnRetMenu = new JButton("Pagina precedente");
-        this.btnRetMenu.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C3.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.W_C18.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C22.getDimension()));
+        this.btnRetMenu.setBounds(WC5, HC2, WC, HC);
         panelSouth.add(btnRetMenu);
         final Component c1 = panelSouth;
         lim.gridx = 0;
         lim.gridy = 1;
         lim.weightx = 1;
-        lim.weighty = (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C4.getDimension());
+        lim.weighty = LIM;
         lim.ipadx = 0;
-        lim.ipady = (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C4.getDimension());
+        lim.ipady = LIM;
         lim.fill = GridBagConstraints.HORIZONTAL;
         lim.anchor = GridBagConstraints.CENTER;
         layout.setConstraints(c1, lim);
