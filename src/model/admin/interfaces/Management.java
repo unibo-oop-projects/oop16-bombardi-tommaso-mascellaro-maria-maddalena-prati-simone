@@ -43,6 +43,14 @@ public interface Management {
      * @return an ordered set with the keys of all the operations of this type done in the store by this user
      */
     Set<Integer> getUserAndTypeOperations(String user, String type);
+    /**
+     * Get operation types.
+     * 
+     * @param op
+     *              set of operation keys where i search the types
+     * @return a set with all operation types in alphabetical order
+     */
+    Set<String> getOperationTypes(Set<Integer> op);
 
 
     /**

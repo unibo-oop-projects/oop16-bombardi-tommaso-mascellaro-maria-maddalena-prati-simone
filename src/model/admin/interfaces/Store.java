@@ -44,14 +44,7 @@ public interface Store {
      * @return a set with all seasons (enum values) ordered by importance
      */
     Set<Season> getSeasons();
-    /**
-     * Get operation types.
-     * 
-     * @param op
-     *              set of operation keys where i search the types
-     * @return a set with all operation types in alphabetical order
-     */
-    Set<String> getOperationTypes(Set<Integer> op);
+
 
 
     /**
