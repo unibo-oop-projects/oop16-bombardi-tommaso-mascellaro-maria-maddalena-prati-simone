@@ -8,6 +8,9 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.Optional;
 
+import controller.check.CheckStrategy;
+import controller.check.CheckStrategyImpl;
+import controller.check.CheckStrategy.StringType;
 import controller.interfaces.Check;
 import controller.interfaces.Save;
 
@@ -16,110 +19,54 @@ import controller.interfaces.Save;
  */
 public class Utilities implements Check, Save {
 
+    private static final CheckStrategy CS = CheckStrategyImpl.getCheckStrategy();
     private static final int MAX_OBJECTS = 10;
     private static final int MAX_DAYS = 20;
     private static final int MAX_STUDENTS = 4;
-
     private static final int MIN_NAME_LETTERS = 3;
+    private static final int MAX_NAME_LETTERS = 20;
     private static final int MIN_USER_LETTERS = 5;
     private static final int MAX_USER_LETTERS = 8;
-
     private static final int CARD_NUMBER_LENGTH = 16;
     private static final int CARD_DATE_LENGTH = 7;
     private static final int CARD_CVC_LENGTH = 3;
 
-
     @Override
     public Optional<Integer> checkObjects(final String num) {
-        return this.checkNumber(num, MAX_OBJECTS);
+        return CS.checkNumber(num, MAX_OBJECTS);
     }
     @Override
     public Optional<Integer> checkDays(final String num) {
-        return this.checkNumber(num, MAX_DAYS);
+        return CS.checkNumber(num, MAX_DAYS);
     }
     @Override
     public Optional<Integer> checkStudents(final String num) {
-        return this.checkNumber(num, MAX_STUDENTS);
+        return CS.checkNumber(num, MAX_STUDENTS);
     }
     @Override
     public Optional<Integer> checkIndex(final String num) {
-        return this.checkNumber(num);
+        return CS.checkNumber(num, -1);
     }
     @Override
     public Optional<String> checkName(final String str) {
-        int charCount = 0;
-        boolean check = true;
-        for (int i = 0; i < str.length(); i++) {
-            final char c = str.charAt(i);
-            if (Character.isLetter(c)) {
-                charCount++;
-            } else {
-                if (!Character.isSpaceChar(c)) {
-                    check = false;
-                }
-            }
-        }
-        if (charCount < MIN_NAME_LETTERS || !check) {
-            return Optional.empty();
-        } else {
-            return Optional.of(str);
-        }
+        return CS.checkString(StringType.NAME, str, MIN_NAME_LETTERS, MAX_NAME_LETTERS);
     }
     @Override
     public Optional<String> checkUsers(final String str) {
-        return this.checkString(str, MIN_USER_LETTERS, MAX_USER_LETTERS);
+        return CS.checkString(StringType.STRING, str, MIN_USER_LETTERS, MAX_USER_LETTERS);
     }
     @Override
     public Optional<String> checkCardNumber(final String str) {
-        return this.checkLength(str, CARD_NUMBER_LENGTH, CARD_NUMBER_LENGTH);
+        return CS.checkString(StringType.LENGTH, str, CARD_NUMBER_LENGTH, CARD_NUMBER_LENGTH);
     }
     @Override
     public Optional<String> checkCardDate(final String str) {
-        return this.checkLength(str, CARD_DATE_LENGTH, CARD_DATE_LENGTH);
+        return CS.checkString(StringType.LENGTH, str, CARD_DATE_LENGTH, CARD_DATE_LENGTH);
     }
     @Override
     public Optional<Integer> checkCardCvc(final String num) {
-        if (this.checkLength(num, CARD_CVC_LENGTH, CARD_CVC_LENGTH).isPresent()) {
-            return this.checkNumber(num);
-        } else {
-            return Optional.empty();
-        }
-    }
-    private Optional<Integer> checkNumber(final String num, final int max) {
-        if (this.checkNumber(num).isPresent() && this.checkNumber(num).get() > max) {
-                return Optional.empty();
-        } else {
-            return this.checkNumber(num);
-        }
-    }
-    private Optional<Integer> checkNumber(final String num) {
-        Optional<Integer> op = Optional.empty();
-        if (this.checkInteger(num)) {
-             final Integer val = Integer.valueOf(num);
-            if (val >= 1) {
-                op = Optional.of(val);
-            }
-        }
-        return op;
-    }
-    private boolean checkInteger(final String num) {
-        try {
-            Integer.parseInt(num);
-        } catch (NumberFormatException n) {
-            return false;
-        }
-        return true;
-    }
-    private Optional<String> checkString(final String str, final int min, final int max) {
-        if (str.isEmpty() || this.checkInteger(str)) {
-            return Optional.empty();
-        } else {
-            return this.checkLength(str, min, max);
-        }
-    }
-    private Optional<String> checkLength(final String str, final int min, final int max) {
-        if (str.length() >= min && str.length() <= max) {
-            return Optional.of(str);
+        if (CS.checkString(StringType.LENGTH, num, CARD_CVC_LENGTH, CARD_CVC_LENGTH).isPresent()) {
+            return CS.checkNumber(num, -1);
         } else {
             return Optional.empty();
         }
