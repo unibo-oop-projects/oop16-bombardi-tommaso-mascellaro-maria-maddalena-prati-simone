@@ -25,6 +25,20 @@ public class PanelUserOneImpl extends JPanel implements PanelUserOne {
     private final JButton btnTornaMenu;
 
     private final JButton btnCart;
+
+    private static final int W1 = FrameSize.WIDTH.getValue() / 20;
+    private static final int W2 = FrameSize.WIDTH.getValue() / 2;
+    private static final int W3 = FrameSize.WIDTH.getValue() / 4;
+    private static final int W4 = (int) (FrameSize.WIDTH.getValue() / 1.8);
+    private static final int W5 = (int) (FrameSize.WIDTH.getValue() / 1.2);
+    private static final int W6 = FrameSize.WIDTH.getValue() / 12;
+    private static final int H1 = FrameSize.HEIGHT.getValue() / 20;
+    private static final int H2 = FrameSize.HEIGHT.getValue() / 10;
+    private static final int H3 = (int) (FrameSize.HEIGHT.getValue() / 1.3);
+    private static final int H4 = FrameSize.HEIGHT.getValue() / 5;
+    private static final int H5 = (int) (FrameSize.HEIGHT.getValue() / 2.8);
+
+
 /**
  * panel user constructor.
  */
@@ -36,28 +50,28 @@ public class PanelUserOneImpl extends JPanel implements PanelUserOne {
         final JLabel labelImg = new JLabel(img);
         labelImg.setBounds(0, 0, FrameSize.WIDTH.getValue(), FrameSize.HEIGHT.getValue());
         this.btnBuy = new JButton("ACQUISTO");
-        this.btnBuy.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C21.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
+        this.btnBuy.setBounds(W1, H1, W3, H2);
         labelImg.add(btnBuy);
         this.btnRent = new JButton("NOLEGGIO");
-        this.btnRent.setBounds(FrameSize.WIDTH.getValue() / 2, (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
+        this.btnRent.setBounds(W2, H1, W3, H2);
         labelImg.add(btnRent);
         this.btnSkipass = new JButton("SKIPASS");
-        this.btnSkipass.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C21.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C18.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
+        this.btnSkipass.setBounds(W1, H4, W3, H2);
         labelImg.add(btnSkipass);
         this.btnStorage = new JButton("DEPOSITO");
-        this.btnStorage.setBounds(FrameSize.WIDTH.getValue() / 2, (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C18.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
+        this.btnStorage.setBounds(W2, H4, W3, H2);
         labelImg.add(btnStorage);
         this.btnInstructor = new JButton("MAESTRO");
-        this.btnInstructor.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C21.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C10.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
+        this.btnInstructor.setBounds(W1, H5, W3, H2);
         labelImg.add(btnInstructor);
         this.btnTornaMenu = new JButton("Torna al menu'");
-        this.btnTornaMenu.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C6.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
+        this.btnTornaMenu.setBounds(W4, H3, W3, H2);
         labelImg.add(btnTornaMenu);
         final ImageIcon imgCart = new ImageIcon(getClass().getResource("/carrello.gif"));
         this.btnCart = new JButton(imgCart);
-        final Image scaledImages = imgCart.getImage().getScaledInstance((int) (FrameSize.WIDTH.getValue() / Dimension.W_C19.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()), Image.SCALE_DEFAULT);
+        final Image scaledImages = imgCart.getImage().getScaledInstance((int) (FrameSize.WIDTH.getValue() / 12), (int) (FrameSize.HEIGHT.getValue() / 10), Image.SCALE_DEFAULT);
         imgCart.setImage(scaledImages);
-        this.btnCart.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C1.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C19.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
+        this.btnCart.setBounds(W5, H3, W6, H2);
         labelImg.add(btnCart);
         this.add(labelImg);
         this.setLayout(null);

@@ -25,6 +25,23 @@ public class PanelLoginAdminImpl extends JPanel implements PanelLoginAdmin {
     private final JButton login;
     private final JButton btnReturnMenu;
 
+    private static final int W1 = FrameSize.WIDTH.getValue() / 15;
+    private static final int W2 = FrameSize.WIDTH.getValue() / 6;
+    private static final int W3 = FrameSize.WIDTH.getValue() / 2;
+    private static final int W4 = FrameSize.WIDTH.getValue() / 4;
+    private static final int W5 = (int) (FrameSize.WIDTH.getValue() / 1.5);
+    private static final int W6 = FrameSize.WIDTH.getValue() / 5;
+    private static final int H1 = FrameSize.HEIGHT.getValue() / 25;
+    private static final int H2 = FrameSize.HEIGHT.getValue() / 15;
+    private static final int H3 = FrameSize.HEIGHT.getValue() / 3;
+    private static final int H4 = FrameSize.HEIGHT.getValue() / 5;
+    private static final int H5 = FrameSize.HEIGHT.getValue() / 20;
+    private static final int H6 = (int) (FrameSize.HEIGHT.getValue() / 1.3);
+    private static final int H7 = FrameSize.HEIGHT.getValue() / 10;
+
+    private static final int LAB = FrameSize.WIDTH.getValue() / 20;
+    private static final int LAB1 = FrameSize.WIDTH.getValue() / 25;
+
     /**
      * panel login admin constructor.
      */
@@ -38,35 +55,35 @@ public class PanelLoginAdminImpl extends JPanel implements PanelLoginAdmin {
         labelImg.setBounds(0, 0, FrameSize.WIDTH.getValue(), FrameSize.HEIGHT.getValue());
         //TITOLO
         final JLabel labLoginAdmin = new JLabel("LOGIN ADMIN");
-        labLoginAdmin.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C20.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C24.getDimension()), FrameSize.WIDTH.getValue(), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C22.getDimension()));
-        labLoginAdmin.setFont(new Font("Tahoma", Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB.getDimension())));
+        labLoginAdmin.setBounds(W1, H1, FrameSize.WIDTH.getValue(), H2);
+        labLoginAdmin.setFont(new Font("Tahoma", Font.PLAIN, LAB));
         labLoginAdmin.setForeground(Color.RED);
         labelImg.add(labLoginAdmin);
         //USER
         final JLabel labusername = new JLabel("Username");
-        labusername.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C16.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C18.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        labusername.setFont(new Font("Tahoma", Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB1.getDimension())));
+        labusername.setBounds(W2, H4, W4, H5);
+        labusername.setFont(new Font("Tahoma", Font.PLAIN, LAB1));
         labusername.setForeground(Color.RED);
         labelImg.add(labusername);
         this.username = new JTextField();
-        this.username.setBounds((int) (FrameSize.WIDTH.getValue() / 2), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C18.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
+        this.username.setBounds(W3, H4, W4, H5);
         labelImg.add(username);
         //PASSWORD
         final JLabel labpassword = new JLabel("Password");
-        labpassword.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C16.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C13.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        labpassword.setFont(new Font("Tahoma", Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB1.getDimension())));
+        labpassword.setBounds(W2, H3, W4, H5);
+        labpassword.setFont(new Font("Tahoma", Font.PLAIN, LAB1));
         labpassword.setForeground(Color.RED);
         labelImg.add(labpassword);
         this.password = new JPasswordField();
-        this.password.setBounds((int) (FrameSize.WIDTH.getValue() / 2), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C13.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
+        this.password.setBounds(W3, H3, W4, H5);
         labelImg.add(password);
         //BOTTONE LOGIN
         this.login = new JButton("Login");
-        this.login.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C15.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
+        this.login.setBounds(W6, H6, W4, H7);
         labelImg.add(login);
         //BOTTONE MENU
         this.btnReturnMenu = new JButton("Torna al menu'");
-        this.btnReturnMenu.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C3.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
+        this.btnReturnMenu.setBounds(W5, H6, W4, H7);
         labelImg.add(btnReturnMenu);
         this.add(labelImg);
         this.setLayout(null);

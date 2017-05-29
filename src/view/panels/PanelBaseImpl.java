@@ -22,6 +22,7 @@ public class PanelBaseImpl extends JPanel implements PanelBase {
     private final JPanel panelWelcome;
     private final JButton btnUser;
     private final JButton btnAdmin;
+    private static final int LAB = FrameSize.WIDTH.getValue() / 20;
     private static final int WC = FrameSize.WIDTH.getValue() / 6;
     private static final int HC = (int) (FrameSize.HEIGHT.getValue() / 1.3);
     private static final int WC1 = (int) (FrameSize.WIDTH.getValue() / 1.8);
@@ -50,7 +51,7 @@ public class PanelBaseImpl extends JPanel implements PanelBase {
         //TITOLO
         final JLabel benvenuto = new JLabel("Benvenuto in SkiCenter Manager");
         benvenuto.setBounds(WCT, HCT, FrameSize.WIDTH.getValue(), HC1);
-        benvenuto.setFont(new Font("Tahoma", Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB.getDimension())));
+        benvenuto.setFont(new Font("Tahoma", Font.PLAIN, LAB));
         benvenuto.setForeground(Color.RED);
         this.btnUser = new JButton("Accedi come utente");
         this.btnUser.setBounds(WC, HC, WC2, HC1);
