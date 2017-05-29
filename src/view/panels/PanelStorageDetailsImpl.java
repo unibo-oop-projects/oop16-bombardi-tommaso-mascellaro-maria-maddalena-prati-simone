@@ -165,7 +165,7 @@ public class PanelStorageDetailsImpl extends JPanel implements PanelStorageDetai
     @Override
     public void removeDetails() {
         this.p1.remove(labImg);
-        this.p2.remove(labTitle);
+        this.pn.remove(labTitle);
         this.p2.remove(labQuantity);
         this.p2.remove(quantity);
         this.p2.remove(labPrice);

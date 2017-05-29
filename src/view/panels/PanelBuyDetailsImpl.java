@@ -175,7 +175,7 @@ public class PanelBuyDetailsImpl extends JPanel implements PanelBuyDetails {
     public void removeDetails() {
         this.p1.remove(labImg);
         this.p2.remove(comboSize);
-        this.p2.remove(labTitle);
+        this.pn.remove(labTitle);
         this.p2.remove(labSize);
         this.p2.remove(labQuantity);
         this.p2.remove(quantity);
