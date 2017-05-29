@@ -1,10 +1,14 @@
 package view.panels;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Container;
 import java.awt.Font;
+import java.awt.GridLayout;
 import java.awt.Image;
 import java.util.Optional;
 
+import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -33,16 +37,31 @@ public class PanelStorageDetailsImpl extends JPanel implements PanelStorageDetai
     private JTextField days;
     private JTextField quantity;
     private Optional<Object2> obj;
+    private final JPanel pn;
+    private final JPanel p1;
+    private final JPanel p2;
+    private JLabel emp;
   //COLORE
     private static final int C1 = 171;
     private static final int C2 = 205;
     private static final int C3 = 239;
-
+    private static final int BOR = 20;
+    private static final int NUM_RIG = 9;
+    private static final int LAB = 17;
+    private static final String MYFONT = "Tahoma";
+   /**
+    * reset component after error or add cart.
+    */
     private void resetComp() {
         this.days.setText("1");
         this.quantity.setText("1");
         this.labPrice.setText("");
     }
+    /**
+     * set price of object.
+     * @param s
+     *        price
+     */
     private void setPriceLabel(final String s) {
         this.labPrice.setText("Prezzo = " + s + " Euro");
     }
@@ -52,10 +71,24 @@ public class PanelStorageDetailsImpl extends JPanel implements PanelStorageDetai
     public PanelStorageDetailsImpl() {
         super();
         this.ci = Controller.getController();
+        this.pn = new JPanel();
+        this.p1 = new JPanel();
+        this.p2 = new JPanel();
+        final Container x = new Container();
+        final JPanel ps = new JPanel();
+        this.setBorder(BorderFactory.createEmptyBorder(BOR, BOR, BOR, BOR));
+        this.setLayout(new BorderLayout());
+        this.add(pn, BorderLayout.NORTH);
+        this.add(x, BorderLayout.CENTER);
+        this.add(ps, BorderLayout.SOUTH);
+        x.setLayout(new GridLayout(1, 2, 10, 10));
+        x.add(p1);
+        x.add(p2);
+        this.p2.setLayout(new GridLayout(NUM_RIG, 1));
         this.obj = Optional.empty();
         final JButton btnAddCart = new JButton("Aggiungi al carrello");
-        btnAddCart.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C21.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C14.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
-        this.add(btnAddCart);
+        btnAddCart.setFont(new Font(MYFONT, Font.PLAIN, LAB));
+        ps.add(btnAddCart);
         //AGGIUNGI AL CARRELLO UN DEPOSITO
         btnAddCart.addActionListener(e-> {
             try {
@@ -68,8 +101,8 @@ public class PanelStorageDetailsImpl extends JPanel implements PanelStorageDetai
         });
 
         final JButton btnPrice = new JButton("Calcola Prezzo");
-        btnPrice.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C11.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C14.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
-        this.add(btnPrice);
+        btnPrice.setFont(new Font(MYFONT, Font.PLAIN, LAB));
+        ps.add(btnPrice);
         //CALCOLA PREZZO
         btnPrice.addActionListener(e-> {
             try {
@@ -81,21 +114,25 @@ public class PanelStorageDetailsImpl extends JPanel implements PanelStorageDetai
         });
 
         this.btnRetMenu = new JButton("Pagina precedente");
-        this.btnRetMenu.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C6.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C14.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
-        this.add(btnRetMenu);
+        this.btnRetMenu.setFont(new Font(MYFONT, Font.PLAIN, LAB));
+        ps.add(btnRetMenu);
 
         final ImageIcon imgCart = new ImageIcon(getClass().getResource("/carrello.gif"));
         this.btnCart = new JButton(imgCart);
         final Image scaledImage = imgCart.getImage().getScaledInstance((int) (FrameSize.WIDTH.getValue() / Dimension.W_C19.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()), Image.SCALE_DEFAULT);
 
         imgCart.setImage(scaledImage);
-        this.btnCart.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C1.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C1.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C19.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C21.getDimension()));
-        this.add(btnCart);
+        ps.add(btnCart);
+        btnCart.setOpaque(false);
+        btnCart.setContentAreaFilled(false);
+        btnCart.setBorderPainted(false);
 
         final Color bluette = new Color(C1, C2, C3);
         this.setBackground(bluette);
-
-        this.setLayout(null);
+        this.p1.setBackground(bluette);
+        this.p2.setBackground(bluette);
+        ps.setBackground(bluette);
+        pn.setBackground(bluette);
         this.setVisible(false);
 
     }
@@ -105,40 +142,35 @@ public class PanelStorageDetailsImpl extends JPanel implements PanelStorageDetai
         final Image scaledImage = img.getImage().getScaledInstance((int) (FrameSize.WIDTH.getValue() / 3), FrameSize.HEIGHT.getValue() / 2, Image.SCALE_DEFAULT);
         img.setImage(scaledImage);
         this.labImg = new JLabel(img);
-        this.labImg.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C20.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C22.getDimension()), (int) (FrameSize.WIDTH.getValue() / 3), FrameSize.HEIGHT.getValue() / 2);
-        this.add(labImg);
+        this.p1.add(labImg);
         this.labTitle = new JLabel(obj.get().getDescription());
-        this.labTitle.setBounds((int) (FrameSize.WIDTH.getValue() / 2), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()), FrameSize.WIDTH.getValue() / 2, (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C22.getDimension()));
-        this.labTitle.setFont(new Font("Tahoma", Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB.getDimension())));
+        this.labTitle.setFont(new Font(MYFONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB.getDimension())));
         this.labTitle.setForeground(Color.RED);
-        this.add(labTitle);
+        this.pn.add(labTitle);
         this.labQuantity = new JLabel("Numero di articoli (1-10)");
-        this.labQuantity.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C7.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C18.getDimension()), FrameSize.WIDTH.getValue() / 4, (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        this.add(labQuantity);
+        this.p2.add(labQuantity);
         this.quantity = new JTextField("1");
-        this.quantity.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C3.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C18.getDimension()), FrameSize.WIDTH.getValue() / 4, (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        this.add(quantity);
+        this.p2.add(quantity);
         this.labDays = new JLabel("Numero giorni (1-20)");
-        this.labDays.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C7.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension
-                .H_C13.getDimension()), (int) (FrameSize.WIDTH.getValue() / Dimension.W_C12.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        this.add(labDays);
+        this.p2.add(labDays);
         this.days = new JTextField("1");
-        this.days.setBounds((int) (FrameSize.WIDTH.getValue() / Dimension.W_C3.getDimension()), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C13.getDimension()), FrameSize.WIDTH.getValue() / 4, (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        this.add(days);
+        this.p2.add(days);
+        this.emp = new JLabel("");
+        this.p2.add(emp);
         this.labPrice = new JLabel();
-        this.labPrice.setBounds((int) (FrameSize.WIDTH.getValue() / 2), (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C7.getDimension()), FrameSize.WIDTH.getValue() / 2, (int) (FrameSize.HEIGHT.getValue() / Dimension.H_C23.getDimension()));
-        this.labPrice.setFont(new Font("Tahoma", Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB3.getDimension())));
-        this.add(labPrice);
+        this.labPrice.setFont(new Font(MYFONT, Font.PLAIN, (int) (FrameSize.WIDTH.getValue() / Dimension.FONT_LAB3.getDimension())));
+        this.p2.add(labPrice);
     }
     @Override
     public void removeDetails() {
-        this.remove(labImg);
-        this.remove(labTitle);
-        this.remove(labQuantity);
-        this.remove(quantity);
-        this.remove(labPrice);
-        this.remove(labDays);
-        this.remove(days);
+        this.p1.remove(labImg);
+        this.p2.remove(labTitle);
+        this.p2.remove(labQuantity);
+        this.p2.remove(quantity);
+        this.p2.remove(labPrice);
+        this.p2.remove(labDays);
+        this.p2.remove(days);
+        this.p2.remove(emp);
     }
     @Override
     public void setObject(final Object2 ob) {
