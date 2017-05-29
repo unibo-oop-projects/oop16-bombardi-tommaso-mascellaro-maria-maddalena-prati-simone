@@ -1,4 +1,4 @@
-package test;
+package test.user;
 //CHECKSTYLE:OFF
 import static org.junit.Assert.*;
 
@@ -6,11 +6,11 @@ import java.util.*;
 
 import controller.Controller;
 import model.admin.Pair;
-import model.admin.enums.Instructor;
-import model.admin.enums.Object1;
-import model.admin.enums.Object2;
-import model.admin.enums.Season;
-import model.admin.enums.Skipass;
+import model.admin.products.Instructor;
+import model.admin.products.Object1;
+import model.admin.products.Object2;
+import model.admin.products.Season;
+import model.admin.products.Skipass;
 
 /**
  * 
@@ -23,7 +23,7 @@ public class Test {
     @org.junit.Test //NOPMD
     public void testLogin() {
         // Istanzio la classe user
-        final Controller ci = new Controller();
+        final Controller ci = Controller.getController();
 
         //----------LOGIN ADMIN----------
         //login with correct admin
@@ -77,7 +77,7 @@ public class Test {
     @org.junit.Test //NOPMD
     public void testCart() {
         // Istanzio la classe user
-        final Controller ci = new Controller();
+        final Controller ci = Controller.getController();
 
         //buy an object
         ci.addBuyObject(Object1.GLOVES, "5");
@@ -172,7 +172,7 @@ public class Test {
     @org.junit.Test //NOPMD
     public void testPayment() {
         // Istanzio la classe user
-        final Controller ci = new Controller();
+        final Controller ci = Controller.getController();
         //test correct credit card details
         ci.pay(new Pair<>("Geralt of Rivia", "1234567891234567"), new Pair<>("12/2020", "123")); //NOPMD
         //test wrong owner name
