@@ -65,14 +65,6 @@ public interface ControllerOut {
      * @return a set with all seasons (enum values) ordered by importance
      */
     Set<Season> getSeasons();
-    /**
-     * Get operation types.
-     * 
-     * @param op
-     *              set of operation keys where i search the types
-     * @return a set with all operation types in alphabetical order
-     */
-    Set<String> getOperationTypes(Set<Integer> op);
 
 
     /**
@@ -225,6 +217,14 @@ public interface ControllerOut {
      * @return an ordered set with the keys of all the operations of this type done in the store by this user
      */
     Set<Integer> getUserAndTypeOperations(String user, String type);
+    /**
+     * Get operation types.
+     * 
+     * @param op
+     *              set of operation keys where i search the types
+     * @return a set with all operation types in alphabetical order
+     */
+    Set<String> getOperationTypes(Set<Integer> op);
 
 
     /**

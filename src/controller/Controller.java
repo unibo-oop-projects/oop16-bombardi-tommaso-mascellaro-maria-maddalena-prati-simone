@@ -143,10 +143,6 @@ public final class Controller extends Utilities implements ControllerIn, Control
     public Set<Season> getSeasons() {
         return MA.getSeasons();
     }
-    @Override
-    public Set<String> getOperationTypes(final Set<Integer> op) {
-        return MA.getOperationTypes(op);
-    }
 
 
     @Override
@@ -341,6 +337,10 @@ public final class Controller extends Utilities implements ControllerIn, Control
     @Override
     public Set<Integer> getUserAndTypeOperations(final String user, final String type) {
         return MA.getUserAndTypeOperations(user, type);
+    }
+    @Override
+    public Set<String> getOperationTypes(final Set<Integer> op) {
+        return MA.getOperationTypes(op);
     }
 
 

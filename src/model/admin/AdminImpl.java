@@ -104,14 +104,6 @@ public final class AdminImpl extends Demo implements Admin {
         set.addAll(Arrays.asList(Season.values()));
         return set;
     }
-    @Override
-    public Set<String> getOperationTypes(final Set<Integer> op) {
-        final Set<String> set = new TreeSet<>((final String s1, final String s2) -> s1.compareTo(s2));
-        op.stream().filter(elem -> this.getAllOperations().contains(elem)
-                && !set.contains(this.getOperations().get(elem).getY().getDescription())).
-                    forEach(elem -> set.add(this.getOperations().get(elem).getY().getDescription()));
-        return set;
-    }
 
 
     @Override
@@ -170,6 +162,14 @@ public final class AdminImpl extends Demo implements Admin {
     private Set<Integer> getSelectOperations(final Predicate<Integer> pred) {
         final Set<Integer> set = new TreeSet<>((final Integer i1, final Integer i2) -> Integer.compare(i1, i2));
         this.getOperations().keySet().stream().filter(pred).forEach(elem -> set.add(elem));
+        return set;
+    }
+    @Override
+    public Set<String> getOperationTypes(final Set<Integer> op) {
+        final Set<String> set = new TreeSet<>((final String s1, final String s2) -> s1.compareTo(s2));
+        op.stream().filter(elem -> this.getAllOperations().contains(elem)
+                && !set.contains(this.getOperations().get(elem).getY().getDescription())).
+                    forEach(elem -> set.add(this.getOperations().get(elem).getY().getDescription()));
         return set;
     }
 
