@@ -1,4 +1,4 @@
-package view.panels.user.store;
+package view.panels.store;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -11,7 +11,6 @@ import java.util.Optional;
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
-import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -19,54 +18,45 @@ import javax.swing.JTextField;
 
 import controller.Controller;
 import model.admin.products.RentObject;
-import model.admin.products.Season;
 import view.panels.FrameSize;
 import view.panels.interfaces.PanelRentStorageDetails;
 /**
- * 
- * class panel rent details.
+ * panel storage details class.
  *
  */
-public class PanelRentDetailsImpl extends JPanel implements PanelRentStorageDetails {
+public class PanelStorageDetailsImpl extends JPanel implements PanelRentStorageDetails {
 
     private static final long serialVersionUID = 1L;
-    private final transient Controller ci;
+    private final Controller ci;
     private final JButton btnRetMenu;
     private final JButton btnCart;
     private JLabel labImg;
-    private JLabel labSize;
     private JLabel labQuantity;
     private JLabel labTitle;
     private JLabel labPrice;
-    private JLabel labSeason;
-    private JComboBox<String> comboSeason;
     private JLabel labDays;
     private JTextField days;
-    private JComboBox<String> comboSize;
     private JTextField quantity;
+    private Optional<RentObject> obj;
     private final JPanel pn;
     private final JPanel p1;
     private final JPanel p2;
     private JLabel emp;
-    private JLabel emp1;
-    private final String[] size = new String[] {"Small", "Medium", "Large"};
-    private transient Optional<RentObject> obj;
+  //COLORE
     private static final int C1 = 171;
     private static final int C2 = 205;
     private static final int C3 = 239;
     private static final int BOR = FrameSize.WIDTH.getValue() / 40;
-    private static final int GAP = FrameSize.WIDTH.getValue() / 30;
+    private static final int NUM_RIG = 9;
     private static final int LAB = FrameSize.WIDTH.getValue() / 40;
     private static final int LAB2 = FrameSize.WIDTH.getValue() / 30;
     private static final String MYFONT = "Tahoma";
-    /**
-     * reset component after error or add cart.
-     */
+   /**
+    * reset component after error or add cart.
+    */
     private void resetComp() {
         this.days.setText("1");
         this.quantity.setText("1");
-        this.comboSeason.setSelectedIndex(0);
-        this.comboSize.setSelectedIndex(0);
         this.labPrice.setText("");
     }
     /**
@@ -75,118 +65,100 @@ public class PanelRentDetailsImpl extends JPanel implements PanelRentStorageDeta
      *        price
      */
     private void setPriceLabel(final String s) {
-        this.labPrice.setText(s + " Euro");
+        this.labPrice.setText("Prezzo = " + s + " Euro");
     }
     /**
-     * panel rent constructor.
+     * panel storage details constructor.
      */
-    public PanelRentDetailsImpl() {
+    public PanelStorageDetailsImpl() {
         super();
         this.ci = Controller.getController();
-        this.obj = Optional.empty();
-        this.setLayout(new BorderLayout());
-        this.setBorder(BorderFactory.createEmptyBorder(BOR, BOR, BOR, BOR));
-
-        final Container x = new Container();
         this.pn = new JPanel();
+        this.p1 = new JPanel();
+        this.p2 = new JPanel();
+        final Container x = new Container();
         final JPanel ps = new JPanel();
+        this.setBorder(BorderFactory.createEmptyBorder(BOR, BOR, BOR, BOR));
+        this.setLayout(new BorderLayout());
         this.add(pn, BorderLayout.NORTH);
         this.add(x, BorderLayout.CENTER);
         this.add(ps, BorderLayout.SOUTH);
         x.setLayout(new GridLayout(1, 2));
-        this.p1 = new JPanel();
-        this.p2 = new JPanel();
-        this.p2.setLayout(new GridLayout(8, 2, GAP, GAP));
         x.add(p1);
         x.add(p2);
-        //BOTTONE AGGIUNGI AL CARRELLO
+        this.p2.setLayout(new GridLayout(NUM_RIG, 1));
+        this.obj = Optional.empty();
         final JButton btnAddCart = new JButton("Aggiungi al carrello");
         btnAddCart.setFont(new Font(MYFONT, Font.PLAIN, LAB));
         ps.add(btnAddCart);
+        //AGGIUNGI AL CARRELLO UN DEPOSITO
         btnAddCart.addActionListener(e-> {
             try {
-                ci.addRent(this.obj.get(), this.quantity.getText(), this.days.getText(), ci.getSeason(this.comboSeason.getSelectedItem().toString()).get());
+                ci.addStorage(this.obj.get(), this.quantity.getText(), this.days.getText());
                 JOptionPane.showMessageDialog(null, "Prodotto aggiunto al carrello");
             } catch (IllegalArgumentException exc) {
                 JOptionPane.showMessageDialog(null, "Il numero di oggetti deve essere compreso tra 1 e 10 e il numero di giorni tra 1 e 20");
             }
             resetComp();
         });
-        //BOTTONE PREZZO
+
         final JButton btnPrice = new JButton("Calcola Prezzo");
         btnPrice.setFont(new Font(MYFONT, Font.PLAIN, LAB));
         ps.add(btnPrice);
+        //CALCOLA PREZZO
         btnPrice.addActionListener(e-> {
             try {
-                setPriceLabel(ci.getRentPrice(this.obj.get(), this.quantity.getText(), this.days.getText(), ci.getSeason(this.comboSeason.getSelectedItem().toString()).get()));
+                setPriceLabel(ci.getStoragePrice(this.obj.get(), this.quantity.getText(), this.days.getText()));
             } catch (IllegalArgumentException exc) {
                 JOptionPane.showMessageDialog(null, "Il numero di oggetti deve essere compreso tra 1 e 10 e il numero di giorni tra 1 e 20");
                 resetComp();
             }
         });
-        //BOTTONE MENU
+
         this.btnRetMenu = new JButton("Pagina precedente");
         this.btnRetMenu.setFont(new Font(MYFONT, Font.PLAIN, LAB));
         ps.add(btnRetMenu);
-        //BOTTONE CARRELLO
+
         final ImageIcon imgCart = new ImageIcon(getClass().getResource("/carrello.gif"));
         this.btnCart = new JButton(imgCart);
         final Image scaledImage = imgCart.getImage().getScaledInstance((int) (FrameSize.WIDTH.getValue() / 12), (int) (FrameSize.HEIGHT.getValue() / 10), Image.SCALE_DEFAULT);
+
         imgCart.setImage(scaledImage);
+        ps.add(btnCart);
         btnCart.setOpaque(false);
         btnCart.setContentAreaFilled(false);
         btnCart.setBorderPainted(false);
-        ps.add(btnCart);
+
         final Color bluette = new Color(C1, C2, C3);
         this.setBackground(bluette);
-        this.pn.setBackground(bluette);
-        x.setBackground(bluette);
-        ps.setBackground(bluette);
         this.p1.setBackground(bluette);
         this.p2.setBackground(bluette);
+        ps.setBackground(bluette);
+        pn.setBackground(bluette);
         this.setVisible(false);
 
     }
     @Override
     public void addDetails() {
         final ImageIcon img = new ImageIcon(getClass().getResource(obj.get().getImage()));
-        final Image scaledImage = img.getImage().getScaledInstance(FrameSize.WIDTH.getValue() / 3, FrameSize.HEIGHT.getValue() / 2, Image.SCALE_DEFAULT);
+        final Image scaledImage = img.getImage().getScaledInstance((int) (FrameSize.WIDTH.getValue() / 3), FrameSize.HEIGHT.getValue() / 2, Image.SCALE_DEFAULT);
         img.setImage(scaledImage);
         this.labImg = new JLabel(img);
         this.p1.add(labImg);
-        //TITOLO
         this.labTitle = new JLabel(obj.get().getDescription());
         this.labTitle.setFont(new Font(MYFONT, Font.PLAIN, LAB2));
         this.labTitle.setForeground(Color.RED);
         this.pn.add(labTitle);
-        //TAGLIA
-        this.labSize = new JLabel("Seleziona la taglia");
-        this.p2.add(labSize);
-        this.comboSize = new JComboBox<String>(size);
-        this.p2.add(comboSize);
-        //STAGIONE
-        this.labSeason = new JLabel("Seleziona il periodo");
-        this.p2.add(labSeason);
-        this.comboSeason = new JComboBox<String>();
-        for (final Season elem : ci.getSeasons()) {
-            this.comboSeason.addItem(elem.getPeriod());
-        }
-        this.p2.add(comboSeason);
-        //QUANTITA'
         this.labQuantity = new JLabel("Numero di articoli (1-10)");
         this.p2.add(labQuantity);
         this.quantity = new JTextField("1");
         this.p2.add(quantity);
-        //DURATA
-        this.labDays = new JLabel("Inserisci la durata (1-20)");
+        this.labDays = new JLabel("Numero giorni (1-20)");
         this.p2.add(labDays);
         this.days = new JTextField("1");
         this.p2.add(days);
-        //PREZZO
         this.emp = new JLabel("");
         this.p2.add(emp);
-        this.emp1 = new JLabel("");
-        this.p2.add(emp1);
         this.labPrice = new JLabel();
         this.labPrice.setFont(new Font(MYFONT, Font.PLAIN, LAB2));
         this.p2.add(labPrice);
@@ -194,18 +166,13 @@ public class PanelRentDetailsImpl extends JPanel implements PanelRentStorageDeta
     @Override
     public void removeDetails() {
         this.p1.remove(labImg);
-        this.p2.remove(comboSize);
         this.pn.remove(labTitle);
-        this.p2.remove(labSize);
         this.p2.remove(labQuantity);
         this.p2.remove(quantity);
         this.p2.remove(labPrice);
         this.p2.remove(labDays);
-        this.p2.remove(comboSeason);
-        this.p2.remove(labSeason);
         this.p2.remove(days);
         this.p2.remove(emp);
-        this.p2.remove(emp1);
     }
     @Override
     public void setObject(final RentObject ob) {
@@ -216,15 +183,15 @@ public class PanelRentDetailsImpl extends JPanel implements PanelRentStorageDeta
         this.obj = Optional.empty();
     }
     @Override
-    public JPanel getPanel() {
-        return this;
-    }
-    @Override
     public JButton getBtnPrev() {
         return this.btnRetMenu;
     }
     @Override
     public JButton getBtnCart() {
         return this.btnCart;
+    }
+    @Override
+    public JPanel getPanel() {
+        return this;
     }
 }
