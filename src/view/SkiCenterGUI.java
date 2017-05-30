@@ -30,17 +30,17 @@ import view.panels.interfaces.PanelRentStorageDetails;
 import view.panels.interfaces.PanelSkipassInstructor;
 import view.panels.interfaces.PanelTable;
 import view.panels.interfaces.PanelUserOne;
+import view.panels.store.PanelBuyDetailsImpl;
+import view.panels.store.PanelBuyImpl;
+import view.panels.store.PanelInstructorImpl;
+import view.panels.store.PanelRentDetailsImpl;
+import view.panels.store.PanelRentImpl;
+import view.panels.store.PanelSkipassImpl;
+import view.panels.store.PanelStorageDetailsImpl;
+import view.panels.store.PanelStorageImpl;
 import view.panels.user.PanelCartImpl;
 import view.panels.user.PanelPurchaseImpl;
 import view.panels.user.PanelUserOneImpl;
-import view.panels.user.store.PanelBuyDetailsImpl;
-import view.panels.user.store.PanelBuyImpl;
-import view.panels.user.store.PanelInstructorImpl;
-import view.panels.user.store.PanelRentDetailsImpl;
-import view.panels.user.store.PanelRentImpl;
-import view.panels.user.store.PanelSkipassImpl;
-import view.panels.user.store.PanelStorageDetailsImpl;
-import view.panels.user.store.PanelStorageImpl;
 
 /**
  * Main Class for SkiCenter GUI.

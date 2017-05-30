@@ -1,4 +1,4 @@
-package view.panels.user.store;
+package view.panels.store;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
