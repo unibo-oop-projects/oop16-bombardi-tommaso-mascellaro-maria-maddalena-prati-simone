@@ -1,4 +1,4 @@
-package view.panels;
+package view.panels.admin;
 
 import java.awt.Color;
 import java.awt.Font;
@@ -11,7 +11,7 @@ import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 
-
+import view.panels.FrameSize;
 import view.panels.interfaces.PanelLoginAdmin;
 /**
  * 

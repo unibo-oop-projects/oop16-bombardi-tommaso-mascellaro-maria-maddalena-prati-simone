@@ -1,4 +1,4 @@
-package view.panels;
+package view.panels.user.store;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -18,6 +18,7 @@ import javax.swing.JTextField;
 import controller.Controller;
 import model.admin.products.Season;
 import model.admin.products.Skipass;
+import view.panels.FrameSize;
 import view.panels.interfaces.PanelSkipassInstructor;
 /**
  * 
