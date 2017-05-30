@@ -18,12 +18,12 @@ import javax.swing.JTextField;
 import controller.Controller;
 import model.admin.products.Instructor;
 import model.admin.products.Season;
-import view.panels.interfaces.PanelInstructor;
+import view.panels.interfaces.PanelSkipassInstructor;
 /**
  * 
  * panel instructor class. 
  */
-public class PanelInstructorImpl extends JPanel implements PanelInstructor {
+public class PanelInstructorImpl extends JPanel implements PanelSkipassInstructor {
     private static final long serialVersionUID = 1L;
     private final JLabel labPrice;
     private final JComboBox<String> listHours;

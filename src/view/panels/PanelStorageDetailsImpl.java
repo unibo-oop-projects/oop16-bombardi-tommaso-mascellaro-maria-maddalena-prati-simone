@@ -18,12 +18,12 @@ import javax.swing.JTextField;
 
 import controller.Controller;
 import model.admin.products.RentObject;
-import view.panels.interfaces.PanelStorageDetails;
+import view.panels.interfaces.PanelRentStorageDetails;
 /**
  * panel storage details class.
  *
  */
-public class PanelStorageDetailsImpl extends JPanel implements PanelStorageDetails {
+public class PanelStorageDetailsImpl extends JPanel implements PanelRentStorageDetails {
 
     private static final long serialVersionUID = 1L;
     private final Controller ci;

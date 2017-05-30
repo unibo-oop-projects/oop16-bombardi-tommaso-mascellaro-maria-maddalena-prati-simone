@@ -20,13 +20,13 @@ import javax.swing.JTextField;
 import controller.Controller;
 import model.admin.products.RentObject;
 import model.admin.products.Season;
-import view.panels.interfaces.PanelRentDetails;
+import view.panels.interfaces.PanelRentStorageDetails;
 /**
  * 
  * class panel rent details.
  *
  */
-public class PanelRentDetailsImpl extends JPanel implements PanelRentDetails {
+public class PanelRentDetailsImpl extends JPanel implements PanelRentStorageDetails {
 
     private static final long serialVersionUID = 1L;
     private final transient Controller ci;

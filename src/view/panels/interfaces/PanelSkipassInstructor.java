@@ -6,7 +6,7 @@ import javax.swing.JButton;
  * panel skipass interface.
  *
  */
-public interface PanelSkipass  extends Panel {
+public interface PanelSkipassInstructor  extends Panel {
     /**
      * 
      * @return button for panel cart

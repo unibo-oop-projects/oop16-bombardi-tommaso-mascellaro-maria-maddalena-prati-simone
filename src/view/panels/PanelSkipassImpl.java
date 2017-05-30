@@ -18,13 +18,13 @@ import javax.swing.JTextField;
 import controller.Controller;
 import model.admin.products.Season;
 import model.admin.products.Skipass;
-import view.panels.interfaces.PanelSkipass;
+import view.panels.interfaces.PanelSkipassInstructor;
 /**
  * 
  * panel skipass class.
  *
  */
-public class PanelSkipassImpl extends JPanel implements PanelSkipass {
+public class PanelSkipassImpl extends JPanel implements PanelSkipassInstructor {
 
     private static final long serialVersionUID = 1L;
     private final JLabel labPrice;
