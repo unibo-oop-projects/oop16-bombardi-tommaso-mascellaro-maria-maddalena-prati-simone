@@ -1,4 +1,4 @@
-package view.panels;
+package view.panels.user;
 
 import java.awt.Image;
 
@@ -7,6 +7,7 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+import view.panels.FrameSize;
 import view.panels.interfaces.PanelUserOne;
 
 /**

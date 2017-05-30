@@ -1,4 +1,4 @@
-package view.panels;
+package view.panels.user;
 
 import java.awt.Color;
 import java.awt.Container;
@@ -13,6 +13,7 @@ import javax.swing.JTextField;
 import javax.swing.border.LineBorder;
 import javax.swing.border.TitledBorder;
 
+import view.panels.FrameSize;
 import view.panels.interfaces.PanelPurchase;
 /**
  * 

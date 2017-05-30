@@ -1,4 +1,4 @@
-package view.panels;
+package view.panels.admin;
 
 
 import java.awt.BorderLayout;
@@ -10,6 +10,7 @@ import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
 import model.admin.Pair;
+import view.panels.FrameSize;
 import view.panels.interfaces.PanelTable;
 /**
  * 

@@ -14,21 +14,10 @@ import controller.Controller;
 import model.admin.Pair;
 
 import view.panels.FrameSize;
-import view.panels.PanelAdminOneImpl;
 import view.panels.PanelBaseImpl;
-import view.panels.PanelBuyDetailsImpl;
-import view.panels.PanelBuyImpl;
-import view.panels.PanelCartImpl;
-import view.panels.PanelInstructorImpl;
-import view.panels.PanelLoginAdminImpl;
-import view.panels.PanelPurchaseImpl;
-import view.panels.PanelRentDetailsImpl;
-import view.panels.PanelRentImpl;
-import view.panels.PanelSkipassImpl;
-import view.panels.PanelStorageDetailsImpl;
-import view.panels.PanelStorageImpl;
-import view.panels.PanelTableImpl;
-import view.panels.PanelUserOneImpl;
+import view.panels.admin.PanelAdminOneImpl;
+import view.panels.admin.PanelLoginAdminImpl;
+import view.panels.admin.PanelTableImpl;
 import view.panels.interfaces.PanelAdminOne;
 import view.panels.interfaces.PanelBase;
 import view.panels.interfaces.PanelBuy;
@@ -41,6 +30,17 @@ import view.panels.interfaces.PanelRentStorageDetails;
 import view.panels.interfaces.PanelSkipassInstructor;
 import view.panels.interfaces.PanelTable;
 import view.panels.interfaces.PanelUserOne;
+import view.panels.user.PanelCartImpl;
+import view.panels.user.PanelPurchaseImpl;
+import view.panels.user.PanelUserOneImpl;
+import view.panels.user.store.PanelBuyDetailsImpl;
+import view.panels.user.store.PanelBuyImpl;
+import view.panels.user.store.PanelInstructorImpl;
+import view.panels.user.store.PanelRentDetailsImpl;
+import view.panels.user.store.PanelRentImpl;
+import view.panels.user.store.PanelSkipassImpl;
+import view.panels.user.store.PanelStorageDetailsImpl;
+import view.panels.user.store.PanelStorageImpl;
 
 /**
  * Main Class for SkiCenter GUI.

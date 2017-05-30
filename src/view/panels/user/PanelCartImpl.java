@@ -1,4 +1,4 @@
-package view.panels;
+package view.panels.user;
 
 import java.awt.Color;
 import java.awt.Component;
@@ -15,6 +15,7 @@ import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 
 import model.admin.Pair;
+import view.panels.FrameSize;
 import view.panels.interfaces.PanelCart;
 
 /**

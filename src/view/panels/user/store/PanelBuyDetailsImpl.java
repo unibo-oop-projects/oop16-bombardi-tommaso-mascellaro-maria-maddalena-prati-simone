@@ -1,4 +1,4 @@
-package view.panels;
+package view.panels.user.store;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -19,6 +19,7 @@ import javax.swing.JTextField;
 
 import controller.Controller;
 import model.admin.products.BuyObject;
+import view.panels.FrameSize;
 import view.panels.interfaces.PanelBuyDetails;
 /**
  * 
