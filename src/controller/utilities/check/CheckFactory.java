@@ -10,13 +10,13 @@ public interface CheckFactory {
      * 
      * @return the check number generator that i will use in this application
      */
-    CheckNumberGenerator getCheckNum();
+    CheckNumber getCheckNum();
 
     /**
      * Check string.
      * 
      * @return the check string generator that i will use in this application
      */
-    CheckStringGenerator getCheckStr();
+    CheckString getCheckStr();
 
 }

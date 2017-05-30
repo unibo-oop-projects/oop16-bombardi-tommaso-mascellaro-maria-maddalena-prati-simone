@@ -26,7 +26,7 @@ public final class CheckFactoryImpl implements CheckFactory {
     }
 
     @Override
-    public CheckNumberGenerator getCheckNum() {
+    public CheckNumber getCheckNum() {
         return new CheckNumberGenerator(new CheckNumber() {
             @Override
             public Optional<Integer> check(final String num, final int max) {
@@ -58,7 +58,7 @@ public final class CheckFactoryImpl implements CheckFactory {
     }
 
     @Override
-    public CheckStringGenerator getCheckStr() {
+    public CheckString getCheckStr() {
         return new CheckStringGenerator(new CheckString() {
             @Override
             public Optional<String> check(final CheckType type, final String str, final int min, final int max) {
