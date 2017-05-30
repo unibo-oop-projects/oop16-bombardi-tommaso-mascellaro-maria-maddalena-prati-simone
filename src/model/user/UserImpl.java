@@ -25,7 +25,7 @@ public final class UserImpl extends Demo implements User {
     /**
      * singleton pattern.
      */
-    public static final User SINGLETON = new UserImpl();
+    private static final User SINGLETON = new UserImpl();
     private static final OperationFactory OPFAC = OperationFactoryImpl.getOperationFactory();
     //CARRELLO
     private final Map<Integer, Operation> cart = new HashMap<>();
