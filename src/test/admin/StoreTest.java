@@ -3,7 +3,6 @@ package test.admin;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
 
 import java.util.Optional;
 
@@ -73,26 +72,37 @@ public class StoreTest {
         //Check buy price with wrong and correct inputs
         try {
             CON.getBuyPrice(BuyObject.GLOVES, "11");
-            fail("It's not possible to buy more than ten objects");
         } catch (Exception e) {
             assertTrue(e.getClass().equals(IllegalArgumentException.class));
         }
         assertEquals("219,80", CON.getBuyPrice(BuyObject.SNOWBOARD_BOOTS, "2"));
-        //Check buy price with wrong and correct inputs
+        //Check rent price with wrong and correct inputs
         try {
-            CON.getBuyPrice(BuyObject.GLOVES, "11");
-            fail("It's not possible to buy more than ten objects");
+            CON.getRentPrice(RentObject.HELMET, "1", "22", Season.OFF_SEASON);
         } catch (Exception e) {
             assertTrue(e.getClass().equals(IllegalArgumentException.class));
         }
-        assertEquals("219,80", CON.getBuyPrice(BuyObject.SNOWBOARD_BOOTS, "2"));
-        //Check buy price with wrong and correct inputs
+        assertEquals("59,20", CON.getRentPrice(RentObject.SNOWBOARD_BOOTS, "2", "4", Season.MID_SEASON));
+        //Check instructor price with wrong and correct inputs
         try {
-            CON.getBuyPrice(BuyObject.GLOVES, "11");
-            fail("It's not possible to buy more than ten objects");
+            CON.getInstructorPrice(Instructor.SKI_2HOURS, "6", Season.MID_SEASON);
         } catch (Exception e) {
             assertTrue(e.getClass().equals(IllegalArgumentException.class));
         }
-        assertEquals("219,80", CON.getBuyPrice(BuyObject.SNOWBOARD_BOOTS, "2"));
+        assertNotEquals("10,00", CON.getInstructorPrice(Instructor.SKI_2HOURS, "1", Season.HIGH_SEASON));
+        //Check skipass price with wrong and correct inputs
+        try {
+            CON.getSkipassPrice(Skipass.FIVE_DAYS, "15", Season.MID_SEASON);
+        } catch (Exception e) {
+            assertTrue(e.getClass().equals(IllegalArgumentException.class));
+        }
+        assertNotEquals("5,00", CON.getSkipassPrice(Skipass.ONE_DAY, "2", Season.OFF_SEASON));
+        //Check storage price with wrong and correct inputs
+        try {
+            CON.getStoragePrice(RentObject.SKIS, "1", "not");
+        } catch (Exception e) {
+            assertTrue(e.getClass().equals(IllegalArgumentException.class));
+        }
+        assertEquals("5,00", CON.getStoragePrice(RentObject.SKIS, "1", "1"));
     }
 }
