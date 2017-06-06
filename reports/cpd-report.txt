@@ -1,0 +1,778 @@
+Found a 59 line (428 tokens) duplication in the following files: 
+Starting at line 54 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelRentImpl.java
+Starting at line 55 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelStorageImpl.java
+
+        title.setFont(new Font("Tahoma", Font.PLAIN, LAB));
+        pn.add(title);
+
+        for (final RentObject obj : ci.getRentAndStorageObjects()) {
+            final ImageIcon icon = new ImageIcon(getClass().getResource(obj.getImage()));
+            final JButton bt = new JButton(icon);
+            final JLabel jl = new JLabel(obj.getDescription());
+            final Image scaledImage = icon.getImage().getScaledInstance((int) (FrameSize.WIDTH.getValue() / 6), (int) (FrameSize.HEIGHT.getValue() / 4), Image.SCALE_DEFAULT);
+            icon.setImage(scaledImage);
+            this.jbMap.put(bt, obj);
+            bt.setOpaque(false);
+            bt.setContentAreaFilled(false);
+            bt.setBorderPainted(false);
+            pc.add(bt);
+            bt.add(jl);
+            jl.setAlignmentY(JLabel.BOTTOM_ALIGNMENT);
+        }
+        final ImageIcon imgCart = new ImageIcon(getClass().getResource("/carrello.gif"));
+        this.btnCart = new JButton(imgCart);
+        final Image scaledImage = imgCart.getImage().getScaledInstance((int) (FrameSize.WIDTH.getValue() / 6), (int) (FrameSize.HEIGHT.getValue() / 4), Image.SCALE_DEFAULT);
+        imgCart.setImage(scaledImage);
+        pc.add(btnCart);
+        final JLabel labCart = new JLabel("Visualizza il carrello");
+        labCart.setAlignmentY(JLabel.BOTTOM_ALIGNMENT);
+        labCart.setForeground(Color.blue);
+        btnCart.add(labCart);
+        btnCart.setOpaque(false);
+        btnCart.setContentAreaFilled(false);
+        btnCart.setBorderPainted(false);
+
+        this.btnRetMenu = new JButton("Pagina precedente");
+        this.btnRetMenu.setFont(new Font("Tahoma", Font.PLAIN, LAB));
+        ps.add(btnRetMenu);
+
+        final Color bluette = new Color(C1, C2, C3);
+        this.setBackground(bluette);
+        pn.setBackground(bluette);
+        pc.setBackground(bluette);
+        ps.setBackground(bluette);
+        this.setVisible(false);
+    }
+    @Override
+    public JPanel getPanel() {
+        return this;
+    }
+
+    @Override
+    public JButton getBtnPrev() {
+        return this.btnRetMenu;
+    }
+    @Override
+    public JButton getBtnCart() {
+        return this.btnCart;
+    }
+    @Override
+    public Map<JButton, RentObject> getBtnObj() {
+        return this.jbMap;
+    }
+}
+=====================================================================
+Found a 30 line (211 tokens) duplication in the following files: 
+Starting at line 140 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelInstructorImpl.java
+Starting at line 135 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelSkipassImpl.java
+
+                    JOptionPane.showMessageDialog(null, "Il numero di allievi deve essere compreso tra 1 e 4");
+                    resetComp();
+                }
+                if (!exc) {
+                    labPrice.setText(" Prezzo = " + price + " Euro");
+                }
+        });
+        //BOTTONE RITORNA AL MENU
+        this.btnRetMenu = new JButton("Pagina precedente");
+        this.btnRetMenu.setFont(new Font(MYFONT, Font.PLAIN, LAB));
+        ps.add(btnRetMenu);
+        this.btnRetMenu.addActionListener(e-> {
+                resetComp();
+        });
+        //CARRELLO
+        final ImageIcon imgCart = new ImageIcon(getClass().getResource("/carrello.gif"));
+        this.btnCart = new JButton(imgCart);
+        final Image scaledImage = imgCart.getImage().getScaledInstance((int) (FrameSize.WIDTH.getValue() / 12), (int) (FrameSize.HEIGHT.getValue() / 10), Image.SCALE_DEFAULT);
+        imgCart.setImage(scaledImage);
+        ps.add(btnCart);
+        btnCart.setOpaque(false);
+        btnCart.setContentAreaFilled(false);
+        btnCart.setBorderPainted(false);
+        this.btnCart.addActionListener(e-> {
+                resetComp();
+        });
+        //SFONDO
+        final Color bluette = new Color(C1, C2, C3);
+        this.setBackground(bluette);
+        pn.setBackground(bluette);
+=====================================================================
+Found a 14 line (135 tokens) duplication in the following files: 
+Starting at line 102 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelBuyDetailsImpl.java
+Starting at line 116 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelStorageDetailsImpl.java
+
+        ps.add(btnPrice);
+        //BOTTONE TORNA AL MENU
+        this.btnRetMenu = new JButton("Pagina precedente");
+        this.btnRetMenu.setFont(new Font(MYFONT, Font.PLAIN, LAB));
+        ps.add(btnRetMenu);
+        //BOTTONE CARRELLO
+        final ImageIcon imgCart = new ImageIcon(getClass().getResource("/carrello.gif"));
+        this.btnCart = new JButton(imgCart);
+        final Image scaledImage = imgCart.getImage().getScaledInstance((int) (FrameSize.WIDTH.getValue() / 12), (int) (FrameSize.HEIGHT.getValue() / 10), Image.SCALE_DEFAULT);
+        imgCart.setImage(scaledImage);
+        ps.add(btnCart);
+        btnCart.setOpaque(false);
+        btnCart.setContentAreaFilled(false);
+        btnCart.setBorderPainted(false);
+=====================================================================
+Found a 15 line (135 tokens) duplication in the following files: 
+Starting at line 121 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelRentDetailsImpl.java
+Starting at line 111 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelStorageDetailsImpl.java
+
+                setPriceLabel(ci.getRentPrice(this.obj.get(), this.quantity.getText(), this.days.getText(), ci.getSeason(this.comboSeason.getSelectedItem().toString()).get()));
+            } catch (IllegalArgumentException exc) {
+                JOptionPane.showMessageDialog(null, "Il numero di oggetti deve essere compreso tra 1 e 10 e il numero di giorni tra 1 e 20");
+                resetComp();
+            }
+        });
+        //BOTTONE MENU
+        this.btnRetMenu = new JButton("Pagina precedente");
+        this.btnRetMenu.setFont(new Font(MYFONT, Font.PLAIN, LAB));
+        ps.add(btnRetMenu);
+        //BOTTONE CARRELLO
+        final ImageIcon imgCart = new ImageIcon(getClass().getResource("/carrello.gif"));
+        this.btnCart = new JButton(imgCart);
+        final Image scaledImage = imgCart.getImage().getScaledInstance((int) (FrameSize.WIDTH.getValue() / 12), (int) (FrameSize.HEIGHT.getValue() / 10), Image.SCALE_DEFAULT);
+        imgCart.setImage(scaledImage);
+=====================================================================
+Found a 14 line (124 tokens) duplication in the following files: 
+Starting at line 39 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelRentImpl.java
+Starting at line 40 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelStorageImpl.java
+
+    public PanelRentImpl() {
+        super();
+        this.setLayout(new BorderLayout());
+        this.setBorder(BorderFactory.createEmptyBorder(BOR, BOR, BOR, BOR));
+        final JPanel pn = new JPanel();
+        final JPanel pc = new JPanel();
+        final JPanel ps = new JPanel();
+        this.add(pn, BorderLayout.NORTH);
+        this.add(pc, BorderLayout.CENTER);
+        this.add(ps, BorderLayout.SOUTH);
+        pc.setLayout(new GridLayout(2, 4));
+        final Controller ci = Controller.getController();
+        this.jbMap = new HashMap<>();
+        final JLabel title = new JLabel("Scegli il prodotto che vuoi noleggiare");
+=====================================================================
+Found a 13 line (117 tokens) duplication in the following files: 
+Starting at line 139 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelBuyDetailsImpl.java
+Starting at line 143 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelRentDetailsImpl.java
+
+        this.pn.setBackground(bluette);
+        ps.setBackground(bluette);
+        this.p1.setBackground(bluette);
+        this.p2.setBackground(bluette);
+        this.setVisible(false);
+    }
+    @Override
+    public void addDetails() {
+        //AGGIUNTA IMMAGINE
+        final ImageIcon img = new ImageIcon(getClass().getResource(obj.get().getImage()));
+        final Image scaledImage = img.getImage().getScaledInstance(FrameSize.WIDTH.getValue() / 3, FrameSize.HEIGHT.getValue() / 2, Image.SCALE_DEFAULT);
+        img.setImage(scaledImage);
+        this.labImg = new JLabel(img);
+=====================================================================
+Found a 10 line (111 tokens) duplication in the following files: 
+Starting at line 102 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelBuyDetailsImpl.java
+Starting at line 126 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelRentDetailsImpl.java
+
+        ps.add(btnPrice);
+        //BOTTONE TORNA AL MENU
+        this.btnRetMenu = new JButton("Pagina precedente");
+        this.btnRetMenu.setFont(new Font(MYFONT, Font.PLAIN, LAB));
+        ps.add(btnRetMenu);
+        //BOTTONE CARRELLO
+        final ImageIcon imgCart = new ImageIcon(getClass().getResource("/carrello.gif"));
+        this.btnCart = new JButton(imgCart);
+        final Image scaledImage = imgCart.getImage().getScaledInstance((int) (FrameSize.WIDTH.getValue() / 12), (int) (FrameSize.HEIGHT.getValue() / 10), Image.SCALE_DEFAULT);
+        imgCart.setImage(scaledImage);
+=====================================================================
+Found a 12 line (108 tokens) duplication in the following files: 
+Starting at line 80 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelBuyDetailsImpl.java
+Starting at line 75 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelStorageDetailsImpl.java
+
+        this.obj = Optional.empty();
+        this.pn = new JPanel();
+        this.p1 = new JPanel();
+        this.p2 = new JPanel();
+        final Container x = new Container();
+        final JPanel ps = new JPanel();
+        this.setBorder(BorderFactory.createEmptyBorder(BOR, BOR, BOR, BOR));
+        this.setLayout(new BorderLayout());
+        this.add(pn, BorderLayout.NORTH);
+        this.add(x, BorderLayout.CENTER);
+        this.add(ps, BorderLayout.SOUTH);
+        x.setLayout(new GridLayout(1, 2, GAP, GAP));
+=====================================================================
+Found a 10 line (102 tokens) duplication in the following files: 
+Starting at line 106 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelBuyDetailsImpl.java
+Starting at line 153 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelInstructorImpl.java
+Starting at line 148 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelSkipassImpl.java
+Starting at line 120 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelStorageDetailsImpl.java
+
+        ps.add(btnRetMenu);
+        //BOTTONE CARRELLO
+        final ImageIcon imgCart = new ImageIcon(getClass().getResource("/carrello.gif"));
+        this.btnCart = new JButton(imgCart);
+        final Image scaledImage = imgCart.getImage().getScaledInstance((int) (FrameSize.WIDTH.getValue() / 12), (int) (FrameSize.HEIGHT.getValue() / 10), Image.SCALE_DEFAULT);
+        imgCart.setImage(scaledImage);
+        ps.add(btnCart);
+        btnCart.setOpaque(false);
+        btnCart.setContentAreaFilled(false);
+        btnCart.setBorderPainted(false);
+=====================================================================
+Found a 8 line (96 tokens) duplication in the following files: 
+Starting at line 490 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/SkiCenterGUI.java
+Starting at line 512 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/SkiCenterGUI.java
+
+                    for (final Integer elem : ci.getTypeOperations(input.toString())) {
+                        panelTableObj.addTableRow(new Pair<>(elem, ci.getOperations().get(elem).getX()),
+                                ci.getOperations().get(elem).getY().getDetail(),
+                                ci.getOperations().get(elem).getY().getInfo(), ci.getOperationGain(elem));
+                    }
+                    switchPanel(panelAdminOneObj.getPanel(), panelTableObj.getPanel());
+                }
+        });
+=====================================================================
+Found a 9 line (93 tokens) duplication in the following files: 
+Starting at line 473 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/SkiCenterGUI.java
+Starting at line 512 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/SkiCenterGUI.java
+
+                        for (final Integer elem : ci.getUserOperations(input)) {
+                            panelTableObj.addTableRow(new Pair<>(elem, ci.getOperations().get(elem).getX()),
+                                    ci.getOperations().get(elem).getY().getDetail(),
+                                    ci.getOperations().get(elem).getY().getInfo(), ci.getOperationGain(elem));
+                         }
+                        switchPanel(panelAdminOneObj.getPanel(), panelTableObj.getPanel());
+                    }
+                }
+        });
+=====================================================================
+Found a 8 line (93 tokens) duplication in the following files: 
+Starting at line 48 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/admin/PanelLoginAdminImpl.java
+Starting at line 46 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/user/PanelUserOneImpl.java
+
+    public PanelLoginAdminImpl() {
+        super();
+        //SFONDO
+        final ImageIcon img = new ImageIcon(getClass().getResource("/sfondo.jpg"));
+        final Image scaledImage = img.getImage().getScaledInstance(FrameSize.WIDTH.getValue(), FrameSize.HEIGHT.getValue(), Image.SCALE_DEFAULT);
+        img.setImage(scaledImage);
+        final JLabel labelImg = new JLabel(img);
+        labelImg.setBounds(0, 0, FrameSize.WIDTH.getValue(), FrameSize.HEIGHT.getValue());
+=====================================================================
+Found a 11 line (93 tokens) duplication in the following files: 
+Starting at line 153 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelRentDetailsImpl.java
+Starting at line 144 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelStorageDetailsImpl.java
+
+        final Image scaledImage = img.getImage().getScaledInstance(FrameSize.WIDTH.getValue() / 3, FrameSize.HEIGHT.getValue() / 2, Image.SCALE_DEFAULT);
+        img.setImage(scaledImage);
+        this.labImg = new JLabel(img);
+        this.p1.add(labImg);
+        //TITOLO
+        this.labTitle = new JLabel(obj.get().getDescription());
+        this.labTitle.setFont(new Font(MYFONT, Font.PLAIN, LAB2));
+        this.labTitle.setForeground(Color.RED);
+        this.pn.add(labTitle);
+        //TAGLIA
+        this.labSize = new JLabel("Seleziona la taglia");
+=====================================================================
+Found a 8 line (92 tokens) duplication in the following files: 
+Starting at line 473 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/SkiCenterGUI.java
+Starting at line 490 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/SkiCenterGUI.java
+
+                        for (final Integer elem : ci.getUserOperations(input)) {
+                            panelTableObj.addTableRow(new Pair<>(elem, ci.getOperations().get(elem).getX()),
+                                    ci.getOperations().get(elem).getY().getDetail(),
+                                    ci.getOperations().get(elem).getY().getInfo(), ci.getOperationGain(elem));
+                         }
+                        switchPanel(panelAdminOneObj.getPanel(), panelTableObj.getPanel());
+                    }
+                }
+=====================================================================
+Found a 7 line (91 tokens) duplication in the following files: 
+Starting at line 453 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/SkiCenterGUI.java
+Starting at line 473 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/SkiCenterGUI.java
+Starting at line 490 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/SkiCenterGUI.java
+Starting at line 512 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/SkiCenterGUI.java
+
+                for (final Integer elem : ci.getAllOperations()) {
+                    panelTableObj.addTableRow(new Pair<>(elem, ci.getOperations().get(elem).getX()),
+                            ci.getOperations().get(elem).getY().getDetail(),
+                            ci.getOperations().get(elem).getY().getInfo(), ci.getOperationGain(elem));
+                }
+                switchPanel(panelAdminOneObj.getPanel(), panelTableObj.getPanel());
+        });
+=====================================================================
+Found a 9 line (91 tokens) duplication in the following files: 
+Starting at line 44 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/PanelBaseImpl.java
+Starting at line 49 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/admin/PanelLoginAdminImpl.java
+
+        this.panelWelcome = new JPanel();
+        //SFONDO
+        final ImageIcon img = new ImageIcon(getClass().getResource("/sfondo.jpg"));
+        final Image scaledImage = img.getImage().getScaledInstance(FrameSize.WIDTH.getValue(), FrameSize.HEIGHT.getValue(), Image.SCALE_DEFAULT);
+        img.setImage(scaledImage);
+        final JLabel labelImg = new JLabel(img);
+        labelImg.setBounds(0, 0, FrameSize.WIDTH.getValue(), FrameSize.HEIGHT.getValue());
+        //TITOLO
+        final JLabel benvenuto = new JLabel("Benvenuto in SkiCenter Manager");
+=====================================================================
+Found a 7 line (89 tokens) duplication in the following files: 
+Starting at line 44 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/PanelBaseImpl.java
+Starting at line 47 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/user/PanelUserOneImpl.java
+
+        this.panelWelcome = new JPanel();
+        //SFONDO
+        final ImageIcon img = new ImageIcon(getClass().getResource("/sfondo.jpg"));
+        final Image scaledImage = img.getImage().getScaledInstance(FrameSize.WIDTH.getValue(), FrameSize.HEIGHT.getValue(), Image.SCALE_DEFAULT);
+        img.setImage(scaledImage);
+        final JLabel labelImg = new JLabel(img);
+        labelImg.setBounds(0, 0, FrameSize.WIDTH.getValue(), FrameSize.HEIGHT.getValue());
+=====================================================================
+Found a 10 line (89 tokens) duplication in the following files: 
+Starting at line 61 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelInstructorImpl.java
+Starting at line 40 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelRentImpl.java
+Starting at line 41 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelStorageImpl.java
+
+        final Controller ci = Controller.getController();
+        this.setLayout(new BorderLayout());
+        this.setBorder(BorderFactory.createEmptyBorder(BOR, BOR, BOR, BOR));
+        final JPanel pn = new JPanel();
+        final JPanel pc = new JPanel();
+        final JPanel ps = new JPanel();
+        this.add(pn, BorderLayout.NORTH);
+        this.add(pc, BorderLayout.CENTER);
+        this.add(ps, BorderLayout.SOUTH);
+        pc.setLayout(new GridLayout(ROWS, COL, GAP, GAP));
+=====================================================================
+Found a 13 line (88 tokens) duplication in the following files: 
+Starting at line 319 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/SkiCenterGUI.java
+Starting at line 392 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/SkiCenterGUI.java
+
+                enableComp();
+                setTextEmpty(panelPurchaseObj.getTextUser());
+                setTextEmpty(panelPurchaseObj.getTextPass());
+                setTextEmpty(panelPurchaseObj.getTextUser2());
+                setTextEmpty(panelPurchaseObj.getTextPass2());
+                setTextEmpty(panelPurchaseObj.getTextName());
+                setTextEmpty(panelPurchaseObj.getTextSurname());
+                setTextEmpty(panelPurchaseObj.getTextCard());
+                setTextEmpty(panelPurchaseObj.getTextOwner());
+                setTextEmpty(panelPurchaseObj.getTextDate());
+                setTextEmpty(panelPurchaseObj.getTextCvc());
+                panelPurchaseObj.deleteLabel();
+        });
+=====================================================================
+Found a 22 line (82 tokens) duplication in the following files: 
+Starting at line 86 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelRentImpl.java
+Starting at line 160 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelSkipassImpl.java
+Starting at line 87 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelStorageImpl.java
+
+        ps.add(btnRetMenu);
+
+        final Color bluette = new Color(C1, C2, C3);
+        this.setBackground(bluette);
+        pn.setBackground(bluette);
+        pc.setBackground(bluette);
+        ps.setBackground(bluette);
+        this.setVisible(false);
+    }
+    @Override
+    public JPanel getPanel() {
+        return this;
+    }
+
+    @Override
+    public JButton getBtnPrev() {
+        return this.btnRetMenu;
+    }
+    @Override
+    public JButton getBtnCart() {
+        return this.btnCart;
+    }
+=====================================================================
+Found a 14 line (81 tokens) duplication in the following files: 
+Starting at line 26 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelRentImpl.java
+Starting at line 26 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelStorageImpl.java
+
+public class PanelRentImpl extends JPanel implements PanelRentStorage {
+    private static final long serialVersionUID = 1L;
+    private final JButton btnRetMenu;
+    private final JButton btnCart;
+    private final Map<JButton, RentObject> jbMap;
+    private static final int C1 = 171;
+    private static final int C2 = 205;
+    private static final int C3 = 239;
+    private static final int BOR = FrameSize.WIDTH.getValue() / 40;
+    private static final int LAB = FrameSize.WIDTH.getValue() / 30;
+    /**
+     * panel rent impl constructor.
+     */
+    public PanelRentImpl() {
+=====================================================================
+Found a 6 line (78 tokens) duplication in the following files: 
+Starting at line 153 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelInstructorImpl.java
+Starting at line 130 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelRentDetailsImpl.java
+Starting at line 148 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelSkipassImpl.java
+
+        });
+        //CARRELLO
+        final ImageIcon imgCart = new ImageIcon(getClass().getResource("/carrello.gif"));
+        this.btnCart = new JButton(imgCart);
+        final Image scaledImage = imgCart.getImage().getScaledInstance((int) (FrameSize.WIDTH.getValue() / 12), (int) (FrameSize.HEIGHT.getValue() / 10), Image.SCALE_DEFAULT);
+        imgCart.setImage(scaledImage);
+=====================================================================
+Found a 12 line (77 tokens) duplication in the following files: 
+Starting at line 173 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelBuyDetailsImpl.java
+Starting at line 192 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelRentDetailsImpl.java
+
+        p2.add(labPrice);
+    }
+    @Override
+    public void removeDetails() {
+        this.p1.remove(labImg);
+        this.p2.remove(comboSize);
+        this.pn.remove(labTitle);
+        this.p2.remove(labSize);
+        this.p2.remove(labQuantity);
+        this.p2.remove(quantity);
+        this.p2.remove(labPrice);
+        this.p2.remove(emp);
+=====================================================================
+Found a 14 line (76 tokens) duplication in the following files: 
+Starting at line 108 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelRentDetailsImpl.java
+Starting at line 97 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelStorageDetailsImpl.java
+
+                ci.addRent(this.obj.get(), this.quantity.getText(), this.days.getText(), ci.getSeason(this.comboSeason.getSelectedItem().toString()).get());
+                JOptionPane.showMessageDialog(null, "Prodotto aggiunto al carrello");
+            } catch (IllegalArgumentException exc) {
+                JOptionPane.showMessageDialog(null, "Il numero di oggetti deve essere compreso tra 1 e 10 e il numero di giorni tra 1 e 20");
+            }
+            resetComp();
+        });
+        //BOTTONE PREZZO
+        final JButton btnPrice = new JButton("Calcola Prezzo");
+        btnPrice.setFont(new Font(MYFONT, Font.PLAIN, LAB));
+        ps.add(btnPrice);
+        btnPrice.addActionListener(e-> {
+            try {
+                setPriceLabel(ci.getRentPrice(this.obj.get(), this.quantity.getText(), this.days.getText(), ci.getSeason(this.comboSeason.getSelectedItem().toString()).get()));
+=====================================================================
+Found a 20 line (70 tokens) duplication in the following files: 
+Starting at line 187 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelBuyDetailsImpl.java
+Starting at line 211 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelRentDetailsImpl.java
+
+    public void setObject(final BuyObject ob) {
+        this.obj = Optional.of(ob);
+    }
+    @Override
+    public void resetObject() {
+        this.obj = Optional.empty();
+    }
+    @Override
+    public JPanel getPanel() {
+        return this;
+    }
+    @Override
+    public JButton getBtnPrev() {
+        return this.btnRetMenu;
+    }
+    @Override
+    public JButton getBtnCart() {
+        return this.btnCart;
+    }
+}
+=====================================================================
+Found a 11 line (69 tokens) duplication in the following files: 
+Starting at line 33 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelInstructorImpl.java
+Starting at line 35 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelSkipassImpl.java
+
+    private final JButton btnRetMenu;
+    private final JButton btnCart;
+    //COLORE
+    private static final int C1 = 171;
+    private static final int C2 = 205;
+    private static final int C3 = 239;
+
+    private static final int BOR = 20;
+    private static final int LAB = FrameSize.WIDTH.getValue() / 40;
+    private static final int LAB1 = FrameSize.WIDTH.getValue() / 25;
+    private static final int LAB2 = FrameSize.WIDTH.getValue() / 35;
+=====================================================================
+Found a 71 line (68 tokens) duplication in the following files: 
+Starting at line 43 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/controller/interfaces/ControllerOut.java
+Starting at line 22 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/model/admin/interfaces/Store.java
+
+    Set<BuyObject> getBuyObjects();
+    /**
+     * Get all objects for rent or storage operations.
+     * 
+     * @return a set with all products available for rent or storage operations (enum values) in alphabetical order
+     */
+    Set<RentObject> getRentAndStorageObjects();
+    /**
+     * Get all available instructor's lessons.
+     * 
+     * @return a set with all available instructor's lessons (enum values) ordered by duration
+     */
+    Set<Instructor> getInstructors();
+    /**
+     * Get all available skipass.
+     * 
+     * @return a set with all available skipass (enum values) ordered by duration
+     */
+    Set<Skipass> getSkipass();
+    /**
+     * Get all seasons.
+     * 
+     * @return a set with all seasons (enum values) ordered by importance
+     */
+    Set<Season> getSeasons();
+
+
+    /**
+     * Get instructor.
+     * 
+     * @param description
+     *              string which represents the description of the instructor
+     * @return an optional
+     *              empty if the description doesn't match any instructor
+     *              with an enum value which represents the instructor if the description is valid
+     */
+    Optional<Instructor> getInstructor(String description);
+    /**
+     * Get skipass.
+     * 
+     * @param description
+     *              string which represents the description of the skipass
+     * @return an optional
+     *              empty if the description doesn't match any skipass
+     *              with an enum value which represents the skipass if the description is valid
+     */
+    Optional<Skipass> getSkipass(String description);
+    /**
+     * Get season.
+     * 
+     * @param period
+     *              string which represents the period of the season
+     * @return an optional
+     *              empty if the period doesn't match any season
+     *              with an enum value which represents the season if the period is valid
+     */
+    Optional<Season> getSeason(String period);
+
+
+    /**
+     * Get buy price.
+     * 
+     * @param obj
+     *              enum value which represents the object
+     * @param numObj
+     *              string which represents the number of objects
+     * @return a string with the rounded price of the buy operation
+     * @throws IllegalArgumentException
+     *              if the string which represents the number of objects is not valid
+     */
+    String getBuyPrice(BuyObject obj, String numObj) throws IllegalArgumentException;
+=====================================================================
+Found a 10 line (63 tokens) duplication in the following files: 
+Starting at line 73 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelInstructorImpl.java
+Starting at line 73 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelSkipassImpl.java
+
+        final JLabel title = new JLabel("Scegli il maestro per la tua lezione di sci o snowboard");
+        title.setFont(new Font(MYFONT, Font.PLAIN, LAB1));
+        title.setForeground(Color.RED);
+        pn.add(title);
+        //ORARI LEZIONI
+        final JLabel emp = new JLabel("");
+        pc.add(emp);
+        final JLabel emp1 = new JLabel("");
+        pc.add(emp1);
+        final JLabel hours = new JLabel("Scegli il tipo di lezione");
+=====================================================================
+Found a 10 line (61 tokens) duplication in the following files: 
+Starting at line 59 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelRentDetailsImpl.java
+Starting at line 51 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelStorageDetailsImpl.java
+
+    private static final int LAB = FrameSize.WIDTH.getValue() / 40;
+    private static final int LAB2 = FrameSize.WIDTH.getValue() / 30;
+    private static final String MYFONT = "Tahoma";
+    /**
+     * reset component after error or add cart.
+     */
+    private void resetComp() {
+        this.days.setText("1");
+        this.quantity.setText("1");
+        this.comboSeason.setSelectedIndex(0);
+=====================================================================
+Found a 5 line (58 tokens) duplication in the following files: 
+Starting at line 60 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelBuyImpl.java
+Starting at line 57 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelRentImpl.java
+Starting at line 58 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelStorageImpl.java
+
+        for (final BuyObject obj : ci.getBuyObjects()) {
+            final ImageIcon icon = new ImageIcon(getClass().getResource(obj.getImage()));
+            final JButton bt = new JButton(icon);
+            final JLabel jl = new JLabel(obj.getDescription());
+            final Image scaledImage = icon.getImage().getScaledInstance(WC1, HC3, Image.SCALE_DEFAULT);
+=====================================================================
+Found a 8 line (56 tokens) duplication in the following files: 
+Starting at line 142 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelBuyDetailsImpl.java
+Starting at line 146 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelRentDetailsImpl.java
+Starting at line 137 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelStorageDetailsImpl.java
+
+        this.p2.setBackground(bluette);
+        this.setVisible(false);
+    }
+    @Override
+    public void addDetails() {
+        //AGGIUNTA IMMAGINE
+        final ImageIcon img = new ImageIcon(getClass().getResource(obj.get().getImage()));
+        final Image scaledImage = img.getImage().getScaledInstance(FrameSize.WIDTH.getValue() / 3, FrameSize.HEIGHT.getValue() / 2, Image.SCALE_DEFAULT);
+=====================================================================
+Found a 17 line (56 tokens) duplication in the following files: 
+Starting at line 88 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelBuyImpl.java
+Starting at line 92 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelRentImpl.java
+Starting at line 93 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelStorageImpl.java
+
+        this.setBackground(bluette);
+        this.setVisible(false);
+    }
+    @Override
+    public JPanel getPanel() {
+        return this;
+    }
+    @Override
+    public JButton getBtnPrev() {
+        return this.btnRetMenu;
+    }
+    @Override
+    public JButton getBtnCart() {
+        return this.btnCart;
+    }
+    @Override
+    public Map<JButton, BuyObject> getBtnObj() {
+=====================================================================
+Found a 8 line (54 tokens) duplication in the following files: 
+Starting at line 66 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelInstructorImpl.java
+Starting at line 67 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelSkipassImpl.java
+
+        final JPanel ps = new JPanel();
+        this.add(pn, BorderLayout.NORTH);
+        this.add(pc, BorderLayout.CENTER);
+        this.add(ps, BorderLayout.SOUTH);
+        pc.setLayout(new GridLayout(ROWS, COL, GAP, GAP));
+
+        //TITOLO
+        final JLabel title = new JLabel("Scegli il maestro per la tua lezione di sci o snowboard");
+=====================================================================
+Found a 9 line (54 tokens) duplication in the following files: 
+Starting at line 189 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelRentDetailsImpl.java
+Starting at line 161 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelStorageDetailsImpl.java
+
+        this.p2.add(emp1);
+        this.labPrice = new JLabel();
+        this.labPrice.setFont(new Font(MYFONT, Font.PLAIN, LAB2));
+        this.p2.add(labPrice);
+    }
+    @Override
+    public void removeDetails() {
+        this.p1.remove(labImg);
+        this.p2.remove(comboSize);
+=====================================================================
+Found a 7 line (53 tokens) duplication in the following files: 
+Starting at line 70 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelBuyImpl.java
+Starting at line 67 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelRentImpl.java
+Starting at line 68 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelStorageImpl.java
+
+            bt.setBorderPainted(false);
+            bt.add(jl);
+            jl.setAlignmentY(JLabel.BOTTOM_ALIGNMENT);
+        }
+        final ImageIcon imgCart = new ImageIcon(getClass().getResource("/carrello.gif"));
+        this.btnCart = new JButton(imgCart);
+        final Image scaledImage = imgCart.getImage().getScaledInstance(FrameSize.WIDTH.getValue() / 12, FrameSize.HEIGHT.getValue() / 10, Image.SCALE_DEFAULT);
+=====================================================================
+Found a 9 line (52 tokens) duplication in the following files: 
+Starting at line 92 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelInstructorImpl.java
+Starting at line 91 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelSkipassImpl.java
+
+        season.setFont(new Font(MYFONT, Font.PLAIN, LAB2));
+        pc.add(season);
+        this.listSeason = new JComboBox<String>();
+        for (final Season elem : ci.getSeasons()) {
+            this.listSeason.addItem(elem.getPeriod());
+        }
+        pc.add(listSeason);
+        //NUMERO PARTECIPANTI
+        final JLabel person = new JLabel("Numero di partecipanti (1-4)");
+=====================================================================
+Found a 5 line (51 tokens) duplication in the following files: 
+Starting at line 152 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelBuyDetailsImpl.java
+Starting at line 156 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelRentDetailsImpl.java
+Starting at line 147 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelStorageDetailsImpl.java
+
+        p1.add(labImg);
+        //LABEL TITOLO
+        this.labTitle = new JLabel(obj.get().getDescription());
+        this.labTitle.setFont(new Font(MYFONT, Font.PLAIN, LAB2));
+        this.labTitle.setForeground(Color.RED);
+=====================================================================
+Found a 7 line (50 tokens) duplication in the following files: 
+Starting at line 465 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/SkiCenterGUI.java
+Starting at line 499 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/SkiCenterGUI.java
+
+        panelAdminOneObj.getBtnOperationUser().addActionListener(e-> {
+                String input;
+                input = JOptionPane.showInputDialog("Digita l'username");
+                if (input != null) {
+                    if (ci.getUserOperations(input).isEmpty()) {
+                        JOptionPane.showMessageDialog(null, "Utente non trovato");
+                    } else {
+=====================================================================
+Found a 5 line (50 tokens) duplication in the following files: 
+Starting at line 49 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelBuyDetailsImpl.java
+Starting at line 54 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelRentDetailsImpl.java
+
+    private static final int C1 = 171;
+    private static final int C2 = 205;
+    private static final int C3 = 239;
+    private static final int BOR = FrameSize.WIDTH.getValue() / 40;
+    private static final int GAP = FrameSize.WIDTH.getValue() / 15;
+=====================================================================
+Found a 9 line (50 tokens) duplication in the following files: 
+Starting at line 119 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelInstructorImpl.java
+Starting at line 101 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelSkipassImpl.java
+
+        });
+        //PREZZO
+        final JLabel emp2 = new JLabel("");
+        pc.add(emp2);
+        this.labPrice = new JLabel();
+        this.labPrice.setFont(new Font(MYFONT, Font.PLAIN, LAB1));
+        pc.add(labPrice);
+        //BOTTONE CALCOLA PREZZO
+        final JButton btnPrice = new JButton("Calcola prezzo");
+=====================================================================
+Found a 16 line (50 tokens) duplication in the following files: 
+Starting at line 171 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelInstructorImpl.java
+Starting at line 165 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bombardi-tommaso-mascellaro-maria-maddalena-prati-simone/src/view/panels/store/PanelSkipassImpl.java
+
+        pc.setBackground(bluette);
+        this.setVisible(false);
+    }
+    @Override
+    public JPanel getPanel() {
+        return this;
+    }
+    @Override
+    public JButton getBtnPrev() {
+        return this.btnRetMenu;
+    }
+    @Override
+    public JButton getBtnCart() {
+        return this.btnCart;
+    }
+}
